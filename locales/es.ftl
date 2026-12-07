@@ -1,0 +1,1127 @@
+## Shared
+
+off = Off
+on = On
+decrease = Reducir
+increase = Aumentar
+reveal = Mostrar contraseña
+previous = Anterior
+next = Siguiente
+close = Cerrar
+cancel = Cancelar
+# A number's marks: between thousands, before decimals.
+number-group = .
+number-decimal = ,
+
+## Tray: Windows menu words
+
+tray-open = Abrir ASCEND
+tray-stop = Parar el trainer
+tray-overlay = Overlay
+tray-quit = Salir
+
+## Failures: a kind's words fit after "It could not be loaded:"
+
+failure-offline = sin conexión
+failure-no-browser = Microsoft Edge WebView2 Runtime no está instalado
+failure-signed-out = sin iniciar sesión
+failure-not-found = no encontrado
+failure-unsupported = todavía no es compatible
+failure-setup-needed = falta un ajuste: revisa Ajustes > App
+failure-game-not-found = no se encontró el juego
+failure-launch-failed = el launcher no pudo iniciar el juego: consulta el log para ver los detalles
+failure-not-started = el juego no se inició a tiempo: revisa su launcher y vuelve a intentarlo
+failure-not-running = el juego no fue iniciado a tiempo: inícialo tú y vuelve a intentarlo
+failure-external-launch = este trainer solo funciona con un juego que inicias tú: inícialo y pulsa Jugar + trainer
+failure-game-exited = el juego se cerró antes de que entrara el trainer
+failure-refused = solicitud rechazada
+failure-elevated = el juego se ejecuta como administrador: reinicia ASCEND como administrador
+failure-protected = la protección del juego no admite trainers
+failure-needs-64 = el trainer necesita la versión de 64 bits del juego: inicia esa
+failure-needs-32 = el trainer necesita la versión de 32 bits del juego: inicia esa
+failure-load-failed = no se pudo cargar el trainer en el juego: consulta el log para ver los detalles
+failure-trainer-failed = el trainer no arrancó en el juego: consulta el log para ver los detalles
+failure-restart = el juego ya se está ejecutando: ciérralo y luego inícialo desde aquí
+failure-internal = algo salió mal: consulta el log para ver los detalles
+failure-place = { $why }: revisa Ajustes > App
+
+## Page
+
+catalog-failed-tag = [ Sin catálogo ]
+catalog-failed = El catálogo de juegos no está disponible
+catalog-failed-body = No se pudo descargar: { $why }. ASCEND volverá a intentarlo la próxima vez que se abra.
+library-filter = filtrar
+picker-filter = nombre del juego
+# Optional selector: $count
+page-search = { $count ->
+    [one] buscar en { $trainers } trainer
+   *[other] buscar entre { $trainers } trainers
+}
+page-search-none = buscar trainers
+page-search-key = Ctrl K
+page-add-game = Añadir juego
+page-get-on = Conseguir en { $store }
+page-add-manually = Añadir juego manualmente...
+page-signed-out = Sin sesión
+page-admin = Ejecutándose como administrador: también se conecta a juegos iniciados como administrador
+page-overlay = Overlay
+page-star = Favorito
+page-folder = Abrir la carpeta del juego
+page-launcher = Abrir en { $launcher }
+page-source = Opciones del juego
+page-overlay-default = Overlay: como en ajustes
+page-overlay-in-game = Overlay: en juego
+page-overlay-over = Overlay: sobre el juego
+page-overlay-off = Overlay: off
+page-custom = Manual
+page-live = Activo
+page-active = { $active ->
+    [one] { $active }/{ $total } activo
+   *[other] { $active }/{ $total } activos
+}
+page-idle = Inactivo
+page-log = Log
+page-binding = Pulsa teclas · Esc cancelar · Bksp restaurar
+page-binding-unbind = Pulsa teclas · Esc cancelar · Bksp restaurar · Del quitar
+page-hotkeys-on = Atajos on
+page-hotkeys-off = Atajos off
+disclaimer-title = Antes de empezar
+disclaimer-lead = ASCEND es una app no oficial para tu cuenta de { $sources }; no está hecha ni respaldada por { $sources }.
+disclaimer-does = Qué hace ASCEND
+disclaimer-does-sign-in = Inicia sesión en tu cuenta.
+disclaimer-does-ask = Obtiene tus juegos, trainers y mapas de { $sources }.
+disclaimer-does-download = Descarga los componentes que faltan solo cuando pulsas Descargar.
+disclaimer-does-local = Guarda tu sesión y tus ajustes en este PC.
+disclaimer-not = Qué no hace ASCEND
+disclaimer-not-password = No guarda tu contraseña ni la envía a ningún sitio que no sea { $sources }.
+disclaimer-not-change = No modifica tu cuenta ni tu app de { $sources }.
+disclaimer-not-analytics = No recopila estadísticas ni envía datos sobre ti a sus desarrolladores.
+disclaimer-risk = Los trainers pueden provocar bloqueos en juegos en línea. Úsalos bajo tu propia responsabilidad.
+disclaimer-accept = Acepto
+disclaimer-exit = Salir
+signed-out-title = Error de inicio de sesión
+signed-out-body = ASCEND no pudo iniciar sesión en { $sources }. Comprueba que la app esté instalada en este PC, que hayas iniciado sesión en ella y que tengas conexión. Después, vuelve a intentarlo. Sin sesión no se pueden cargar los trainers.
+signed-out-no-browser = ASCEND se conecta a { $sources } mediante Microsoft Edge WebView2 Runtime, que no está instalado en este PC. Instálalo y vuelve a intentarlo. Los trainers no pueden cargarse hasta que funcione.
+signed-out-get-browser = Obtener WebView2
+signed-out-retry = Reintentar
+signed-out-why = Motivo: { $why }
+signed-out-trying = Iniciando sesión…
+signed-out-close = Cerrar
+signed-out-form-title = Iniciar sesión
+signed-out-unofficial = Inicio de sesión no oficial
+signed-out-form-body = ASCEND no está hecho por { $sources }. Tu contraseña va únicamente a { $sources } y no se guarda.
+signed-out-login = Correo o nombre de usuario
+signed-out-password = Contraseña
+signed-out-sign-in = Iniciar sesión
+signed-out-confirm = Confirma que eres humano en la ventana pequeña
+signed-out-no-account = ¿No tienes cuenta?
+signed-out-sign-up = Crea una
+signed-out-reset = ¿Olvidaste la contraseña?
+setup-title = Componentes
+setup-title-missing = Faltan componentes
+setup-body = ASCEND los necesita para iniciar sesión y ejecutar trainers.
+setup-missing = No está en este PC
+setup-download = Descargar
+setup-update = Actualizar a { $version }
+setup-cancel = Cancelar
+setup-retry = Reintentar
+setup-why = Motivo: { $why }
+setup-installing = Instalando…
+setup-progress = { $done } de { $total } MB
+setup-progress-open = { $done } MB
+setup-check = Buscar actualizaciones
+setup-checking = Comprobando…
+setup-current = Todo está al día
+setup-open = Abrir
+page-minimize = Minimizar
+page-maximize = Maximizar
+page-restore = Restaurar
+
+## Library
+
+library-favorites = Favoritos
+library-games = Juegos
+library-no-match = Sin resultados
+library-add = + Añadir
+library-add-game = Añadir un juego
+library-resize = Ajustar el ancho de la lista de juegos
+library-live = Activo
+library-scanning-tag = [ Buscando ]
+library-scanning = Buscando juegos instalados
+library-scanning-body = Consultando el catálogo y tus launchers.
+library-empty-tag = [ Sin juegos ]
+library-empty = No se encontraron juegos instalados
+library-empty-body = ASCEND busca en Steam, Epic, GOG, Ubisoft, Xbox, Rockstar y EA los juegos para los que tiene trainers.
+library-source-exe = EXE  { $file }
+library-source-add = + Añadir .exe
+library-source-change = Cambiar .exe
+library-source-remove = Quitar .exe
+library-source-trainer = Cambiar trainer...
+library-source-own-trainer = Su propio trainer
+library-source-version = Versión
+library-version-row = { $date } · { $count } mods
+library-version-latest = { $date } · { $count } mods · última
+library-version-loading = Cargando...
+library-version-none = Sin versiones disponibles
+
+## Picker
+
+picker-title = Añadir un juego
+picker-owned = ¿Cuál de estos juegos quieres añadir?
+picker-unowned = Sin coincidencias en el catálogo: busca por nombre
+picker-in-library = { $store }  En biblioteca
+picker-prompt = Selecciona el archivo .exe del juego
+picker-trainer-title = Elegir un trainer
+picker-trainer = Primero sus otras tiendas, luego por nombre: un trainer de otra versión puede no encajar
+picker-in-use = En uso
+picker-find-title = Buscar un juego
+picker-find = Todos los trainers por nombre · ↑ ↓ para elegir, Enter para abrir
+
+## Cheats
+
+cheats-failed-tag = [ Sin datos ]
+cheats-failed = Lista de mods no disponible
+cheats-failed-body = No se pudo descargar: { $why }. ASCEND volverá a intentarlo cuando abras el juego.
+cheats-filter = filtrar mods
+cheats-pinned = Fijados
+cheats-kept = La lista se guarda en el disco con la primera descarga.
+cheats-notes = Leer antes de jugar
+cheats-no-trainer-tag = [ Sin trainer ]
+cheats-no-trainer = Aún no hay trainer para { $game }
+cheats-no-trainer-body = Aún no hay trainer para este juego. ASCEND te lo indicará en la biblioteca en cuanto salga uno.
+cheats-other-store = Aún no hay ninguno para esta tienda, pero la versión de { $store } sí tiene. Las versiones pueden variar entre tiendas, así que puede que no encaje con la tuya.
+cheats-use-trainer = Usar el trainer de { $store }
+cheats-other-trainer = Otro trainer...
+cheats-not-installed = No instalado · añade el juego para usar sus mods
+cheats-loading-tag = [ Cargando ]
+cheats-loading = Cargando mods
+# Optional selector: $count
+cheats-shown = { $count ->
+    [one] { $shown } mod
+   *[other] { $shown } mods
+}
+cheats-no-match = Ningún mod coincide con el filtro
+cheats-updated = Juego actualizado
+cheats-updated-body = El trainer aún no es compatible con esta versión del juego. Puede que algunos mods no funcionen hasta que se actualice el trainer.
+cheats-set = Fijar
+cheats-set-done = OK
+cheats-execute = Activar
+cheats-execute-done = Hecho
+cheats-save = Guardar
+# Optional selector: $count
+cheats-saved = { $count ->
+    [one] Guardado { $saved }
+   *[other] Guardados { $saved }
+}
+cheats-save-tip = Los mods que dejes activos al cerrar la sesión se reactivan en la siguiente.
+cheats-reset = Reset
+cheats-no-collections = Sin colecciones
+cheats-collect-tip = Guarda los mods activos en una colección.
+cheats-edit = Editar
+cheats-delete = Eliminar
+cheats-name-field = nombre
+cheats-cancel = Cancelar
+cheats-name = Nombre
+cheats-icon = Icono
+# Optional selector: $count
+cheats-collection-mods = { $count ->
+    [one] { $mods } mod
+   *[other] { $mods } mods
+}
+cheats-edit-collection = Editar colección
+cheats-new-collection = Nueva colección
+cheats-pin = Fijar
+cheats-unpin = Desfijar
+
+## Hotkeys
+
+hotkeys-press-keys = Pulsa teclas
+hotkeys-off = Off
+hotkeys-in-game = En juego
+hotkeys-global = Global
+hotkeys-enabled = Atajos
+hotkeys-enabled-hint = atajos del trainer durante la sesión
+hotkeys-works-in = Alcance
+hotkeys-works-in-hint = en juego: solo con el juego en primer plano
+hotkeys-bind-hint = Esc cancelar · Bksp restaurar · Del quitar
+hotkeys-clash = { $keys } ya está en uso en { $name }
+hotkeys-clash-overlay = { $keys } está reservado para el overlay
+hotkeys-keep = Mantener ambos
+hotkeys-rebind = Reasignar
+hotkeys-shared-tip = otro mod tiene también este atajo: se activan los dos
+
+## Trainer
+
+trainer-none = Sin trainer
+trainer-mods = { $count ->
+    [one] { $count } mod
+   *[other] { $count } mods
+}
+trainer-from = Trainer de { $store }
+trainer-version = v{ $version }
+trainer-version-unknown = Versión desconocida
+trainer-not-installed = No instalado
+trainer-update-pending = Actualización pendiente
+trainer-sessions = { $count ->
+    [one] { $count } sesión
+   *[other] { $count } sesiones
+}
+trainer-played-min = { $count } min de juego
+# Optional selector: $count
+trainer-played-hours = { $hours } h de juego
+
+## Run
+
+run-no-cheats = aún no se ha cargado la lista de mods
+run-preparing = Preparando el trainer
+run-launching = Iniciando el juego
+run-waiting = A la espera del juego
+run-attaching = Cargando el trainer
+run-stopping = Parando el trainer
+run-stop = Parar
+run-launch = Jugar + trainer
+run-enter = Enter
+run-session = Sesión
+run-last-session = Última sesión
+run-active = Activos
+run-hotkeys = Atajos
+run-idle = Trainer inactivo · inicia el juego para usar los mods
+run-unconfirmed-title = Juego actualizado
+run-unconfirmed-body = El trainer aún no es compatible con esta versión del juego. Puede que algunos mods no funcionen hasta que se actualice el trainer. ¿Jugar de todos modos?
+run-unconfirmed-skip = Jugar siempre
+run-ask-cancel = Cancelar
+run-unconfirmed-play = Jugar igualmente
+run-unconfirmed-ask = Avisar si el juego se actualiza
+run-unconfirmed-ask-hint = preguntar antes de jugar si la versión del juego es más nueva que la que admite el trainer
+run-outside-title = Inicia el juego tú
+run-outside-body = Este trainer solo se conecta a un juego iniciado fuera de ASCEND, y el juego no está abierto. Inícialo, espera a que cargue y pulsa Jugar + trainer.
+run-outside-start = Iniciar juego
+run-elevate-title = El juego se ejecuta como administrador
+run-elevate-body = ASCEND también debe ejecutarse como administrador para conectarse al juego, incluidos sus atajos y el overlay.
+run-elevate-restart = Reiniciar como administrador
+run-rival-wait = Esperando a que se cierre { $app }
+run-rival-close = Cerrar { $app }
+run-rival-elevated = { $app } se ejecuta como administrador: ciérralo tú y vuelve a iniciar el juego
+
+## Map
+
+teleport-failed = Falló el teletransporte: { $why }
+map-failed-tag = [ Sin mapa ]
+map-failed = El mapa no está disponible
+map-failed-body = No se pudo cargar: { $why }.
+map-title = Mapa
+map-none = No hay mapa interactivo para este juego
+map-link = Vincular mapa
+map-unlink = Desvincular mapa
+map-link-title = Vincular un mapa
+map-link-caption = ¿Cuál es el mapa de este juego?
+map-link-empty = No hay mapas para ese nombre.
+map-refresh = Actualizar
+map-tour = Recorrido del mapa
+map-data = Datos
+map-import-from = Importar desde { $source }
+map-loading-tag = [ Cargando ]
+map-loading = Cargando el mapa
+map-loading-body = La primera vez que abres el mapa, sus marcadores y su fondo se guardan en el disco.
+map-search = buscar por lugar, grupo o palabra
+map-search-in = buscar aquí
+map-search-key = Ctrl F
+map-search-clear = Borrar la búsqueda
+map-unfinished = El mapa aún está en desarrollo: puede que falten marcadores o que cambien de sitio.
+map-view = Vista
+map-view-everything = Todo
+map-view-nothing = Nada
+map-view-custom = Personalizado
+map-view-count = { $view } ({ $count })
+map-my-views = Mis vistas
+map-view-save-current = Guardar vista actual…
+map-view-rename = Renombrar
+map-view-delete = Eliminar
+map-view-changed = Has modificado esta vista
+map-view-reset = Restablecer
+map-view-update = Actualizar
+map-view-save-new = Guardar como nueva…
+map-view-show-only = Mostrar solo esto
+map-view-show-all = Mostrar todo
+map-view-save = Guardar vista
+map-view-rename-title = Renombrar vista
+map-view-name = Nombre
+map-view-cancel = Cancelar
+map-view-keeps = Qué guarda
+map-view-groups = Grupos en el mapa
+map-view-found = Filtro de encontrados
+map-view-all = Todos
+map-view-none = Ninguno
+map-view-some = { $names } ({ $shown } de { $all })
+map-view-kept = Se guarda por mapa, en este PC.
+map-found = Encontrado
+map-found-count = Encontrados
+map-found-in = Encontrado · { $group }
+map-found-percent = · { $percent }%
+map-mark-found = Marcar como encontrado
+map-mark-all-found = Marcar todo como encontrado
+map-clear-found = Borrar encontrados
+map-unfound = Pendientes
+map-back = Volver a todos los grupos
+map-on-map = En el mapa
+map-teleport = Teletransportar
+map-teleportable-only = Solo con teletransporte
+map-teleport-here = Teletransportar aquí
+map-teleport-height = Altura del teletransporte
+map-teleport-height-hint = Se suma a la altura del teletransporte a los marcadores y puntos del mapa, en unidades del juego
+map-pin-here = Marcar aquí
+map-pin-shot = Marcar aquí con captura
+map-confirm-teleport = Confirmar teletransporte
+map-delete-pin = Eliminar marcador
+map-delete-pin-hint = Lo quita de Mis marcadores
+map-confirm-delete = Confirmar eliminación
+map-confirm-delete-hint = Pulsa otra vez para eliminarlo para siempre
+map-add-pin = Añadir mi marcador aquí
+map-my-pin = Mi marcador
+map-my-pins = Mis marcadores
+# Optional selector: $count
+map-pin-name = Mi marcador { $number }
+map-name-field = nombre del marcador
+map-note-field = nota
+map-no-pins = Haz clic derecho en el mapa para añadir un marcador.
+map-group = Grupo
+map-group-none = Sin grupo
+map-group-pick = Elegir un grupo
+map-group-search = Buscar un grupo
+map-built-in = Integrados
+map-my-map = Mi mapa
+map-mine = Mío
+map-group-new-in = Nuevo grupo en { $category }…
+map-category-new = Nueva categoría…
+map-group-new = Nuevo grupo
+map-group-name = Nombre
+map-group-category = Categoría
+map-category-name = Nombre de la nueva categoría
+map-group-color = Color
+map-group-color-follows = El de la categoría
+map-group-cancel = Cancelar
+map-group-save = Guardar grupo
+map-icon = Icono
+map-icon-pick = Elegir un icono
+map-icon-search = Buscar un icono
+map-icon-default = Predeterminado
+map-icon-upload = Subir…
+map-my-icons = Mis iconos
+map-my-icon = Mi icono
+map-regions = Regiones
+map-layer-regions = Regiones
+# Optional selector: $count
+map-places = { $count ->
+    [one] { $places } lugar
+   *[other] { $places } lugares
+}
+map-no-matches = Sin resultados. Prueba con un grupo o una palabra más corta.
+map-show-more = Mostrar { $count } más
+map-nearby = Cercanos
+map-copy = Copiar
+map-copied = Copiado
+map-hide-group = Ocultar todo lo de { $group } en el mapa
+map-hide-group-hint = Vuelve a mostrarlo con En el mapa en su lista
+map-this-pin = Este marcador
+map-pin-hide = Ocultar este marcador
+map-pin-hide-hint = Fuera del mapa y de los recuentos
+map-pin-unhide = Mostrar este marcador
+map-pin-unhide-hint = De vuelta en el mapa y en los recuentos
+map-pin-copy = Crear mi propia copia
+map-pin-copy-hint = Oculta el original y pone tu copia en su grupo
+map-add-media = Añadir multimedia
+map-media-remove = Quitar
+map-hidden-pins = Marcadores ocultos
+map-pin-drag = Alt + arrastrar lo mueve
+map-video = Video
+map-photo = Foto
+map-layer-labels = Nombres de lugares
+map-layer-clusters = Agrupar por cercanía
+map-layer-mini-clusters = También en el minimapa
+map-layer-rises = Alturas cercanas
+map-axis-x = X
+map-axis-y = Y
+map-axis-z = Z
+map-open = Abrir mapa
+map-sidebar = Mostrar u ocultar barra lateral
+map-media = Multimedia
+map-follow = Seguir al jugador
+map-zoom-in = Acercar
+map-zoom-out = Alejar
+map-layers = Capas
+map-style = Estilo del mapa
+map-show-on-map = Mostrar en el mapa
+map-more = Más
+map-keys-game = Con el juego en primer plano
+map-pin-off = Inicia el juego para marcar tu posición
+map-follow-off = Inicia el juego para seguirlo
+map-teleport-off = Inicia el juego para teletransportarte
+map-this-spot = Este punto
+map-pin-name-new = Mi marcador { $number }
+map-teleported = Teletransportado
+map-pin-deleted = Marcador eliminado
+map-imported = Importado
+map-import-counts = Encontrados { $found } · marcadores nuevos { $added } · actualizados { $updated }
+map-import-failed = No se pudo importar: { $why }
+map-pack-export = Exportar pack…
+map-pack-import = Importar pack…
+map-pack-export-title = Exportar pack
+map-pack-import-title = Importar pack
+map-pack-name = Nombre
+map-pack-author = Autor
+map-pack-description = Descripción
+map-pack-holds = Qué contiene
+map-pack-counts = Marcadores { $pins } · grupos { $groups } · categorías { $categories } · ocultos { $hidden }
+map-pack-size = Tamaño aprox.: { $size }
+map-pack-with-progress = Con mi progreso
+map-pack-with-views = Con mis vistas ({ $count })
+map-pack-views = Vistas { $count }
+map-pack-take-progress = Con su progreso (solo suma encontrados)
+map-pack-save = Exportar…
+map-pack-take = Importar
+map-pack-restore = Restaurar
+map-pack-cancel = Cancelar
+map-pack-pick = Elegir un pack
+map-pack-file = Pack de mapa
+map-pack-saved = Pack exportado
+map-pack-not-saved = No se pudo exportar: { $why }
+map-pack-taken = Pack importado
+map-pack-restored = Mi mapa restaurado
+map-pack-unreadable = No es un pack válido o está dañado
+map-pack-by = De { $author } · revisión { $revision }
+map-pack-revision = Revisión { $revision }
+map-pack-elsewhere = Este pack es para { $map }: abre ese mapa para importarlo.
+map-pack-own = Tu propio mapa: Mi mapa volverá a esta versión.
+map-pack-newer = Actualiza el que tienes (revisión { $revision }).
+map-pack-older = Más antiguo que el que tienes (revisión { $revision }).
+map-pack-same = Ya tienes esta revisión.
+map-pack-remove = Quitar pack
+map-pack-remove-again = Pulsa otra vez para quitarlo
+map-pack-not-removed = No se pudo quitar: { $why }
+map-pack-pin-copy-hint = Tuyo para editarlo; este se queda en su pack
+map-pin-show-anyway = Mostrar igualmente
+map-pin-show-anyway-hint = Vuelve al mapa aunque un pack lo oculte
+map-pin-hidden-by = Oculto por { $who }
+map-hidden-by-you = ti
+map-actions = Acciones
+map-group-new-here = Nuevo grupo aquí…
+map-show-all = Mostrar todo
+map-hide-all = Ocultar todo
+map-group-show = Mostrar en el mapa
+map-group-hide = Ocultar en el mapa
+map-mark-unfound = Marcar como no encontrado
+map-group-edit = Editar grupo…
+map-group-edit-title = Editar grupo
+map-group-delete = Eliminar grupo…
+map-group-delete-title = Eliminar grupo
+map-group-delete-ask = ¿Eliminar { $name }? Sus marcadores se quedan en Mis marcadores.
+map-category-edit = Editar categoría…
+map-category-new-title = Nueva categoría
+map-category-edit-title = Editar categoría
+map-category-save = Guardar categoría
+map-category-delete = Eliminar categoría…
+map-category-delete-title = Eliminar categoría
+map-category-delete-ask = ¿Eliminar { $name } y sus grupos? Sus marcadores se quedan en Mis marcadores.
+map-pin-delete = Eliminar marcador…
+map-pin-delete-ask = ¿Eliminar { $name } para siempre?
+map-delete = Eliminar
+map-pack-turn-on = Activar
+map-pack-turn-off = Desactivar
+map-pack-remove-menu = Quitar pack…
+map-pack-remove-ask = ¿Quitar { $name }? Se conservan tus marcas de encontrado en sus marcadores.
+map-pack-remove-yes = Quitar
+map-fold-all = Contraer todo
+map-unfold-all = Expandir todo
+map-new = Nuevo
+map-list-which = Qué marcadores
+map-list-all = Todos
+map-list-from-packs = De packs
+map-pack-details = Detalles…
+map-pack-compare = Comparar en el mapa
+map-compare-original = Original
+map-compare-with-packs = Con packs
+map-pack-changes = Qué cambia este pack
+map-pack-added = Añadidos
+map-pack-hidden = Ocultos
+map-pack-replaced = Sustituidos por sus copias
+map-pack-files = Archivos
+map-pack-in-group = { $category } / { $group }
+map-pack-groups-pins = { $groups ->
+    [one] 1 grupo
+   *[other] { $groups } grupos
+} · { $pins ->
+    [one] 1 marcador
+   *[other] { $pins } marcadores
+}
+map-pack-pins = { $count ->
+    [one] 1 marcador
+   *[other] { $count } marcadores
+}
+map-pack-files-count = { $icons ->
+    [one] 1 icono
+   *[other] { $icons } iconos
+} · { $media ->
+    [one] 1 archivo multimedia
+   *[other] { $media } archivos multimedia
+}
+map-with-key = { $name } ({ $key })
+map-keys-map = En el mapa
+map-find = Buscar
+map-sidebar-key = Ctrl B
+map-follow-key = F
+map-found-key = M
+map-teleport-key = T
+map-media-turn = Cambiar multimedia
+map-media-turn-key = Shift ← →
+
+## Overlay
+
+overlay-dock-mods = Mods
+overlay-dock-map = Mapa
+overlay-dock-session = Sesión
+overlay-dock-minimap = Minimapa
+overlay-minimap-tag = [ Minimapa ]
+overlay-no-live-map = Sin seguimiento
+overlay-no-live-map-hint = El minimapa sigue al jugador si el juego tiene mapa y el trainer activo puede detectar su posición.
+overlay-mode = Modo
+overlay-mode-hint = en juego, la superposición se dibuja dentro de la imagen del juego si el juego lo permite, y el juego conserva el foco
+overlay-mode-over = Sobre el juego
+overlay-mode-in-game = En juego
+overlay-unavailable = Overlay en juego no disponible
+overlay-unavailable-body = Parece que el overlay en juego no está disponible para este juego con Proton. Usa en su lugar el panel remoto: desde tu teléfono o en el navegador del overlay de Steam (Shift+Tab).
+overlay-unavailable-off = Desactivar el overlay para este juego
+overlay-unavailable-ok = OK
+overlay-hotkey = Atajo
+overlay-hotkey-hint = combina una tecla con uno o más modificadores; elige un atajo que no usen otras apps o mods; solo funciona con el juego en primer plano
+overlay-minimap-hotkey = Ver minimapa
+overlay-minimap-hotkey-hint = muestra u oculta el minimapa; solo funciona con el juego en primer plano
+overlay-zoom-in-hotkey = Acercar minimapa
+overlay-zoom-in-hotkey-hint = acerca el minimapa; solo funciona con el juego en primer plano
+overlay-zoom-out-hotkey = Alejar minimapa
+overlay-zoom-out-hotkey-hint = aleja el minimapa; solo funciona con el juego en primer plano
+overlay-settings = Ajustes del overlay
+overlay-exclusive-title = Pantalla completa exclusiva
+overlay-exclusive-body = En pantalla completa exclusiva, el overlay puede no aparecer y el juego puede minimizarse. El overlay funciona mejor en modo ventana sin bordes. Puedes activarlo en los ajustes de video del juego.
+overlay-exclusive-chip = Pantalla completa exclusiva: usa ventana sin bordes
+overlay-exclusive-skip = No volver a mostrar
+overlay-exclusive-ok = OK
+overlay-exclusive-ask-hint = preguntar cuando el overlay se abre sobre un juego en pantalla completa exclusiva.
+
+## Settings
+
+settings = Ajustes
+settings-appearance = Apariencia
+settings-overlay = Overlay
+settings-hotkeys = Atajos
+settings-app = App
+settings-resources = Recursos
+settings-plugins = Plugins
+settings-about = Info
+accent = Color
+accent-hint = se usa solo para indicar que el trainer está activo
+sidebar = Barra lateral
+sidebar-hint = qué se muestra junto al nombre de cada juego
+sidebar-number = Número
+sidebar-thumbnail = Miniatura
+panels = Paneles
+panels-hint = coloca el mapa y la sesión encima de los mods o al lado
+panels-top = Arriba
+panels-side = Al lado
+banner = Banner del juego
+banner-hint = la imagen del juego detrás de su título
+language = Idioma
+language-hint = el idioma de la interfaz de ASCEND
+language-system = Sistema
+language-option = { $name } ({ $percent }%)
+language-override = Sobrescrito
+language-folder = Abrir carpeta
+language-folder-tip = Abre la carpeta locales con los archivos de traducción
+language-export = Exportar
+language-export-tip = Crea el archivo de este idioma para traducir lo que falta, sin sobrescribirlo
+language-reload = Recargar
+language-reload-tip = Recarga los archivos de traducción desde el disco
+close-to-tray = Cerrar sin salir
+close-to-tray-hint = al cerrar la ventana, ASCEND se queda en la bandeja del sistema; usa ese icono para salir
+hide-from-capture = Ocultar en capturas
+hide-from-capture-hint = las capturas de pantalla, grabaciones y streams no muestran la ventana de ASCEND
+hide-from-capture-inside = el overlay dentro del juego forma parte de la imagen del juego: solo se oculta la ventana de ASCEND, no lo que dibuja dentro del juego
+folder-path = ruta de la carpeta
+folder-select = Selecciona la carpeta
+folder-choices = Carpetas encontradas
+settings-sounds = Sonidos
+sounds-toggle-on = Activado
+sounds-toggle-on-hint = un tono ascendente al activar un mod
+sounds-toggle-off = Desactivado
+sounds-toggle-off-hint = un tono descendente al desactivar un mod
+sounds-slider = Deslizadores
+sounds-slider-hint = un tic por cada cambio de valor al arrastrar el control
+sounds-number = Números
+sounds-number-hint = un tic cuando cambia un valor
+sounds-button = Botones
+sounds-button-hint = un clic al activar un mod con botón
+sounds-selection = Opciones
+sounds-selection-hint = un tono al elegir otra opción
+sounds-listen = Escuchar
+sounds-choose = Elegir otro sonido (WAV)
+sounds-reset = Restaurar el sonido original
+sounds-refused = no es un archivo WAV o pesa más de 1 MB
+sounds-prompt = Elegir un archivo WAV
+
+## Look
+
+look-preset = Preajustes
+look-preset-hint = carga o guarda una apariencia
+look-preset-default = Predeterminado
+look-preset-web = Web
+look-name = Nombre
+look-save = Guardar
+look-rename = Renombrar
+look-delete = Eliminar
+look-refused-name = Ponle un nombre
+look-refused-full = Demasiadas apariencias guardadas: elimina una
+look-refused-big = Demasiado grande para guardarlo
+look-accent-auto = Auto
+look-mode = Modo
+look-mode-hint = oscuro o claro
+look-mode-dark = Oscuro
+look-mode-light = Claro
+look-style = Estilo
+look-style-hint = suave, o las mayúsculas y marcos de un HUD
+look-style-soft = Suave
+look-style-hud = HUD
+look-surface = Superficie
+look-surface-hint = cómo se muestran los paneles sobre la página
+look-surface-flat = Plana
+look-surface-subtle = Sutil
+look-surface-glass = Cristal
+look-stage = Fondo
+look-stage-hint = lo que queda detrás de todo
+look-stage-plain = Liso
+look-stage-clean = Limpio
+look-stage-noisy = Con grano
+look-stage-grid = Cuadrícula
+look-stage-image = Imagen
+look-stage-video = Video
+look-media = Archivo
+look-media-none = Sin archivo
+look-media-choose = Elegir archivo
+look-blur = Desenfoque
+look-blur-hint = sobre la imagen, en px
+look-fps = FPS máximos
+look-fps-hint = fotogramas por segundo del video
+look-dim = Oscurecer
+look-dim-hint = cuánto lo cubre el color de la página
+look-density = Densidad
+look-density-hint = el espacio que ocupa cada control
+look-density-compact = Compacta
+look-density-comfortable = Cómoda
+look-density-spacious = Amplia
+look-motion = Movimiento
+look-motion-hint = cuánto se anima la interfaz
+look-motion-none = Ninguno
+look-motion-reduced = Reducido
+look-motion-full = Completo
+look-theme = Tema
+look-layout = Diseño
+look-color = Color
+look-details = Detalles
+look-advanced = Avanzado
+look-lightness = Luminosidad del acento
+look-lightness-hint = lo claro que es el color elegido
+look-chroma = Saturación del acento
+look-chroma-hint = lo intenso que es
+look-hue = Tono del acento
+look-hue-hint = su posición en la rueda de color
+look-contrast = Contraste
+look-contrast-hint = cuánto destacan el texto y los bordes
+look-ground = Fondo base
+look-ground-hint = la luminosidad de la página
+look-lift = Elevación
+look-lift-hint = cuánto destacan los paneles sobre la página
+look-pop-lift = Elevación emergente
+look-pop-lift-hint = lo mismo para menús y diálogos
+look-tint = Tinte
+look-tint-hint = el tono del color en los grises
+look-veil = Velo
+look-veil-hint = su propio color sobre lo que hay detrás
+look-frost = Esmerilado
+look-frost-hint = el desenfoque detrás, en px
+look-pop-veil = Velo emergente
+look-pop-veil-hint = lo mismo para menús y diálogos
+look-pop-frost = Esmerilado emergente
+look-pop-frost-hint = y su desenfoque
+look-lens = Lente
+look-lens-hint = cuánto curva el borde lo que hay detrás
+look-radius = Radio
+look-radius-hint = cuánto se redondean las esquinas, en px
+look-text = Tamaño del texto
+look-text-hint = texto principal, en px
+look-nose = Flecha
+look-nose-hint = el menú emergente señala su origen
+look-font = Fuente de la interfaz
+look-mono = Fuente monoespaciada
+look-font-default = Predeterminada
+look-font-list = Fuentes instaladas
+look-colors = Colores
+look-colors-hint = #RRGGBB; déjalo vacío para derivarlo
+look-color-page = Página
+look-color-text = Texto
+look-color-success = Éxito
+look-color-warning = Aviso
+look-color-danger = Peligro
+look-color-info = Info
+look-color-unset = Derivado
+look-file = Archivo del tema
+look-file-hint = la apariencia en formato JSON
+look-copy = Copiar JSON
+look-paste = Pegar JSON
+look-reset = Restablecer
+
+## Remote
+
+remote = Panel remoto
+remote-open = Panel remoto: controlar ASCEND desde un teléfono
+# nav-remote = Remote
+remote-switch = Acceso móvil
+remote-hint = controla ASCEND desde un teléfono conectado a esta red
+remote-address = Dirección
+remote-address-hint = escanea el QR con la cámara del teléfono para vincularlo. El código es de un solo uso y cambia cada cinco minutos
+remote-failed = no hay una dirección de red disponible para el panel remoto
+remote-devices = Dispositivos
+remote-devices-hint = teléfonos y navegadores vinculados. Si quitas uno, se desconecta al instante
+remote-no-devices = aún no hay dispositivos
+remote-device = dispositivo { $number }
+remote-unknown-device = Navegador
+remote-revoke = Quitar
+remote-trust = HTTP sin cifrar: cualquiera en esta red puede ver el tráfico. Usa el panel solo en redes de confianza.
+remote-blocked = El Firewall de Windows bloquea los teléfonos
+remote-blocked-body = Permite ASCEND en redes privadas: Windows pedirá permisos de administrador.
+remote-allow = Permitir en el firewall
+remote-allowing = Esperando a Windows
+remote-allow-failed = No se pudo añadir la regla del firewall: consulta el log.
+remote-public = Esta red es Pública
+remote-public-body = Windows bloquea los teléfonos en una red Pública: cámbiala a Privada si confías en ella.
+remote-network-settings = Configuración de red
+remote-tips = Si el teléfono no se conecta
+remote-tip-network = Conecta el teléfono a la misma red que este PC, sin datos móviles, Wi-Fi de invitados ni VPN.
+remote-tip-firewall = El Firewall de Windows puede bloquear ASCEND sin avisar, sobre todo en redes públicas. Configura la red como privada o permite el acceso a ASCEND en Seguridad de Windows > Firewall y protección de red > Permitir una aplicación a través del firewall.
+remote-tip-isolation = Algunos routers impiden que los dispositivos de la Wi-Fi se comuniquen (aislamiento de AP o de clientes). Desactiva esa opción o prueba con otra red.
+remote-note-changed = La lista cambió: inténtalo de nuevo.
+remote-note-not-live = Inicia el juego primero.
+remote-note-busy = Hay otra sesión en marcha o el trainer aún no está listo.
+remote-note-nothing-on = Activa algún mod primero.
+remote-note-name = Ponle un nombre a la colección.
+remote-note-full = Demasiadas colecciones para este trainer.
+
+## Plugins
+
+plugins-install = Instalar
+plugins-install-hint = elige una carpeta o un .zip que contenga un manifest.json. Revisa los permisos antes de instalar.
+plugins-folder = Carpeta
+plugins-zip = ZIP
+plugins-pick-folder = Selecciona la carpeta del plugin
+plugins-pick-zip = Selecciona el .zip del plugin
+plugins-none = ningún plugin instalado
+plugins-approve-title = ¿Instalar { $name } { $version }?
+plugins-replaces = reemplaza la versión { $version }
+plugins-hosts = Descarga de
+plugins-links = Enlaces a
+plugins-no-hosts = ninguno
+plugins-new = Nuevo
+plugins-sandbox = El sandbox limita el acceso a los sitios de la lista. Instala solo plugins de confianza.
+plugins-approve = Aprobar
+plugins-cancel = Cancelar
+plugins-version = versión { $version } · ocupa { $size }
+plugins-remove = Quitar
+plugins-value = valor
+
+## Resources
+
+media-pictures = Imágenes
+media-pictures-hint = imágenes de juegos y de marcadores
+media-tiles = Fondos de mapa
+media-tiles-hint = imágenes que forman el fondo de los mapas que has abierto
+media-videos = Videos
+media-videos-hint = videos de los marcadores
+resources-reading = Calculando espacio...
+resources-in-use = En uso
+resources-in-use-hint = todo lo que ASCEND guarda en este PC
+resources-clear = Vaciar
+resources-on-restart = Al reiniciar
+resources-clears-on-restart = Se vacía al reiniciar
+resources-clear-caches = Vaciar cachés
+resources-clear-caches-hint = no borra los datos de la lista de abajo
+resources-clear-all = Vaciar todo
+resources-limit = Límite multimedia
+resources-limit-hint = al superarlo, se borra lo que lleva más tiempo sin usarse
+resources-limit-500m = 500 MB
+resources-limit-1g = 1 GB
+resources-limit-2g = 2 GB
+resources-limit-5g = 5 GB
+resources-limit-none = Sin límite
+resources-kept = Se conserva
+resources-progress = Progreso del mapa
+resources-progress-hint = tus marcadores y los que has marcado como encontrados
+resources-hotkeys = Atajos
+resources-hotkeys-hint = las combinaciones de teclas que has asignado
+resources-logs = Logs
+resources-logs-hint = hasta dos archivos, disponibles en el panel Log
+resources-bytes = { $size } B
+resources-kilobytes = { $size } KB
+resources-megabytes = { $size } MB
+resources-gigabytes = { $size } GB
+
+## Log
+
+log-title = Log
+log-error = Error
+log-warn = Warn
+log-info = Info
+log-debug = Debug
+log-filter = filtrar el log
+log-follow = Seguir
+log-copy-all = Copiar todo
+log-copy = Copiar { $count }
+log-copied = Copiado
+log-clear = Vaciar
+log-folder = Carpeta
+log-detail-empty = Haz clic en una fila para leer y seleccionar el texto completo
+
+## About
+
+about-version = Versión { $version }
+# about-tagline = Based on Impulse · free and open source (GPL-3.0)
+# about-intro = ASCEND – Game Control Suite is a new interface for Impulse, the free and open-source trainer client by kitbyte. Every feature is Impulse's own: ASCEND adds none and keeps its GPL-3.0 license.
+# about-github = Impulse on GitHub
+# about-github-hint = the open-source project ASCEND is built on: its code, its license and its history
+about-star = Estrella
+about-discord = Discord
+# about-discord-hint = the Impulse community: questions, game and feature requests, chat
+about-join = Unirse
+about-bug = ¿Encontraste un error?
+about-bug-hint = abre un issue con lo que pasó y lo que esperabas. El Log de la barra de estado ayuda.
+about-report = Reportar
+# about-support = Support the Impulse author
+# about-support-hint = Impulse is free and open source; a coffee funds its next update
+about-coffee = Invitar un café
+# about-contact = Contact the Impulse author
+# about-contact-hint = for Impulse itself, or something private: { $address }
+about-email = Correo
+alpha = Alpha
+plugins-alpha-hint = los plugins son experimentales. El formato puede cambiar y un plugin puede dejar de funcionar tras una actualización.
+remote-copy = copiar la dirección
+
+## Updates
+
+update-title = Actualizaciones
+update-state-idle = versión { $version }
+# update-state-no-feed = version { $version } · no update channel is set up for this build
+update-state-current = tienes la última versión, { $version }
+update-state-skipped = la versión { $version } está omitida: Comprobar la ofrece de nuevo
+update-state-checking = buscando actualizaciones...
+update-state-available = la versión { $version } está disponible
+update-state-downloading = descargando la { $version }...
+update-state-ready = la { $version } está lista: reinicia ASCEND para instalarla
+update-check-failed = no se pudo conectar con la lista de versiones
+update-install-failed = no se pudo instalar la actualización
+update-check = Comprobar
+update-changelog = Cambios
+update-channel = Canal de actualización
+update-channel-hint = las versiones previas llegan antes y pueden ser inestables; volver a estable nunca instala una versión anterior
+update-channel-stable = Estable
+update-channel-pre = Versión previa
+update-auto = Buscar actualizaciones
+update-auto-hint = al iniciar y cada pocas horas; solo se pide la lista de versiones, no se envía nada sobre ti
+update-title-available = Actualización disponible
+update-title-new = Novedades de la { $version }
+update-from-to = de la { $current } a la { $latest }
+update-later = Más tarde
+update-skip = Omitir esta versión
+update-restart = Reiniciar ahora
+update-close = Cerrar
+update-busy = hay un trainer en marcha: la actualización se instala al cerrar ASCEND
+update-no-notes = sin notas de la versión
+update-chip-available = Actualizar { $version }
+update-chip-downloading = Descargando...
+update-chip-ready = Reiniciar para actualizar
+update-changelog-hint = qué cambió en cada versión
+update-open = Abrir
+
+## Help
+
+help = Ayuda
+help-filter = buscar en la ayuda
+help-tour = Recorrido
+help-start = Empezar
+help-no-match = Sin resultados: pregunta en Discord
+tour-next = Siguiente
+tour-done = Listo
+tour-back = Atrás
+tour-skip = Saltar paso
+tour-exit = Terminar recorrido
+tour-missing = No está en pantalla: salta este paso o termina el recorrido.
+tour-onboarding-title = Primeros pasos
+tour-onboarding-keywords = empezar inicio básicos resumen dónde recorrido bienvenida
+tour-onboarding-search = Busca aquí cualquier juego con trainer o pulsa Ctrl K desde cualquier parte.
+tour-onboarding-add = ¿Falta un juego en la lista? Añádelo aquí con su ejecutable.
+# tour-onboarding-links = These links lead to Impulse, the open-source project ASCEND is built on: its GitHub, its Discord and support for its author.
+tour-onboarding-log = ¿Algo falló? Aquí el log muestra el motivo. Adjúntalo cuando abras un issue.
+tour-onboarding-hotkey = ¿Prefieres otra tecla? Haz clic en el atajo de un mod y pulsa las teclas que quieras.
+tour-onboarding-hotkeys = Los atajos funcionan con el juego en marcha. Para cambiar uno, abre un juego y haz clic en el atajo de un mod.
+tour-onboarding-settings = Abre Ajustes para configurar el overlay, los atajos, los sonidos, el idioma y el aspecto de ASCEND.
+tour-onboarding-remote = Controla tus mods desde tu teléfono o desde el navegador del overlay de Steam.
+tour-onboarding-help = ¿Atascado? Aquí tienes recorridos y respuestas, y también puedes abrirlos con F1.
+tour-map-title = El mapa
+tour-map-view = Elige aquí lo que muestra el mapa, o guarda tus filtros como una vista para volver a ellos con un clic. Los packs también pueden incluir sus propias vistas.
+tour-map-menus = Haz clic derecho en una fila para mostrar solo ese grupo, marcar todos sus marcadores como encontrados o editar un grupo que creaste. Haz clic derecho en el mapa para añadir tu propio marcador o teletransportarte allí si el trainer lo permite.
+tour-map-layers = Cambia el estilo del mapa y elige qué muestra.
+tour-map-more = Este menú guarda los marcadores en tu posición, los packs y los atajos del mapa. Ábrelo para seguir.
+tour-map-pin-here = Con el juego en marcha, pon un marcador donde estás, con captura de pantalla si quieres. Ambos tienen atajos que también funcionan dentro del juego.
+tour-map-packs = ¿El mapa está desactualizado o le faltan detalles? Un pack de otro jugador añade sus marcadores, oculta los que ya no están en el juego y mueve los que cambiaron de sitio. Importa uno aquí o exporta el tuyo para compartirlo. Puedes desactivar un pack cuando quieras, y tus propios marcadores se quedan tal cual.
+tour-map-again = Puedes repetir este recorrido desde aquí cuando quieras.
+answer-missing-game-title = Mi juego no aparece en la lista
+answer-missing-game-body = ASCEND muestra los juegos que detectan tus launchers. Buscar (Ctrl K) encuentra cualquier juego con trainer; Añadir juego permite agregar uno instalado en otra ruta mediante su ejecutable.
+answer-missing-game-keywords = no encontrado falta lista añadir exe ejecutable detectar instalado
+answer-hotkeys-title = Los atajos no hacen nada
+answer-hotkeys-body = Los atajos funcionan mientras se ejecuta un trainer. En Ajustes > Atajos, comprueba que estén activados; En juego solo responde cuando el juego está en primer plano.
+answer-hotkeys-keywords = atajos teclas teclado no funciona
+answer-overlay-title = El overlay no aparece
+answer-overlay-body = En pantalla completa exclusiva el overlay puede no mostrarse: cambia el juego a ventana sin bordes. Las opciones del juego (⋯) cambian el overlay entre en juego y sobre el juego.
+answer-overlay-keywords = overlay hud no visible pantalla completa exclusiva sin bordes
+
+## Wand
+
+wand-store-maps = Mapas
+wand-store-maps-hint = marcadores, regiones e iconos
+wand-store-catalog = Catálogo
+wand-store-catalog-hint = los juegos y el nombre de tu cuenta
+wand-store-trainers = Trainers
+wand-store-trainers-hint = listas de mods
+wand-store-trainer-files = Archivos de trainer
+wand-store-trainer-files-hint = DLL de los trainers descargadas del CDN
+wand-store-browser = Navegador
+wand-store-browser-hint = caché de WebView2
+wand-folder = Carpeta de Wand
+wand-folder-hint = de aquí se cargan los archivos de los trainers
+wand-folder-empty = esta carpeta no contiene trainers de Wand
+wand-folder-unset = faltan los archivos de los trainers de Wand
+wand-part-files = Archivos de trainer
+wand-part-files-site = Instala Wand desde su web e inicia sesión allí (recomendado)
+wand-part-files-about = Archivos de Wand que ejecutan los trainers, unos 70 MB
+wand-part-browser = WebView2 Runtime
+wand-part-browser-about = Navegador de Microsoft para iniciar sesión, unos 300 MB
+wand-files-unsigned = un archivo descargado no está firmado por WeMod
+wand-browser-unfinished = el instalador de WebView2 no terminó
+wand-category-challenge = Mods de desafío
+wand-category-enemies = Enemigos
+wand-category-game = Juego
+wand-category-inventory = Inventario
+wand-category-physics = Física
+wand-category-player = Jugador
+wand-category-stats = Stats
+wand-category-teleport = Teletransporte
+wand-category-vehicles = Vehículos
+wand-category-weapons = Armas
+wand-signed-out = tu sesión de Wand ha caducado: vuelve a iniciar sesión
+wand-not-installed = no has iniciado sesión en Wand
+wand-login-refused = correo, usuario o contraseña incorrectos
+wand-login-unchecked = no se aceptó la verificación de seguridad, inténtalo de nuevo
+wand-login-unfinished = no se completó la verificación de seguridad, inténtalo de nuevo
+wand-form-google = Una cuenta creada con Google aún no tiene contraseña: restablécela para definir una.
+wand-form-wine = O copia %APPDATA%\wemod desde un PC con Windows donde hayas iniciado sesión en Wand a ~/.local/share/ascend/Roaming/wemod y vuelve a abrir la app.
+wand-probe-failed = la prueba de conexión con Wand también falló. Revisa tu conexión y la configuración de la VPN o del proxy
+wand-probe-ok = la prueba de conexión con Wand funcionó, pero la solicitud a la API falló por un motivo desconocido
+wand-proxy-missing = la carpeta de Wand no tiene GameLauncher.exe, actualiza Wand o indica su carpeta actual
+wand-proxy-failed = no se pudo preparar el juego para iniciarlo sin su anticheat
+wand-proxy-restart = el anticheat del juego está en ejecución: cierra el juego e inícialo con el trainer
+wand-service-silent = el servicio de Wand no respondió, actualiza Wand o indica su carpeta actual
+wand-activate-unsupported = este trainer necesita la forma de carga propia de Wand, que aún no es compatible
+wand-trainer-file-missing = archivo del trainer no encontrado (404): abre el juego de nuevo o ejecuta el trainer una vez en Wand
+
+## Panel
+
+panel-brand = ASCEND · Remoto
+panel-no-game = Ningún juego abierto
+panel-dock-no-run = Sin sesión
+panel-drawer-close = Cerrar
+panel-search-clear = Borrar la búsqueda
+panel-link-open = En línea
+panel-link-connecting = Conectando
+panel-link-lost = Sin conexión
+panel-connection-title = Conexión
+panel-connection-close = Cerrar el panel de conexión
+panel-connection-pairing = Para vincular otro dispositivo, abre el panel remoto con el botón del teléfono en la barra de título de ASCEND y escanea el QR desde ese dispositivo.
+panel-connection-follows = Este panel usa el mismo idioma y color que ASCEND.
+panel-placeholder-refused = No se pudo vincular el dispositivo
+panel-placeholder-refused-body = El código ya se usó, caducó o hubo demasiados intentos. Vuelve a escanear el QR en ASCEND.
+panel-placeholder-outdated = Recarga la página
+panel-placeholder-outdated-body = ASCEND se actualizó y el panel aún tiene la versión anterior.
+panel-placeholder-reload = Recargar
+panel-placeholder-offline = Sin conexión
+panel-placeholder-offline-body = Abre ASCEND en tu PC y pulsa el botón del teléfono en la barra de título. Activa el acceso móvil y escanea el QR. Este dispositivo y el PC deben estar en la misma red.
+panel-placeholder-connecting = Conectando con ASCEND
+panel-placeholder-pick = Elige un juego
+panel-placeholder-pick-body = No hay ningún juego abierto. Abre la biblioteca y elige uno.
+panel-placeholder-browse = Abrir la biblioteca
+panel-library-title = Biblioteca
+panel-library-close = Cerrar la biblioteca
+panel-library-count = { $count ->
+    [one] { $count } juego
+   *[other] { $count } juegos
+}
+panel-library-search = Buscar juegos
+panel-library-playing = En juego
+panel-library-favorites = Favoritos
+panel-library-all = Todos los juegos
+panel-library-open = Abierto
+panel-library-no-match = Ningún juego coincide con «{ $query }»
+panel-library-empty = La biblioteca está vacía.
+panel-game-start = Iniciar el juego y el trainer
+panel-game-stop = Parar el trainer
+panel-game-favorite = Añadir a favoritos
+panel-game-unfavorite = Quitar de favoritos
+panel-run-idle = Inactivo
+panel-run-starting = Iniciando
+panel-run-live = Trainer activo
+panel-run-stopping = Parando
+panel-run-failed = Error al iniciar
+panel-sheet-none = Aún no hay trainer
+panel-sheet-none-body = Aún no hay trainer para este juego. ASCEND te lo indicará en la biblioteca en cuanto salga uno.
+panel-sheet-pending = Cargando mods
+panel-sheet-failed = Lista de mods no disponible
+panel-sheet-search = Buscar mods
+panel-sheet-start-first = Inicia el juego para usar los mods.
+panel-sheet-no-match = Ningún mod coincide con «{ $query }»
+panel-sheet-matches = { $count ->
+    [one] { $count } resultado
+   *[other] { $count } resultados
+}
+panel-sheet-end = Fin · { $count ->
+    [one] { $count } mod
+   *[other] { $count } mods
+}
+panel-section-mods = { $count ->
+    [one] { $count } mod
+   *[other] { $count } mods
+}
+panel-section-mods-on = { $count ->
+    [one] { $count } mod
+   *[other] { $count } mods
+} · { $on }/{ $toggles } activos
+panel-cheat-pin = Fijar { $name }
+panel-cheat-unpin = Desfijar { $name }
+panel-actions-reset = Reset
+panel-actions-collect = Colección
+panel-actions-forget = Eliminar la colección { $name }
+panel-collect-title = Nueva colección
+panel-collect-tip = Guarda los mods activos en una colección.
+panel-collect-name = Nombre
+panel-collect-cancel = Cancelar
+panel-collect-save = Guardar
+panel-collect-close = Cerrar
+panel-control-press = Activar
+panel-control-apply = Aplicar
+panel-control-value = { $name }: valor
+panel-control-decrease = Reducir { $name }
+panel-control-increase = Aumentar { $name }
+panel-control-no-options = Sin opciones

@@ -1,0 +1,34 @@
+#pragma code_page(65001)
+
+// Id 1 is the one GPUI loads as the window and taskbar icon; the tray takes it too.
+1 ICON "assets/logo.ico"
+
+// What Explorer shows in the file's Properties > Details.
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEFLAGSMASK 0x3F
+FILEFLAGS 0x0
+FILEOS 0x40004
+FILETYPE 0x1
+FILESUBTYPE 0x0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "ASCEND"
+            VALUE "FileDescription", "ASCEND – Game Control Suite"
+            VALUE "FileVersion", "1.0.0"
+            VALUE "InternalName", "ASCEND"
+            VALUE "LegalCopyright", "GPL-3.0-only. Based on Impulse (github.com/tweak-for-me/impulse)."
+            VALUE "OriginalFilename", "ASCEND.exe"
+            VALUE "ProductName", "ASCEND – Game Control Suite"
+            VALUE "ProductVersion", "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

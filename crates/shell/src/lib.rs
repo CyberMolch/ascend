@@ -1,0 +1,62 @@
+//! Impulse's window: `Root` draws the page (`page/`) and the open map over it. Each folder is a slice with its
+//! model entities and their views; the page composes them.
+
+mod about;
+mod account;
+mod cheats;
+mod crash;
+mod help;
+mod hotkeys;
+mod input;
+mod library;
+mod log_view;
+mod map;
+mod overlay;
+mod page;
+mod placement;
+mod plugins;
+mod remote;
+mod resources;
+mod root;
+mod run;
+mod settings;
+mod setup;
+mod sounds;
+mod sources;
+mod systray;
+mod trainer;
+mod ui;
+mod update;
+
+use std::{path::Path, sync::Arc};
+
+use client::{Load, Registry, media::Media, storage::Paths};
+use gpui_kit::{App, Window};
+use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+
+pub use placement::restore as window_placement;
+pub use remote::Serve;
+pub use root::Root;
+pub use run::{Elevation, Hosted, Pending};
+pub use ui::assets::Assets;
+
+pub fn init(data_dir: &Path, registry: Arc<Registry>, fonts: Vec<(String, Vec<u8>)>, cx: &mut App) {
+    crash::install();
+    let paths = Paths::new(data_dir.to_owned());
+    ui::fonts::init(fonts, cx);
+    tweak_ui::widgets::bind_keys(cx);
+    let cache = Media::Pictures.dir(&paths);
+    cx.set_http_client(Arc::new(ui::art::CdnClient { cache, registry: registry.clone() }));
+    ui::art::Router::set(registry, cx);
+    log_view::bind_keys(cx);
+    map::bind_keys(cx);
+    overlay::bind_keys(cx);
+    hotkeys::bind_keys(cx);
+}
+
+fn hwnd(window: &Window) -> Option<isize> {
+    match HasWindowHandle::window_handle(window).map(|handle| handle.as_raw()) {
+        Ok(RawWindowHandle::Win32(handle)) => Some(handle.hwnd.get()),
+        _ => None,
+    }
+}

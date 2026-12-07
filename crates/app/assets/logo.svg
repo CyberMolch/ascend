@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>ASCEND</title>
+  <!-- ASCEND mark: a stylized A drawn as a mountain peak, a lower ridge behind it. -->
+  <rect width="256" height="256" rx="60" fill="#7094C4"/>
+  <path d="M146 196 L184 128 L222 196 Z" fill="#D4E4F6"/>
+  <path d="M38 196 L118 54 L198 196 H154 L118 132 L82 196 Z" fill="#FFFFFF"/>
+</svg>

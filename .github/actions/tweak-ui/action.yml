@@ -1,0 +1,34 @@
+name: Check out tweak-ui
+description: >-
+  The sibling repository ASCEND builds with (the GPUI fork and the kit), beside the ASCEND checkout (`../tweak-ui`),
+  at the pinned commit and with ASCEND's patches (`patches/tweak-ui/*.patch`: the `ascend` theme preset) applied.
+
+inputs:
+  token:
+    description: A token that can read tweak-ui; the workflow's own does while the repository is public.
+    required: true
+  ref:
+    description: The commit of tweak-ui ASCEND is built and tested against (see BUILD.md); the patches apply to it.
+    default: e7c27f94564b8b4863dffe669a1664b528f6211e
+  app:
+    description: The folder ASCEND is checked out in.
+    default: ascend
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v5
+      with:
+        repository: tweak-for-me/tweak-ui
+        ref: ${{ inputs.ref }}
+        token: ${{ inputs.token }}
+        path: tweak-ui
+
+    - name: Apply ASCEND's patches to tweak-ui
+      shell: bash
+      run: |
+        set -euo pipefail
+        for patch in "$GITHUB_WORKSPACE/${{ inputs.app }}"/patches/tweak-ui/*.patch; do
+          echo "applying $(basename "$patch")"
+          git -C "$GITHUB_WORKSPACE/tweak-ui" apply --whitespace=nowarn "$patch"
+        done

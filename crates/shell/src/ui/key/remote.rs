@@ -1,0 +1,39 @@
+//! The REMOTE PANEL dialog, its title bar button and the notes a device gets.
+
+use i18n::Key;
+
+/// The title bar's short name for the remote panel.
+pub const NAV_REMOTE: Key = Key("nav-remote");
+
+pub const REMOTE: Key = Key("remote");
+pub const REMOTE_OPEN: Key = Key("remote-open");
+pub const REMOTE_SWITCH: Key = Key("remote-switch");
+pub const REMOTE_HINT: Key = Key("remote-hint");
+pub const REMOTE_ADDRESS: Key = Key("remote-address");
+pub const REMOTE_ADDRESS_HINT: Key = Key("remote-address-hint");
+pub const REMOTE_FAILED: Key = Key("remote-failed");
+pub const REMOTE_DEVICES: Key = Key("remote-devices");
+pub const REMOTE_DEVICES_HINT: Key = Key("remote-devices-hint");
+pub const REMOTE_NO_DEVICES: Key = Key("remote-no-devices");
+pub const REMOTE_DEVICE: Key = Key("remote-device");
+pub const REMOTE_UNKNOWN_DEVICE: Key = Key("remote-unknown-device");
+pub const REMOTE_REVOKE: Key = Key("remote-revoke");
+pub const REMOTE_TRUST: Key = Key("remote-trust");
+pub const REMOTE_BLOCKED: Key = Key("remote-blocked");
+pub const REMOTE_BLOCKED_BODY: Key = Key("remote-blocked-body");
+pub const REMOTE_ALLOW: Key = Key("remote-allow");
+pub const REMOTE_ALLOWING: Key = Key("remote-allowing");
+pub const REMOTE_ALLOW_FAILED: Key = Key("remote-allow-failed");
+pub const REMOTE_PUBLIC: Key = Key("remote-public");
+pub const REMOTE_PUBLIC_BODY: Key = Key("remote-public-body");
+pub const REMOTE_NETWORK_SETTINGS: Key = Key("remote-network-settings");
+pub const REMOTE_TIPS: Key = Key("remote-tips");
+pub const REMOTE_TIP_NETWORK: Key = Key("remote-tip-network");
+pub const REMOTE_TIP_FIREWALL: Key = Key("remote-tip-firewall");
+pub const REMOTE_TIP_ISOLATION: Key = Key("remote-tip-isolation");
+pub const REMOTE_NOTE_CHANGED: Key = Key("remote-note-changed");
+pub const REMOTE_NOTE_NOT_LIVE: Key = Key("remote-note-not-live");
+pub const REMOTE_NOTE_BUSY: Key = Key("remote-note-busy");
+pub const REMOTE_NOTE_NOTHING_ON: Key = Key("remote-note-nothing-on");
+pub const REMOTE_NOTE_NAME: Key = Key("remote-note-name");
+pub const REMOTE_NOTE_FULL: Key = Key("remote-note-full");

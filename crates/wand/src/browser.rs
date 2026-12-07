@@ -1,0 +1,162 @@
+//! WebView2, the browser the bridge runs in: found on this PC, or Microsoft's own installer, downloaded and run.
+
+use std::{
+    fs,
+    io::{Read, Write},
+    os::windows::process::CommandExt,
+    path::{Path, PathBuf},
+    process::Command,
+};
+
+use agent::Program;
+use anyhow::{Context, Result, anyhow, ensure};
+use model::{Failure, FailureKind};
+
+use crate::texts::{BROWSER_UNFINISHED, text};
+
+/// Microsoft's "Evergreen Standalone Installer", x64; it redirects to their CDN.
+const INSTALLER_URL: &str = "https://go.microsoft.com/fwlink/?linkid=2124701";
+const DIR: &str = "webview2";
+const INSTALLER: &str = "MicrosoftEdgeWebView2RuntimeInstallerX64.exe";
+const PUBLISHERS: &[&str] = &["Microsoft Corporation"];
+// The installer is about 294 MB.
+const MAX_INSTALLER: u64 = 512 << 20;
+const BLOCK: usize = 1 << 20;
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+/// The runtime's version on this PC.
+pub fn found() -> Option<String> {
+    wry::webview_version().ok()
+}
+
+fn installer(data_dir: &Path) -> PathBuf {
+    data_dir.join(DIR).join(INSTALLER)
+}
+
+/// Downloads Microsoft's installer (a kept one that is signed is used again) and runs it silently, not elevated: it then
+/// installs for this user alone. `progress(done, total)` counts the download; `false` (nobody listens) stops it and
+/// keeps nothing, and `installing` answering `false` stops before the installer runs. Blocking.
+pub fn get(data_dir: &Path, progress: impl FnMut(u64, Option<u64>) -> bool, installing: impl FnOnce() -> bool) -> Result<()> {
+    let path = installer(data_dir);
+    let kept = Program::open(&path, PUBLISHERS).ok();
+    let program = match kept {
+        Some(program) => program,
+        None => {
+            download(INSTALLER_URL, &path, MAX_INSTALLER, progress)?;
+            Program::open(&path, PUBLISHERS).map_err(|e| {
+                // Not Microsoft's: never kept to be run later.
+                let _ = fs::remove_file(&path);
+                e.context(Failure::new(FailureKind::Refused))
+            })?
+        }
+    };
+    let ran = install(&program, installing);
+    // Under Wine a Proton data dir is shared by every game's prefix, and each needs its own install.
+    drop(program);
+    if !agent::wine() {
+        let _ = fs::remove_file(&path);
+    }
+    let version = ran?;
+    log::info!("WebView2 {version} installed");
+    Ok(())
+}
+
+/// Runs the installer and returns the runtime's version.
+fn install(program: &Program, installing: impl FnOnce() -> bool) -> Result<String> {
+    ensure!(installing(), "nobody is waiting for the browser");
+    let started = Command::new(program.path()).args(["/silent", "/install"]).creation_flags(CREATE_NO_WINDOW).status();
+    let status = started.with_context(|| format!("cannot start {INSTALLER}"))?;
+    log::debug!("WebView2 installer ended with {status}");
+    found().ok_or_else(|| {
+        let unfinished = Failure::new(FailureKind::Internal).saying(text(BROWSER_UNFINISHED));
+        anyhow!("the WebView2 installer ended ({status}) and no runtime is there").context(unfinished)
+    })
+}
+
+/// `url` streamed to `path` through a staged file, at most `limit` bytes. `progress` as in [`get`].
+fn download(url: &str, path: &Path, limit: u64, mut progress: impl FnMut(u64, Option<u64>) -> bool) -> Result<()> {
+    let offline = || Failure::new(FailureKind::Offline);
+    let mut stream = fetch::open(url).context(offline())?;
+    if stream.status != 200 {
+        return Err(anyhow!("the installer's host answered {}", stream.status).context(offline()));
+    }
+    ensure!(stream.len.is_none_or(|len| len <= limit), "the installer is larger than {limit} bytes");
+    let mut staged = disk::stage(path.parent().unwrap_or(Path::new(""))).context("stage the installer")?;
+    let mut block = vec![0; BLOCK];
+    let mut done = 0u64;
+    // Progress on every read: a cancel is heard on a slow line too.
+    loop {
+        let read = stream.body.read(&mut block).context("read the installer").context(offline())?;
+        if read == 0 {
+            break;
+        }
+        done += read as u64;
+        ensure!(done <= limit, "the installer is larger than {limit} bytes");
+        staged.write_all(&block[..read]).context("write the installer")?;
+        ensure!(progress(done, stream.len), "nobody is waiting for the browser");
+    }
+    ensure!(stream.len.is_none_or(|len| len == done), "the installer's download ended early");
+    staged.publish(path)
+}
+
+#[cfg(test)]
+mod tests {
+    use std::{
+        env,
+        io::Read,
+        net::TcpListener,
+        process,
+        thread::{self, JoinHandle},
+    };
+
+    use super::*;
+
+    fn serve(body: Vec<u8>) -> (String, JoinHandle<()>) {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/installer.exe", listener.local_addr().unwrap());
+        let server = thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let _ = stream.read(&mut [0; 1024]).unwrap();
+            let head = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len());
+            // The client may stop reading: a failed write is its business.
+            let _ = stream.write_all(head.as_bytes()).and_then(|()| stream.write_all(&body));
+        });
+        (url, server)
+    }
+
+    fn fixture(name: &str) -> PathBuf {
+        let dir = env::temp_dir().join(format!("impulse-wand-browser-{name}-{}", process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        dir
+    }
+
+    #[test]
+    fn the_installer_is_streamed_into_place_with_its_progress_and_stops_when_unwanted_or_too_big() {
+        let body: Vec<u8> = (0..BLOCK * 2 + 10).map(|i| i as u8).collect();
+        let dir = fixture("stream");
+        let path = dir.join(INSTALLER);
+        let (url, server) = serve(body.clone());
+        let mut seen = Vec::new();
+        download(&url, &path, 1 << 30, |done, total| {
+            seen.push((done, total));
+            true
+        })
+        .unwrap();
+        server.join().unwrap();
+        let total = Some(body.len() as u64);
+        assert!(seen.windows(2).all(|pair| pair[0].0 < pair[1].0), "{seen:?}");
+        assert_eq!(seen.last(), Some(&(body.len() as u64, total)));
+        assert_eq!(fs::read(&path).unwrap(), body);
+
+        let other = dir.join("other.exe");
+        let (url, server) = serve(body.clone());
+        assert!(download(&url, &other, 1 << 30, |_, _| false).is_err());
+        server.join().unwrap();
+        let (url, server) = serve(body);
+        assert!(download(&url, &other, 1000, |_, _| true).is_err(), "past the bound");
+        server.join().unwrap();
+        let names: Vec<_> = fs::read_dir(&dir).unwrap().map(|entry| entry.unwrap().file_name()).collect();
+        assert_eq!(names, [INSTALLER], "nothing else is kept");
+        fs::remove_dir_all(&dir).unwrap();
+    }
+}

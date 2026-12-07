@@ -1,0 +1,1106 @@
+## Shared
+
+off = Off
+on = On
+decrease = Decrease
+increase = Increase
+reveal = Show password
+previous = Previous
+next = Next
+close = Close
+cancel = Cancel
+# A number's marks: between thousands, before decimals.
+number-group = ,
+number-decimal = .
+
+## Tray: Windows menu words
+
+tray-open = Open ASCEND
+tray-stop = Stop trainer
+tray-overlay = Overlay
+tray-quit = Quit
+
+## Failures: a kind's words fit after "It could not be loaded:"
+
+failure-offline = no connection
+failure-no-browser = Microsoft Edge WebView2 Runtime is not installed
+failure-signed-out = signed out
+failure-not-found = not found
+failure-unsupported = not supported yet
+failure-setup-needed = a setting is missing: see Settings, App
+failure-game-not-found = the game was not found
+failure-launch-failed = the launcher could not start the game: the log has the details
+failure-not-started = the game did not start in time: check its launcher, then try again
+failure-not-running = the game was not started in time: start it yourself, then try again
+failure-external-launch = this trainer works only with a game you start yourself: start it, then press Launch + attach
+failure-game-exited = the game closed before the trainer got in
+failure-refused = refused
+failure-elevated = the game runs as administrator: restart ASCEND as administrator
+failure-protected = the game's protection keeps trainers out
+failure-needs-64 = the trainer needs the game's 64-bit build: start that one
+failure-needs-32 = the trainer needs the game's 32-bit build: start that one
+failure-load-failed = the trainer could not get into the game: the log has the details
+failure-trainer-failed = the trainer did not start in the game: the log has the details
+failure-restart = the game is already running: close it, then start it from here
+failure-internal = something went wrong: the log has the details
+failure-place = { $why }: see Settings, App
+
+## Page
+
+catalog-failed-tag = [ No catalog ]
+catalog-failed = The game catalog is unavailable
+catalog-failed-body = It could not be downloaded: { $why }. ASCEND tries again on the next start.
+library-filter = filter
+picker-filter = game name
+# Optional selector: $count
+page-search = search { $trainers } trainers
+page-search-none = search trainers
+page-search-key = Ctrl K
+page-add-game = Add game
+page-get-on = Get on { $store }
+page-add-manually = Add game manually...
+page-signed-out = Not signed in
+page-admin = Running as administrator: games run as administrator attach too
+page-overlay = Overlay
+page-star = Star
+page-folder = Open the game's folder
+page-launcher = Open in { $launcher }
+page-source = Game options
+page-overlay-default = Overlay: as in settings
+page-overlay-in-game = Overlay: in-game
+page-overlay-over = Overlay: over the game
+page-overlay-off = Overlay: off
+page-custom = Custom
+page-live = Live
+page-active = { $active }/{ $total } active
+page-idle = Idle
+page-log = Log
+page-binding = Press keys · Esc cancel · Bksp default
+page-binding-unbind = Press keys · Esc cancel · Bksp default · Del unbind
+page-hotkeys-on = Hotkeys on
+page-hotkeys-off = Hotkeys off
+disclaimer-title = Before you start
+disclaimer-lead = ASCEND is an unofficial app for your { $sources } account, not made or endorsed by { $sources }.
+disclaimer-does = What ASCEND does
+disclaimer-does-sign-in = Signs in to your account.
+disclaimer-does-ask = Gets your games, trainers and maps from { $sources }.
+disclaimer-does-download = Downloads missing components only when you press Download.
+disclaimer-does-local = Keeps your sign-in and settings on this PC.
+disclaimer-not = What ASCEND does not do
+disclaimer-not-password = Save your password or send it anywhere but { $sources }.
+disclaimer-not-change = Change your account or your { $sources } app.
+disclaimer-not-analytics = Collect analytics or send anything about you to its developers.
+disclaimer-risk = Trainers can get you banned in online games. Use them at your own risk.
+disclaimer-accept = I agree
+disclaimer-exit = Exit
+signed-out-title = Sign-in failed
+signed-out-body = ASCEND could not sign in to { $sources }. Make sure it is installed and signed in on this PC and that you are online, then try again. Trainers cannot load until it works.
+signed-out-no-browser = ASCEND reaches { $sources } through Microsoft Edge WebView2 Runtime, and it is not installed on this PC. Install it, then try again. Trainers cannot load until it works.
+signed-out-get-browser = Get WebView2
+signed-out-retry = Try again
+signed-out-why = Reason: { $why }
+signed-out-trying = Signing in…
+signed-out-close = Close
+signed-out-form-title = Sign in
+signed-out-unofficial = Unofficial sign-in
+signed-out-form-body = ASCEND is not made by { $sources }. Your password goes only to { $sources } and is not kept.
+signed-out-login = Email or username
+signed-out-password = Password
+signed-out-sign-in = Sign in
+signed-out-confirm = Confirm you are human in the small window
+signed-out-no-account = No account?
+signed-out-sign-up = Create one
+signed-out-reset = Forgot password?
+setup-title = Components
+setup-title-missing = Missing
+setup-body = ASCEND needs these to sign in and run trainers.
+setup-missing = Not on this PC
+setup-download = Download
+setup-update = Update to { $version }
+setup-cancel = Cancel
+setup-retry = Try again
+setup-why = Reason: { $why }
+setup-installing = Installing…
+setup-progress = { $done } of { $total } MB
+setup-progress-open = { $done } MB
+setup-check = Check for updates
+setup-checking = Checking…
+setup-current = Everything is up to date
+setup-open = Open
+page-minimize = Minimize
+page-maximize = Maximize
+page-restore = Restore
+
+## Library
+
+library-favorites = Favorites
+library-games = Games
+library-no-match = No games match
+library-add = + Add
+library-add-game = Add a game
+library-resize = Resize the game list
+library-live = Live
+library-scanning-tag = [ Scanning ]
+library-scanning = Looking for installed games
+library-scanning-body = Reading the game catalog and your launchers.
+library-empty-tag = [ No games ]
+library-empty = No installed games found
+library-empty-body = ASCEND looks in Steam, Epic, GOG, Ubisoft, Xbox, Rockstar and EA for games it has trainers for.
+library-source-exe = EXE  { $file }
+library-source-add = + Add .exe
+library-source-change = Change .exe
+library-source-remove = Remove .exe
+library-source-trainer = Change trainer...
+library-source-own-trainer = Its own trainer
+library-source-version = Version
+library-version-row = { $date } · { $count } mods
+library-version-latest = { $date } · { $count } mods · latest
+library-version-loading = Loading...
+library-version-none = No versions listed
+
+## Picker
+
+picker-title = Add a game
+picker-owned = More than one game matches: which one is it?
+picker-unowned = No catalog game matches: find it by name
+picker-in-library = { $store }  In library
+picker-prompt = Select the game's .exe
+picker-trainer-title = Choose a trainer
+picker-trainer = Its other stores first, then by name: a trainer for another build may not fit
+picker-in-use = In use
+picker-find-title = Find a game
+picker-find = Every trainer by name · ↑ ↓ to choose, Enter to open
+
+## Cheats
+
+cheats-failed-tag = [ No data ]
+cheats-failed = The cheat list is not downloaded
+cheats-failed-body = It could not be downloaded: { $why }. ASCEND tries again when you open the game.
+cheats-filter = filter mods
+cheats-pinned = Pinned
+cheats-kept = It is kept on disk after the first download.
+cheats-notes = Read before playing
+cheats-no-trainer-tag = [ No trainer ]
+cheats-no-trainer = No trainer for { $game } yet
+cheats-no-trainer-body = There is no trainer for this game yet. ASCEND will flag it in your library as soon as one ships.
+cheats-other-store = There is none for this store yet, but its { $store } release has one. Builds can differ between stores, so it may not fit yours.
+cheats-use-trainer = Use the { $store } trainer
+cheats-other-trainer = Other trainer...
+cheats-not-installed = Not installed · add the game to use its mods
+cheats-loading-tag = [ Loading ]
+cheats-loading = Loading the cheat list
+# Optional selector: $count
+cheats-shown = { $shown } mods
+cheats-no-match = No mods match the filter
+cheats-updated = Game updated
+cheats-updated-body = This build is newer than the trainer supports. Mods may not work until the trainer is updated.
+cheats-set = Set
+cheats-set-done = OK
+cheats-execute = Execute
+cheats-execute-done = Applied
+cheats-save = Save
+# Optional selector: $count
+cheats-saved = Saved { $saved }
+cheats-save-tip = The mods a run leaves on come back on at the next one.
+cheats-reset = Reset
+cheats-no-collections = No collections
+cheats-collect-tip = Keeps the mods that are on now as a collection.
+cheats-edit = Edit
+cheats-delete = Delete
+cheats-name-field = name
+cheats-cancel = Cancel
+cheats-name = Name
+cheats-icon = Icon
+# Optional selector: $count
+cheats-collection-mods = { $mods } mods
+cheats-edit-collection = Edit collection
+cheats-new-collection = New collection
+cheats-pin = Pin
+cheats-unpin = Unpin
+
+## Hotkeys
+
+hotkeys-press-keys = Press keys
+hotkeys-off = Off
+hotkeys-in-game = In game
+hotkeys-global = Global
+hotkeys-enabled = Hotkeys
+hotkeys-enabled-hint = trainer hotkeys during a run
+hotkeys-works-in = Works in
+hotkeys-works-in-hint = in game: only while the game is in front
+hotkeys-bind-hint = Esc cancel · Bksp default · Del unbind
+hotkeys-clash = { $keys } is used by { $name }
+hotkeys-clash-overlay = { $keys } is reserved for the overlay
+hotkeys-keep = Keep both
+hotkeys-rebind = Rebind
+hotkeys-shared-tip = another cheat has this hotkey too: both fire
+
+## Trainer
+
+trainer-none = No trainer
+trainer-mods = { $count } mods
+trainer-from = { $store } trainer
+trainer-version = v{ $version }
+trainer-version-unknown = Version unknown
+trainer-not-installed = Not installed
+trainer-update-pending = Update pending
+trainer-sessions = { $count ->
+    [one] { $count } session
+   *[other] { $count } sessions
+}
+trainer-played-min = { $count } min played
+# Optional selector: $count
+trainer-played-hours = { $hours } h played
+
+## Run
+
+run-no-cheats = the cheat list is not loaded
+run-preparing = Preparing the trainer
+run-launching = Starting the game
+run-waiting = Waiting for the game
+run-attaching = Loading the trainer
+run-stopping = Stopping the trainer
+run-stop = Stop
+run-launch = Launch + attach
+run-enter = Enter
+run-session = Session
+run-last-session = Last session
+run-active = Active
+run-hotkeys = Hotkeys
+run-idle = Trainer idle · controls unlock after launch
+run-unconfirmed-title = Game updated
+run-unconfirmed-body = This build is newer than the trainer supports, so some mods may not work until the trainer is updated. Play anyway?
+run-unconfirmed-skip = Always play
+run-ask-cancel = Cancel
+run-unconfirmed-play = Play anyway
+run-unconfirmed-ask = Ask on a game update
+run-unconfirmed-ask-hint = ask before launching a game newer than its trainer
+run-outside-title = Start the game yourself
+run-outside-body = This trainer attaches only to a game started outside ASCEND, and the game is not running. Start it, wait until it loads, then press Launch + attach.
+run-outside-start = Start game
+run-elevate-title = Game runs as administrator
+run-elevate-body = ASCEND has to run as administrator too to attach to it, its hotkeys and overlay included.
+run-elevate-restart = Restart as administrator
+run-rival-wait = Waiting for { $app } to close
+run-rival-close = Close { $app }
+run-rival-elevated = { $app } runs as administrator: close it yourself, then launch again
+
+## Map
+
+teleport-failed = Teleport failed: { $why }
+map-failed-tag = [ No map ]
+map-failed = The map is unavailable
+map-failed-body = It could not be loaded: { $why }.
+map-title = Map
+map-none = No interactive map for this game
+map-link = Link a map
+map-unlink = Unlink map
+map-link-title = Link a map
+map-link-caption = Which of these titles is this game?
+map-link-empty = No map source has a title by that name.
+map-refresh = Refresh
+map-tour = Map tour
+map-data = Data
+map-import-from = Import from { $source }
+map-loading-tag = [ Loading ]
+map-loading = Loading the map
+map-loading-body = Pins and tiles are kept on disk after the first time.
+map-search = find a place, a group, a word
+map-search-in = find here
+map-search-key = Ctrl F
+map-search-clear = Clear the search
+map-unfinished = Still being mapped: pins may be missing or move.
+map-view = View
+map-view-everything = Everything
+map-view-nothing = Nothing
+map-view-custom = Custom
+map-view-count = { $view } ({ $count })
+map-my-views = My views
+map-view-save-current = Save current as view…
+map-view-rename = Rename
+map-view-delete = Delete
+map-view-changed = You changed this view
+map-view-reset = Reset
+map-view-update = Update
+map-view-save-new = Save as new…
+map-view-show-only = Show only this
+map-view-show-all = Show everything
+map-view-save = Save view
+map-view-rename-title = Rename view
+map-view-name = Name
+map-view-cancel = Cancel
+map-view-keeps = What it keeps
+map-view-groups = Groups on the map
+map-view-found = Found filter
+map-view-all = All
+map-view-none = None
+map-view-some = { $names } ({ $shown } of { $all })
+map-view-kept = Kept per map, on this computer.
+map-found = Found
+map-found-count = Found
+map-found-in = Found · { $group }
+map-found-percent = · { $percent }%
+map-mark-found = Mark as found
+map-mark-all-found = Mark all as found
+map-clear-found = Clear found
+map-unfound = Unfound
+map-back = Back to all groups
+map-on-map = On map
+map-teleport = Teleport
+map-teleportable-only = Teleportable only
+map-teleport-here = Teleport here
+map-teleport-height = Teleport height
+map-teleport-height-hint = Added to the height of a teleport to the map's pins and points, in the game's units
+map-pin-here = Pin here
+map-pin-shot = Pin here with a shot
+map-confirm-teleport = Confirm teleport
+map-delete-pin = Delete pin
+map-delete-pin-hint = Removes it from My pins
+map-confirm-delete = Confirm delete
+map-confirm-delete-hint = Press again to delete it for good
+map-add-pin = Add my pin here
+map-my-pin = My pin
+map-my-pins = My pins
+# Optional selector: $count
+map-pin-name = My pin { $number }
+map-name-field = name this pin
+map-note-field = a note
+map-no-pins = Right click the map to add one.
+map-group = Group
+map-group-none = No group
+map-group-pick = Choose a group
+map-group-search = Find a group
+map-built-in = Built in
+map-my-map = My map
+map-mine = Mine
+map-group-new-in = New group in { $category }…
+map-category-new = New category…
+map-group-new = New group
+map-group-name = Name
+map-group-category = Category
+map-category-name = New category's name
+map-group-color = Color
+map-group-color-follows = The category's
+map-group-cancel = Cancel
+map-group-save = Save group
+map-icon = Icon
+map-icon-pick = Choose an icon
+map-icon-search = Find an icon
+map-icon-default = Default
+map-icon-upload = Upload…
+map-my-icons = My icons
+map-my-icon = My icon
+map-regions = Regions
+map-layer-regions = Regions
+# Optional selector: $count
+map-places = { $places } places
+map-no-matches = Nothing matches. Try a group or a shorter word.
+map-show-more = Show { $count } more
+map-nearby = Nearby
+map-copy = Copy
+map-copied = Copied
+map-hide-group = Hide all { $group } on the map
+map-hide-group-hint = Bring it back with On map in its list
+map-this-pin = This pin
+map-pin-hide = Hide this pin
+map-pin-hide-hint = Off the map and out of the counts
+map-pin-unhide = Show this pin
+map-pin-unhide-hint = Back on the map and in the counts
+map-pin-copy = Make my own copy
+map-pin-copy-hint = Hides the original and puts your copy in its group
+map-add-media = Add media
+map-media-remove = Remove
+map-hidden-pins = Hidden pins
+map-pin-drag = Alt + drag moves it
+map-video = Video
+map-photo = Photo
+map-layer-labels = Place names
+map-layer-clusters = Group close pins
+map-layer-mini-clusters = On the minimap too
+map-layer-rises = Heights nearby
+map-axis-x = X
+map-axis-y = Y
+map-axis-z = Z
+map-open = Open map
+map-sidebar = Toggle sidebar
+map-media = Media
+map-follow = Follow player
+map-zoom-in = Zoom in
+map-zoom-out = Zoom out
+map-layers = Layers
+map-style = Map style
+map-show-on-map = Show on map
+map-more = More
+map-keys-game = With the game in front
+map-pin-off = Start the game to pin where you stand
+map-follow-off = Start the game to follow
+map-teleport-off = Start the game to teleport
+map-this-spot = This spot
+map-pin-name-new = My pin { $number }
+map-teleported = Teleported
+map-pin-deleted = Pin deleted
+map-imported = Imported
+map-import-counts = Found { $found } · new pins { $added } · updated { $updated }
+map-import-failed = Not imported: { $why }
+map-pack-export = Export pack…
+map-pack-import = Import pack…
+map-pack-export-title = Export pack
+map-pack-import-title = Import pack
+map-pack-name = Name
+map-pack-author = Author
+map-pack-description = Description
+map-pack-holds = What it holds
+map-pack-counts = Pins { $pins } · groups { $groups } · categories { $categories } · hidden { $hidden }
+map-pack-size = Size about { $size }
+map-pack-with-progress = With my progress
+map-pack-with-views = With my views ({ $count })
+map-pack-views = Views { $count }
+map-pack-take-progress = With its progress (found only adds)
+map-pack-save = Export…
+map-pack-take = Import
+map-pack-restore = Restore
+map-pack-cancel = Cancel
+map-pack-pick = Choose a pack
+map-pack-file = Map pack
+map-pack-saved = Pack exported
+map-pack-not-saved = Not exported: { $why }
+map-pack-taken = Pack imported
+map-pack-restored = My map restored
+map-pack-unreadable = Not a pack, or a damaged one
+map-pack-by = By { $author } · revision { $revision }
+map-pack-revision = Revision { $revision }
+map-pack-elsewhere = This pack is for { $map }: open that map to import it.
+map-pack-own = Your own map: My map goes back to this version.
+map-pack-newer = Updates the one you have (revision { $revision }).
+map-pack-older = Older than the one you have (revision { $revision }).
+map-pack-same = You have this revision already.
+map-pack-remove = Remove pack
+map-pack-remove-again = Press again to remove
+map-pack-not-removed = Not removed: { $why }
+map-pack-pin-copy-hint = Yours to change; this one stays in its pack
+map-pin-show-anyway = Show anyway
+map-pin-show-anyway-hint = Back on the map, though a pack hides it
+map-pin-hidden-by = Hidden by { $who }
+map-hidden-by-you = you
+map-actions = Actions
+map-group-new-here = New group here…
+map-show-all = Show all
+map-hide-all = Hide all
+map-group-show = Show on map
+map-group-hide = Hide on map
+map-mark-unfound = Mark as not found
+map-group-edit = Edit group…
+map-group-edit-title = Edit group
+map-group-delete = Delete group…
+map-group-delete-title = Delete group
+map-group-delete-ask = Delete { $name }? Its pins stay, in My pins.
+map-category-edit = Edit category…
+map-category-new-title = New category
+map-category-edit-title = Edit category
+map-category-save = Save category
+map-category-delete = Delete category…
+map-category-delete-title = Delete category
+map-category-delete-ask = Delete { $name } and its groups? Their pins stay, in My pins.
+map-pin-delete = Delete pin…
+map-pin-delete-ask = Delete { $name } for good?
+map-delete = Delete
+map-pack-turn-on = Turn on
+map-pack-turn-off = Turn off
+map-pack-remove-menu = Remove pack…
+map-pack-remove-ask = Remove { $name }? Your found marks on its pins stay.
+map-pack-remove-yes = Remove
+map-fold-all = Fold all
+map-unfold-all = Unfold all
+map-new = New
+map-list-which = Which pins
+map-list-all = All
+map-list-from-packs = From packs
+map-pack-details = Details…
+map-pack-compare = Compare on map
+map-compare-original = Original
+map-compare-with-packs = With packs
+map-pack-changes = What this pack changes
+map-pack-added = Added
+map-pack-hidden = Hidden
+map-pack-replaced = Replaced by its copies
+map-pack-files = Files
+map-pack-in-group = { $category } / { $group }
+map-pack-groups-pins = { $groups ->
+    [one] 1 group
+   *[other] { $groups } groups
+} · { $pins ->
+    [one] 1 pin
+   *[other] { $pins } pins
+}
+map-pack-pins = { $count ->
+    [one] 1 pin
+   *[other] { $count } pins
+}
+map-pack-files-count = { $icons ->
+    [one] 1 icon
+   *[other] { $icons } icons
+} · { $media ->
+    [one] 1 media file
+   *[other] { $media } media files
+}
+map-with-key = { $name } ({ $key })
+map-keys-map = In the map
+map-find = Search
+map-sidebar-key = Ctrl B
+map-follow-key = F
+map-found-key = M
+map-teleport-key = T
+map-media-turn = Switch media
+map-media-turn-key = Shift ← →
+
+## Overlay
+
+overlay-dock-mods = Mods
+overlay-dock-map = Map
+overlay-dock-session = Session
+overlay-dock-minimap = Minimap
+overlay-minimap-tag = [ Minimap ]
+overlay-no-live-map = No live map
+overlay-no-live-map-hint = It follows you while a trainer that can place you runs in a game with a map.
+overlay-mode = Mode
+overlay-mode-hint = in-game: inside the game's picture where possible; the game keeps the focus
+overlay-mode-over = Over the game
+overlay-mode-in-game = In-game
+overlay-unavailable = In-game overlay unavailable
+overlay-unavailable-body = Looks like the in-game overlay isn't available for this game under Proton. Use the remote panel instead: on your phone, or in the Steam overlay's browser (Shift+Tab).
+overlay-unavailable-off = Disable overlay for this game
+overlay-unavailable-ok = OK
+overlay-hotkey = Hotkey
+overlay-hotkey-hint = modifiers and a free key; only while the game is in front
+overlay-minimap-hotkey = Minimap hotkey
+overlay-minimap-hotkey-hint = shows or hides the minimap
+overlay-zoom-in-hotkey = Minimap zoom in
+overlay-zoom-in-hotkey-hint = zooms the minimap in
+overlay-zoom-out-hotkey = Minimap zoom out
+overlay-zoom-out-hotkey-hint = zooms the minimap out
+overlay-settings = Overlay settings
+overlay-exclusive-title = Exclusive fullscreen
+overlay-exclusive-body = This game runs in exclusive fullscreen, where the overlay may not show and the game may minimize. For the best result, switch the game to borderless windowed in its video settings.
+overlay-exclusive-chip = Exclusive fullscreen: switch the game to borderless
+overlay-exclusive-skip = Don't show again
+overlay-exclusive-ok = OK
+overlay-exclusive-ask-hint = ask before opening over exclusive fullscreen
+
+## Settings
+
+settings = Settings
+settings-appearance = Appearance
+settings-overlay = Overlay
+settings-hotkeys = Hotkeys
+settings-app = App
+settings-resources = Resources
+settings-plugins = Plugins
+settings-about = About
+accent = Accent
+accent-hint = Marks live state only
+sidebar = Sidebar
+sidebar-hint = Leading item of a game row
+sidebar-number = Number
+sidebar-thumbnail = Thumbnail
+panels = Panels
+panels-hint = Map and session over the mods, or beside them
+panels-top = Top
+panels-side = Side
+banner = Game banner
+banner-hint = The game's art behind its title
+language = Language
+language-hint = the language of ASCEND's own texts
+language-system = System
+language-option = { $name } ({ $percent }%)
+language-override = Override
+language-folder = Open folder
+language-folder-tip = Open the locales folder for translation files
+language-export = Export
+language-export-tip = Write this language's file to translate what it lacks, without overwriting
+language-reload = Reload
+language-reload-tip = Reload translation files from disk
+close-to-tray = Close to tray
+close-to-tray-hint = the close button hides ASCEND; quit from the tray icon
+hide-from-capture = Hide from capture
+hide-from-capture-hint = screenshots, recordings and streams show no ASCEND window
+hide-from-capture-inside = In-game overlay is on: it is still captured, only the window is hidden
+folder-path = path to the folder
+folder-select = Select the folder
+folder-choices = Found folders
+settings-sounds = Sounds
+sounds-toggle-on = Switched on
+sounds-toggle-on-hint = a rising tone when a mod turns on
+sounds-toggle-off = Switched off
+sounds-toggle-off-hint = a falling tone when a mod turns off
+sounds-slider = Sliders
+sounds-slider-hint = a tick for each step; plays often while you drag
+sounds-number = Numbers
+sounds-number-hint = a tick when a value changes
+sounds-button = Buttons
+sounds-button-hint = a click when a button mod is applied
+sounds-selection = Choices
+sounds-selection-hint = a tone when another option is picked
+sounds-listen = Listen
+sounds-choose = Pick a WAV file to play instead
+sounds-reset = Back to the built-in sound
+sounds-refused = not a WAV file, or over 1 MB
+sounds-prompt = Pick a WAV file
+
+## Look
+
+look-preset = Presets
+look-preset-hint = Load or save a look
+look-preset-default = Default
+look-preset-web = Web
+look-name = Name
+look-save = Save
+look-rename = Rename
+look-delete = Delete
+look-refused-name = Give it a name
+look-refused-full = Too many saved looks: delete one
+look-refused-big = Too large to save
+look-accent-auto = Auto
+look-mode = Mode
+look-mode-hint = Dark or light
+look-mode-dark = Dark
+look-mode-light = Light
+look-style = Style
+look-style-hint = Soft, or a HUD's capitals and frames
+look-style-soft = Soft
+look-style-hud = HUD
+look-surface = Surface
+look-surface-hint = How panels sit over the page
+look-surface-flat = Flat
+look-surface-subtle = Subtle
+look-surface-glass = Glass
+look-stage = Background
+look-stage-hint = What lies behind everything
+look-stage-plain = Plain
+look-stage-clean = Clean
+look-stage-noisy = Noisy
+look-stage-grid = Grid
+look-stage-image = Image
+look-stage-video = Video
+look-media = File
+look-media-none = No file
+look-media-choose = Choose file
+look-blur = Blur
+look-blur-hint = Over the picture, in px
+look-fps = Max fps
+look-fps-hint = Frames a second the video draws
+look-dim = Dim
+look-dim-hint = How much of the page's color covers it
+look-density = Density
+look-density-hint = How much room a control takes
+look-density-compact = Compact
+look-density-comfortable = Comfortable
+look-density-spacious = Spacious
+look-motion = Motion
+look-motion-hint = How much of the interface moves
+look-motion-none = None
+look-motion-reduced = Reduced
+look-motion-full = Full
+look-theme = Theme
+look-layout = Layout
+look-color = Color
+look-details = Details
+look-advanced = Advanced
+look-lightness = Accent lightness
+look-lightness-hint = How light the picked color is
+look-chroma = Accent chroma
+look-chroma-hint = How vivid it is
+look-hue = Accent hue
+look-hue-hint = Where it sits on the color wheel
+look-contrast = Contrast
+look-contrast-hint = How strongly text and strokes stand off
+look-ground = Ground
+look-ground-hint = The page's lightness
+look-lift = Lift
+look-lift-hint = How far panels stand off the page
+look-pop-lift = Pop lift
+look-pop-lift-hint = The same for menus and dialogs
+look-tint = Tint
+look-tint-hint = The accent's hue in the greys
+look-veil = Veil
+look-veil-hint = Its own color over what is behind it
+look-frost = Frost
+look-frost-hint = The blur behind it, in px
+look-pop-veil = Pop veil
+look-pop-veil-hint = The same for menus and dialogs
+look-pop-frost = Pop frost
+look-pop-frost-hint = And their blur
+look-lens = Lens
+look-lens-hint = How far the edge bends what is behind
+look-radius = Radius
+look-radius-hint = How round the corners are, in px
+look-text = Text size
+look-text-hint = Body text, in px
+look-nose = Nose
+look-nose-hint = A pop points at its target
+look-font = Interface font
+look-mono = Mono font
+look-font-default = Default
+look-font-list = Installed fonts
+look-colors = Colors
+look-colors-hint = #RRGGBB, empty to derive
+look-color-page = Page
+look-color-text = Text
+look-color-success = Success
+look-color-warning = Warning
+look-color-danger = Danger
+look-color-info = Info
+look-color-unset = Derived
+look-file = Theme file
+look-file-hint = The look as JSON
+look-copy = Copy JSON
+look-paste = Paste JSON
+look-reset = Reset
+
+## Remote
+
+remote = Remote panel
+remote-open = Remote panel: control ASCEND from a phone
+nav-remote = Remote
+remote-switch = Phone access
+remote-hint = control ASCEND from a phone on this network
+remote-address = Address
+remote-address-hint = scan it with the phone; the code pairs once and renews every 5 minutes
+remote-failed = no network address to listen on
+remote-devices = Devices
+remote-devices-hint = paired phones and browsers; a revoked one is signed out at once
+remote-no-devices = no device yet
+remote-device = device { $number }
+remote-unknown-device = Browser
+remote-revoke = Revoke
+remote-trust = plain HTTP: anyone on this network can watch it. Trusted networks only.
+remote-blocked = Windows Firewall blocks phones
+remote-blocked-body = Allow ASCEND on private networks: Windows asks for administrator rights.
+remote-allow = Allow in firewall
+remote-allowing = Waiting for Windows
+remote-allow-failed = The firewall rule was not added: see the log.
+remote-public = This network is Public
+remote-public-body = Windows blocks phones on a Public network: make it Private if you trust it.
+remote-network-settings = Network settings
+remote-tips = If the phone does not connect
+remote-tip-network = The phone must be on this PC's network: not on mobile data, a guest Wi-Fi or a VPN.
+remote-tip-firewall = Windows Firewall can block ASCEND without asking, mostly on a Public network: make this network Private, or allow ASCEND in Windows Security > Firewall & network protection > Allow an app through firewall.
+remote-tip-isolation = Some routers keep Wi-Fi devices apart (AP or client isolation): turn it off, or try another network.
+remote-note-changed = The list changed: try again.
+remote-note-not-live = Start the game first.
+remote-note-busy = Another run is on, or the trainer is not there yet.
+remote-note-nothing-on = Turn some mods on first.
+remote-note-name = Name the collection first.
+remote-note-full = Too many collections for this trainer.
+
+## Plugins
+
+plugins-install = Install
+plugins-install-hint = a folder or .zip with a manifest.json; you approve its access first
+plugins-folder = Folder
+plugins-zip = ZIP
+plugins-pick-folder = Select the plugin's folder
+plugins-pick-zip = Select the plugin's .zip
+plugins-none = no plugin installed
+plugins-approve-title = Install { $name } { $version }?
+plugins-replaces = replaces version { $version }
+plugins-hosts = Fetches from
+plugins-links = Opens links to
+plugins-no-hosts = nothing
+plugins-new = New
+plugins-sandbox = It runs in a sandbox and reaches only these hosts. Install only plugins you trust.
+plugins-approve = Approve
+plugins-cancel = Cancel
+plugins-version = version { $version }, keeps { $size }
+plugins-remove = Remove
+plugins-value = value
+
+## Resources
+
+media-pictures = Pictures
+media-pictures-hint = game art and pin pictures
+media-tiles = Map tiles
+media-tiles-hint = the ground of the maps you opened
+media-videos = Videos
+media-videos-hint = pin clips
+resources-reading = Reading sizes...
+resources-in-use = In use
+resources-in-use-hint = everything ASCEND keeps on this PC
+resources-clear = Clear
+resources-on-restart = On restart
+resources-clears-on-restart = Clears on restart
+resources-clear-caches = Clear all caches
+resources-clear-caches-hint = your data below stays
+resources-clear-all = Clear all
+resources-limit = Media limit
+resources-limit-hint = past it, the media unused longest goes
+resources-limit-500m = 500 MB
+resources-limit-1g = 1 GB
+resources-limit-2g = 2 GB
+resources-limit-5g = 5 GB
+resources-limit-none = None
+resources-kept = Kept
+resources-progress = Map progress
+resources-progress-hint = found pins and your own pins
+resources-hotkeys = Hotkeys
+resources-hotkeys-hint = the keys you bound
+resources-logs = Logs
+resources-logs-hint = two files at most, read by Log
+resources-bytes = { $size } B
+resources-kilobytes = { $size } KB
+resources-megabytes = { $size } MB
+resources-gigabytes = { $size } GB
+
+## Log
+
+log-title = Log
+log-error = Error
+log-warn = Warn
+log-info = Info
+log-debug = Debug
+log-filter = filter log
+log-follow = Follow
+log-copy-all = Copy all
+log-copy = Copy { $count }
+log-copied = Copied
+log-clear = Clear
+log-folder = Folder
+log-detail-empty = Click a row to read and select the full record
+
+## About
+
+about-version = Version { $version }
+about-tagline = Based on Impulse · free and open source (GPL-3.0)
+about-intro = ASCEND – Game Control Suite is a new interface for Impulse, the free and open-source trainer client by kitbyte. Every feature is Impulse's own: ASCEND adds none and keeps its GPL-3.0 license.
+about-github = Impulse on GitHub
+about-github-hint = the open-source project ASCEND is built on: its code, its license and its history
+about-star = Star
+about-discord = Discord
+about-discord-hint = the Impulse community: questions, game and feature requests, chat
+about-join = Join
+about-bug = Found a bug?
+about-bug-hint = what happened and what you expected; the Log helps
+about-report = Report
+about-support = Support the Impulse author
+about-support-hint = Impulse is free and open source; a coffee funds its next update
+about-coffee = Buy a coffee
+about-contact = Contact the Impulse author
+about-contact-hint = for Impulse itself, or something private: { $address }
+about-email = Email
+alpha = Alpha
+plugins-alpha-hint = Experimental: a plugin may break after an update.
+remote-copy = copy the address
+
+## Updates
+
+update-title = Updates
+update-state-idle = version { $version }
+update-state-no-feed = version { $version } · no update channel is set up for this build
+update-state-current = you are on the latest version, { $version }
+update-state-skipped = version { $version } is skipped: Check now offers it again
+update-state-checking = checking for updates...
+update-state-available = version { $version } is available
+update-state-downloading = downloading { $version }...
+update-state-ready = { $version } is ready: restart ASCEND to install it
+update-check-failed = could not reach the release feed
+update-install-failed = the update could not be installed
+update-check = Check now
+update-changelog = Changelog
+update-channel = Update channel
+update-channel-hint = pre-releases come sooner, less tested; stable never downgrades
+update-channel-stable = Stable
+update-channel-pre = Pre-release
+update-auto = Check for updates
+update-auto-hint = at start and every few hours; nothing about you is sent
+update-title-available = Update available
+update-title-new = What's new in { $version }
+update-from-to = from { $current } to { $latest }
+update-later = Later
+update-skip = Skip this version
+update-restart = Restart now
+update-close = Close
+update-busy = a trainer is running: the update installs when you quit ASCEND
+update-no-notes = no release notes
+update-chip-available = Update { $version }
+update-chip-downloading = Downloading...
+update-chip-ready = Restart to update
+update-changelog-hint = what changed in every release
+update-open = Open
+
+## Help
+
+help = Help
+help-filter = search help
+help-tour = Tour
+help-start = Start
+help-no-match = Nothing matches: ask on Discord
+tour-next = Next
+tour-done = Done
+tour-back = Back
+tour-skip = Skip step
+tour-exit = End tour
+tour-missing = It is not on screen: skip this step or end the tour.
+tour-onboarding-title = Getting started
+tour-onboarding-keywords = start first basics overview where tour welcome
+tour-onboarding-search = Find any game with a trainer here, or press Ctrl K anywhere.
+tour-onboarding-add = A game missing from the list? Add it here by its executable.
+tour-onboarding-links = These links lead to Impulse, the open-source project ASCEND is built on: its GitHub, its Discord and support for its author.
+tour-onboarding-log = Something went wrong? The log here shows why. Please attach it when you open an issue.
+tour-onboarding-hotkey = Prefer a different key? Click a mod's hotkey, then press the keys you want.
+tour-onboarding-hotkeys = Hotkeys work while a game runs. To change one, open a game and click a mod's hotkey.
+tour-onboarding-settings = Open Settings to set up the overlay, hotkeys, sounds, language and the look of ASCEND.
+tour-onboarding-remote = Control your mods from your phone, or from the web browser in the Steam overlay.
+tour-onboarding-help = Stuck? Tours and answers are here, and F1 opens them too.
+tour-map-title = The map
+tour-map-view = Choose what the map shows here, or save the filters you set as a view and come back to them in one click. Packs can bring views of their own.
+tour-map-menus = Right-click a row to show only that group, mark all its pins found, or edit a group you made. Right-click the map to add your own pin there, or to teleport there where the trainer can.
+tour-map-layers = Change the map's style and choose what it shows.
+tour-map-more = This menu holds pins at your position, packs and the map's keys. Open it to go on.
+tour-map-pin-here = While the game runs, drop a pin where you stand, with a screenshot if you like. Both have hotkeys that work in the game too.
+tour-map-packs = Is the map out of date, or missing the small things? A pack from another player adds their pins, hides the ones gone from the game and moves the ones that drifted. Import one here, or export yours to share it. You can turn a pack off at any time, and your own pins stay as they are.
+tour-map-again = You can take this tour again from here at any time.
+answer-missing-game-title = My game is not in the list
+answer-missing-game-body = ASCEND lists the games your launchers know. Search (Ctrl K) finds any game with a trainer; Add game takes one installed elsewhere by its executable.
+answer-missing-game-keywords = not found missing list add exe executable detect installed
+answer-hotkeys-title = Hotkeys do nothing
+answer-hotkeys-body = Hotkeys work while a trainer runs. In Settings, Hotkeys: check they are on; In game listens only while the game is in front.
+answer-hotkeys-keywords = hotkeys keys keyboard not working
+answer-overlay-title = The overlay does not show
+answer-overlay-body = In exclusive fullscreen the overlay may not show: switch the game to borderless windowed. The game's options (⋯) switch the overlay between in-game and over the game.
+answer-overlay-keywords = overlay hud not visible fullscreen exclusive borderless
+
+## Wand
+
+wand-store-maps = Maps
+wand-store-maps-hint = pins, regions and icons
+wand-store-catalog = Catalog
+wand-store-catalog-hint = the games and your account name
+wand-store-trainers = Trainers
+wand-store-trainers-hint = cheat lists
+wand-store-trainer-files = Trainer files
+wand-store-trainer-files-hint = trainer DLLs from the CDN
+wand-store-browser = Browser
+wand-store-browser-hint = WebView2 cache
+wand-folder = Wand folder
+wand-folder-hint = where the trainer binaries are read from
+wand-folder-empty = no Wand trainer files in this folder
+wand-folder-unset = Wand's trainer files are missing
+wand-part-files = Trainer files
+wand-part-files-site = Install Wand from its site and sign in there (recommended)
+wand-part-files-about =Wand's files that run trainers, about 70 MB
+wand-part-browser = WebView2 Runtime
+wand-part-browser-about = Microsoft's browser for signing in, about 300 MB
+wand-files-unsigned = a downloaded file is not signed by WeMod
+wand-browser-unfinished = the WebView2 installer did not finish
+wand-category-challenge = Challenge mods
+wand-category-enemies = Enemies
+wand-category-game = Game
+wand-category-inventory = Inventory
+wand-category-physics = Physics
+wand-category-player = Player
+wand-category-stats = Stats
+wand-category-teleport = Teleport
+wand-category-vehicles = Vehicles
+wand-category-weapons = Weapons
+wand-signed-out = your Wand session has ended: sign in again
+wand-not-installed = you are not signed in to Wand
+wand-login-refused = wrong email, username or password
+wand-login-unchecked = the security check was not accepted, try again
+wand-login-unfinished = the security check did not finish, try again
+wand-form-google = An account made with Google has no password yet: reset it to set one.
+wand-form-wine = Or copy %APPDATA%\wemod from a Windows PC signed in to Wand to ~/.local/share/ascend/Roaming/wemod and start again.
+wand-probe-failed = the connection check to Wand also failed. Check your connection, VPN or proxy settings
+wand-probe-ok = the connection check to Wand passed, but the API request failed for an unknown reason
+wand-proxy-missing = Wand's folder has no GameLauncher.exe, update Wand or set its current folder
+wand-proxy-failed = could not prepare the game to start without its anti-cheat
+wand-proxy-restart = the game's anti-cheat is running: close the game and start it with the trainer
+wand-service-silent = Wand's service did not answer, update Wand or set its current folder
+wand-activate-unsupported = this trainer needs Wand's own way of loading it, which is not supported yet
+wand-trainer-file-missing = the trainer file was not found (404): open the game again or run the trainer once in Wand
+
+## Panel
+
+panel-brand = ASCEND · Remote
+panel-no-game = No game open
+panel-dock-no-run = Not playing
+panel-drawer-close = Close
+panel-search-clear = Clear the search
+panel-link-open = Online
+panel-link-connecting = Linking
+panel-link-lost = Offline
+panel-connection-title = Connection
+panel-connection-close = Close the connection panel
+panel-connection-pairing = To pair another device, click the phone button in ASCEND's title bar and scan the QR code with it.
+panel-connection-follows = The language and the accent follow ASCEND.
+panel-placeholder-refused = Pairing failed
+panel-placeholder-refused-body = The code was used, expired or tried too often. Scan the QR code in ASCEND again.
+panel-placeholder-outdated = Reload needed
+panel-placeholder-outdated-body = ASCEND was updated: this page is older than it.
+panel-placeholder-reload = Reload
+panel-placeholder-offline = Not connected
+panel-placeholder-offline-body = Open ASCEND on your PC, click the phone button in its title bar, turn phone access on and scan the QR code. This device must be on the same network.
+panel-placeholder-connecting = Connecting to ASCEND
+panel-placeholder-pick = Pick a game
+panel-placeholder-pick-body = No game is open. Open the library and choose one.
+panel-placeholder-browse = Open the library
+panel-library-title = Library
+panel-library-close = Close the library
+panel-library-count = { $count ->
+    [one] { $count } game
+   *[other] { $count } games
+}
+panel-library-search = Search games
+panel-library-playing = Now playing
+panel-library-favorites = Favorites
+panel-library-all = All games
+panel-library-open = Open
+panel-library-no-match = No game matches “{ $query }”
+panel-library-empty = The library is empty.
+panel-game-start = Start the game and the trainer
+panel-game-stop = Stop the trainer
+panel-game-favorite = Add to favorites
+panel-game-unfavorite = Remove from favorites
+panel-run-idle = Not running
+panel-run-starting = Starting
+panel-run-live = Trainer on
+panel-run-stopping = Stopping
+panel-run-failed = Did not start
+panel-sheet-none = No trainer yet
+panel-sheet-none-body = There is no trainer for this game yet. ASCEND flags it in the library as soon as one ships.
+panel-sheet-pending = Loading the cheat list
+panel-sheet-failed = The cheat list is not downloaded
+panel-sheet-search = Search mods
+panel-sheet-start-first = Start the game to use the mods.
+panel-sheet-no-match = No mod matches “{ $query }”
+panel-sheet-matches = { $count ->
+    [one] { $count } match
+   *[other] { $count } matches
+}
+panel-sheet-end = End · { $count ->
+    [one] { $count } mod
+   *[other] { $count } mods
+}
+panel-section-mods = { $count ->
+    [one] { $count } mod
+   *[other] { $count } mods
+}
+panel-section-mods-on = { $count ->
+    [one] { $count } mod
+   *[other] { $count } mods
+} · { $on }/{ $toggles } on
+panel-cheat-pin = Pin { $name }
+panel-cheat-unpin = Unpin { $name }
+panel-actions-reset = Reset
+panel-actions-collect = Collection
+panel-actions-forget = Delete the collection { $name }
+panel-collect-title = New collection
+panel-collect-tip = Keeps the mods that are on now as a collection.
+panel-collect-name = Name
+panel-collect-cancel = Cancel
+panel-collect-save = Save
+panel-collect-close = Close
+panel-control-press = Activate
+panel-control-apply = Apply
+panel-control-value = { $name }: value
+panel-control-decrease = Decrease { $name }
+panel-control-increase = Increase { $name }
+panel-control-no-options = No options

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" height="200">
+  <title>ASCEND – Game Control Suite</title>
+  <rect x="20" y="20" width="160" height="160" rx="38" fill="#7094C4"/>
+  <path d="M111 142 L135 99 L159 142 Z" fill="#D4E4F6"/>
+  <path d="M43 142 L94 51 L145 142 H117 L94 101 L71 142 Z" fill="#FFFFFF"/>
+  <text x="214" y="112" font-family="'Segoe UI Variable Display','Segoe UI',system-ui,sans-serif" font-size="72" font-weight="600" letter-spacing="10" fill="#19222E">ASCEND</text>
+  <text x="217" y="154" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif" font-size="24" font-weight="500" letter-spacing="6" fill="#626B78">GAME CONTROL SUITE</text>
+</svg>

@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+const post = (path, body) => fetch('http://impulse.localhost' + path, { method: 'POST', mode: 'no-cors', body });
+// Only a reachability hint: an opaque response tells us nothing about the failed endpoint.
+async function probe(url) {
+  try {
+    await fetch(new URL(url).origin + '/', {
+      mode: 'no-cors', credentials: 'omit', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15000),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+window.impulse = async ({ id, method, url, headers, body }) => {
+  let reply, status;
+  try {
+    // Bounds the body too: a reply that never comes would leave its caller waiting.
+    // Refuse redirects so credential-bearing POST forms are never forwarded across origins.
+    const res = await fetch(url, { method, headers, body, redirect: 'error', signal: AbortSignal.timeout(120000) });
+    status = res.status;
+    reply = { id, status, body: await res.text() };
+  } catch (e) {
+    const error = e instanceof TypeError ? 'TypeError' : e?.name === 'TimeoutError' ? 'timed out' : 'browser request failed';
+    const probe_ok = status === undefined && error === 'TypeError' ? await probe(url) : undefined;
+    reply = { id, status, error, probe_ok };
+  }
+  post('/response', JSON.stringify(reply));
+};
+// WeMod's Turnstile page answers its parent on `file://`, as it does in Wand's own window.
+let frame;
+addEventListener('message', ({ source, data }) => {
+  if (frame && source === frame.contentWindow && typeof data?.type === 'string') post('/challenge', JSON.stringify({ type: data.type, token: data.token }));
+});
+window.impulseChallenge = () => {
+  frame?.remove();
+  frame = Object.assign(document.createElement('iframe'), { src: 'https://www.wemod.com/webview/turnstile?host=app&lang=en&interaction_only=1', width: 300, height: 65 });
+  frame.style.border = 'none';
+  document.body.append(frame);
+};
+// A challenge nobody waits for: its late answers go nowhere.
+window.impulseChallengeEnd = () => {
+  frame?.remove();
+  frame = undefined;
+};
+post('/ready', '');
+</script>

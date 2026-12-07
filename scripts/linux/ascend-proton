@@ -1,0 +1,209 @@
+#!/bin/sh
+# ASCEND in a game's Proton prefix.
+#   curl -fsSL https://raw.githubusercontent.com/<owner>/<name>/master/scripts/linux/ascend-proton | ASCEND_REPO=<owner>/<name> sh
+#     installs this script as ~/.local/bin/ascend-proton, ASCEND.exe, WebView2's installer and the Steam
+#     compatibility tool "ASCEND"; run it again to update.
+#   The tool (a game's Properties > Compatibility, or Steam Play's default) runs the game with Proton through this
+#   script; so does the launch option `ascend-proton %command%`.
+#     ASCEND takes the game's place in Proton's command: it starts the game in the same Wine session, attaches the
+#     trainer and ends with the game. The first start in a prefix sets the prefix up.
+set -eu
+
+# ASCEND's own repository (owner/name): where this script and ASCEND.exe are downloaded from.
+# Only installing needs it; a game's start through Steam does not.
+repo="${ASCEND_REPO:-}"
+# Not XDG_DATA_HOME: a terminal and Steam may see different ones.
+data="$HOME/.local/share/ascend"
+ascend="${ASCEND_EXE:-$data/ASCEND.exe}"
+bin="$HOME/.local/bin"
+# Proton Experimental: Steam installs it when asked.
+experimental=1493710
+
+quote() { printf "'%s'" "$(printf %s "$1" | sed "s/'/'\\\\''/g")"; }
+winpath() { case $1 in /*) printf 'Z:%s' "$1" | tr / '\\' ;; *) printf %s "$1" ;; esac; }
+# Steam hides stderr: a desktop notice too.
+say() {
+    echo "ascend-proton: $*" >&2
+    command -v notify-send >/dev/null && notify-send -a ASCEND ASCEND "$*" 2>/dev/null || true
+}
+# A temporary file of this run: an unfinished download is never in place.
+fetch() { curl -fL --progress-bar -o "$2.$$.part" "$1" && mv "$2.$$.part" "$2"; }
+vdf_value() { sed -n "s/^[[:space:]]*\"$1\"[[:space:]]*\"\\(.*\\)\"/\\1/p" "$2" 2>/dev/null || true; }
+
+steam_root() {
+    for dir in "$HOME/.steam/root" "$HOME/.local/share/Steam"; do
+        [ -d "$dir/steamapps" ] && { (cd "$dir" && pwd -P); return; }
+    done
+    return 1
+}
+libraries() { echo "$1"; vdf_value path "$1/steamapps/libraryfolders.vdf"; }
+
+# ASCEND_PROTON (a folder, or a tool's folder name), else the newest Proton, Experimental, then a custom one.
+find_proton() {
+    case ${ASCEND_PROTON:-} in /*) echo "$ASCEND_PROTON"; return ;; esac
+    root=$(steam_root) || return 1
+    # `if`, not `&&`: dash keeps `set -e` in `$(...)` under `||` too, and a loop's last failed test would end it
+    # (a library without Proton, `Proton EasyAntiCheat Runtime`).
+    found=$(
+        libraries "$root" | while read -r lib; do
+            for dir in "$lib/steamapps/common/Proton "*; do if [ -x "$dir/proton" ]; then echo "$dir"; fi; done
+        done
+        for dir in "$root/compatibilitytools.d"/*; do if [ -x "$dir/proton" ]; then echo "$dir"; fi; done
+    )
+    # A library may be listed twice; a grep that finds nothing would end the group too.
+    if [ -n "${ASCEND_PROTON:-}" ]; then
+        pick=$(printf '%s\n' "$found" | while read -r dir; do if [ "${dir##*/}" = "$ASCEND_PROTON" ]; then echo "$dir"; fi; done | head -n 1)
+    else
+        pick=$({ printf '%s\n' "$found" | grep '/Proton [0-9]' | newest
+                 printf '%s\n' "$found" | grep '/Proton - Experimental$' || true
+                 printf '%s\n' "$found" | grep -v '/steamapps/common/' | newest; } | grep . | head -n 1)
+    fi
+    [ -n "$pick" ] && echo "$pick"
+}
+
+# The newest of the folders on stdin by their names: by whole paths another library's older Proton would win.
+newest() { awk -F/ '{ print $NF "\t" $0 }' | sort -V | tail -n 1 | cut -f 2-; }
+
+# The Steam Linux Runtime Proton's manifest asks for, as Steam would wrap it; a missing one Steam is asked to install.
+runtime() {
+    id=$(vdf_value require_tool_appid "$1/toolmanifest.vdf")
+    [ -n "$id" ] || return 0
+    entry=$(libraries "$(steam_root)" | while read -r lib; do
+        dir=$(vdf_value installdir "$lib/steamapps/appmanifest_$id.acf")
+        [ -n "$dir" ] && [ -x "$lib/steamapps/common/$dir/_v2-entry-point" ] && echo "$lib/steamapps/common/$dir/_v2-entry-point"
+        true
+    done | head -n 1)
+    [ -n "$entry" ] && { echo "$entry"; return 0; }
+    say "${1##*/} needs the Steam Linux Runtime: Steam installs it now, start the game again once it is done"
+    xdg-open "steam://install/$id" >/dev/null 2>&1 || true
+    return 1
+}
+
+install_tool() {
+    root=$(steam_root) || {
+        [ -d "$HOME/.var/app/com.valvesoftware.Steam" ] && echo "Flatpak Steam cannot run tools from your home folder: use Steam from your distribution." >&2
+        echo "Steam was not found: install Steam, start it once, then run this again." >&2
+        return 1
+    }
+    tool="$root/compatibilitytools.d/ASCEND"
+    mkdir -p "$tool"
+    printf '"compatibilitytools"\n{\n  "compat_tools"\n  {\n    "ASCEND"\n    {\n      "install_path" "."\n      "display_name" "ASCEND"\n      "from_oslist" "windows"\n      "to_oslist" "linux"\n    }\n  }\n}\n' > "$tool/compatibilitytool.vdf"
+    printf '"manifest"\n{\n  "version" "2"\n  "commandline" "/ascend %%verb%%"\n  "use_sessions" "1"\n  "compatmanager_layer_name" "proton"\n}\n' > "$tool/toolmanifest.vdf"
+    printf '#!/bin/sh\nexec %s --steam-tool "$@"\n' "$(quote "$bin/ascend-proton")" > "$tool/ascend"
+    chmod +x "$tool/ascend"
+    if ! find_proton >/dev/null; then
+        echo "Steam has no Proton yet: asking it to install Proton Experimental."
+        xdg-open "steam://install/$experimental" >/dev/null 2>&1 || echo "Install Proton Experimental from your Steam library (Tools)." >&2
+    fi
+}
+
+install() {
+    command -v curl >/dev/null || { echo "ascend-proton needs curl: install it with your package manager." >&2; exit 1; }
+    [ -n "$repo" ] || { echo "ascend-proton: set ASCEND_REPO=owner/name, the repository ASCEND is released from." >&2; exit 1; }
+    mkdir -p "$bin" "$data/Local/ASCEND/webview2"
+    fetch "https://raw.githubusercontent.com/$repo/master/scripts/linux/ascend-proton" "$bin/ascend-proton"
+    chmod +x "$bin/ascend-proton"
+    # ASCEND updates itself once there.
+    if [ ! -f "$ascend" ]; then
+        release="https://github.com/$repo/releases/latest/download"
+        if command -v unzip >/dev/null && fetch "$release/ASCEND.zip" "$data/ASCEND.zip"; then
+            unzip -p "$data/ASCEND.zip" ASCEND.exe > "$ascend.$$.part"
+            mv "$ascend.$$.part" "$ascend"
+            rm -f "$data/ASCEND.zip"
+        else
+            fetch "$release/ASCEND.exe" "$ascend"
+        fi
+    fi
+    # ASCEND runs it in each game's prefix on its first start there.
+    installer="$data/Local/ASCEND/webview2/MicrosoftEdgeWebView2RuntimeInstallerX64.exe"
+    [ -f "$installer" ] || fetch 'https://go.microsoft.com/fwlink/?linkid=2124701' "$installer"
+    # Called alone: under `||` a failed write inside would not stop it.
+    install_tool
+    printf '\nDone. Restart Steam, then pick "ASCEND" as the compatibility tool:\n'
+    printf '  one game: its Properties > Compatibility > Force the use of a specific Steam Play compatibility tool\n'
+    printf '  all games: Settings > Compatibility > Default compatibility tool\n'
+}
+
+# Proton cannot make a prefix on a Windows drive (its `c:` link): one never made there moves to the home folder,
+# behind a link Steam follows. The link is made first (exFAT and FAT have none); what an earlier try left is kept aside.
+relocate() {
+    compat=${STEAM_COMPAT_DATA_PATH%/}
+    [ -L "$compat" ] || [ -L "$compat/pfx/dosdevices/c:" ] && return 0
+    case ${compat##*/} in '' | *[!0-9]*) return 0 ;; esac
+    case $(stat -f -c %T "$compat" 2>/dev/null) in fuse* | ntfs* | exfat | msdos | vfat) ;; *) return 0 ;; esac
+    home_copy="$data/compatdata/${compat##*/}"
+    if mkdir -p "$home_copy" && ln -s "$home_copy" "$compat.$$" 2>/dev/null; then
+        { rmdir "$compat" 2>/dev/null || mv "$compat" "$compat.unmade.$$"; } && mv "$compat.$$" "$compat" && return 0
+        rm -f "$compat.$$"
+    fi
+    say "this game's Proton prefix is on a Windows drive, where Proton cannot make it: move the game to a Linux drive"
+}
+
+# Runs a Windows program in the game's prefix.
+in_prefix() { eval "$launcher \"\$@\""; }
+
+# Errors are checked one by one: `set -e` is off in a tested call.
+prepare() (
+    # ASCEND draws its own frame: Wine's would make a second one around it.
+    in_prefix reg add 'HKCU\Software\Wine\AppDefaults\ASCEND.exe\X11 Driver' /v Decorated /d N /f || exit 1
+    # Shared by every prefix: Wand's sign-in and install when copied from Windows, then ASCEND's folder, whose link
+    # marks the prefix as set up.
+    for link in Roaming/wemod Local/Wand Local/ASCEND; do
+        mkdir -p "$data/$link" "$(dirname "$appdata/$link")" || exit 1
+        [ -L "$appdata/$link" ] && continue
+        if [ -e "$appdata/$link" ]; then
+            say "$appdata/$link is a folder of this prefix: move it away to share it"
+            exit 1
+        fi
+        ln -s "$data/$link" "$appdata/$link" || exit 1
+    done
+)
+
+launch() {
+    # Proton's words, up to the game's executable.
+    launcher=
+    while [ $# -gt 0 ]; do
+        case $1 in *.[eE][xX][eE]) break ;; esac
+        launcher="$launcher $(quote "$1")"
+        shift
+    done
+    if [ $# -eq 0 ]; then
+        say "not a Proton game: it starts without ASCEND"
+    elif [ ! -f "$ascend" ]; then
+        say "$ascend is missing, the game starts alone: run the installer again"
+    else
+        appdata="${STEAM_COMPAT_DATA_PATH:?ascend-proton runs from Steam}/pfx/drive_c/users/steamuser/AppData"
+        relocate
+        [ -L "$appdata/Local/ASCEND" ] || prepare || say "setting the prefix up failed, tried again at the next start"
+        game=$1
+        shift
+        set -- "$ascend" --game "$(winpath "$game")" "$@"
+    fi
+    eval "exec $launcher \"\$@\""
+}
+
+# Steam runs the tool as `ascend <verb> <command>`; only the game's start gets ASCEND.
+tool() {
+    verb=$1
+    proton=$(find_proton) || {
+        say "no Proton found: install Proton Experimental in Steam (Library > Tools)"
+        xdg-open "steam://install/$experimental" >/dev/null 2>&1 || true
+        exit 1
+    }
+    [ -z "${STEAM_COMPAT_DATA_PATH:-}" ] || relocate
+    export STEAM_COMPAT_TOOL_PATHS="$proton${STEAM_COMPAT_TOOL_PATHS:+:$STEAM_COMPAT_TOOL_PATHS}"
+    slr=$(runtime "$proton") || exit 1
+    if [ -n "$slr" ]; then set -- "$slr" --verb="$verb" -- "$proton/proton" "$@"; else set -- "$proton/proton" "$@"; fi
+    [ "$verb" = waitforexitandrun ] && launch "$@"
+    exec "$@"
+}
+
+# Last, so a download cut short runs nothing.
+if [ $# -eq 0 ]; then
+    install
+elif [ "$1" = --steam-tool ]; then
+    shift
+    tool "$@"
+else
+    launch "$@"
+fi

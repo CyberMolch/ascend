@@ -1,0 +1,138 @@
+[
+  {
+    "tag": "en",
+    "name": "English",
+    "script": "latin",
+    "match": ["en"],
+    "fonts": ["Chakra Petch"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "zh-CN",
+    "name": "简体中文",
+    "script": "cjk",
+    "match": ["zh", "zh-Hans"],
+    "fonts": ["Microsoft YaHei UI"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "zh-TW",
+    "name": "繁體中文",
+    "script": "cjk",
+    "match": ["zh-Hant", "zh-TW", "zh-HK", "zh-MO"],
+    "fonts": ["Microsoft JhengHei UI"],
+    "fallbacks": ["Chakra Petch", "Microsoft YaHei UI"]
+  },
+  {
+    "tag": "ja",
+    "name": "日本語",
+    "script": "cjk",
+    "match": ["ja"],
+    "fonts": ["Yu Gothic UI", "Meiryo"],
+    "fallbacks": ["Yu Gothic UI", "Meiryo", "Chakra Petch"]
+  },
+  {
+    "tag": "ko",
+    "name": "한국어",
+    "script": "hangul",
+    "match": ["ko"],
+    "fonts": ["Malgun Gothic"],
+    "fallbacks": ["Malgun Gothic", "Chakra Petch", "Microsoft YaHei UI"]
+  },
+  {
+    "tag": "fr",
+    "name": "Français",
+    "script": "latin",
+    "match": ["fr"],
+    "fonts": ["Chakra Petch"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "de",
+    "name": "Deutsch",
+    "script": "latin",
+    "match": ["de"],
+    "fonts": ["Chakra Petch"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "es",
+    "name": "Español",
+    "script": "latin",
+    "match": ["es"],
+    "fonts": ["Chakra Petch"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "it",
+    "name": "Italiano",
+    "script": "latin",
+    "match": ["it"],
+    "fonts": ["Chakra Petch"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "pt-BR",
+    "name": "Português (Brasil)",
+    "script": "latin",
+    "match": ["pt"],
+    "fonts": ["Chakra Petch"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "pl",
+    "name": "Polski",
+    "script": "latin",
+    "match": ["pl"],
+    "fonts": ["Chakra Petch"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "tr",
+    "name": "Türkçe",
+    "script": "latin",
+    "match": ["tr"],
+    "fonts": ["Chakra Petch"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "ru",
+    "name": "Русский",
+    "script": "cyrillic",
+    "match": ["ru"],
+    "fonts": ["Exo 2"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "uk",
+    "name": "Українська",
+    "script": "cyrillic",
+    "match": ["uk"],
+    "fonts": ["Exo 2"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "th",
+    "name": "ไทย",
+    "script": "latin",
+    "match": ["th"],
+    "fonts": ["Chakra Petch"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  },
+  {
+    "tag": "hi",
+    "name": "हिन्दी",
+    "script": "devanagari",
+    "match": ["hi"],
+    "fonts": ["Nirmala UI"],
+    "fallbacks": ["Nirmala UI", "Chakra Petch", "Microsoft YaHei UI"]
+  },
+  {
+    "tag": "id",
+    "name": "Bahasa Indonesia",
+    "script": "latin",
+    "match": ["id", "in"],
+    "fonts": ["Chakra Petch"],
+    "fallbacks": ["Microsoft YaHei UI"]
+  }
+]

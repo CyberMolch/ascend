@@ -1,0 +1,1106 @@
+## Shared
+
+off = Kapalı
+on = Açık
+decrease = Azalt
+increase = Artır
+reveal = Şifreyi göster
+previous = Önceki
+next = Sonraki
+close = Kapat
+cancel = İptal
+# A number's marks: between thousands, before decimals.
+number-group = .
+number-decimal = ,
+
+## Tray: Windows menu words
+
+tray-open = ASCEND'u aç
+tray-stop = Trainerı durdur
+tray-overlay = Overlay
+tray-quit = Çık
+
+## Failures: a kind's words fit after "It could not be loaded:"
+
+failure-offline = bağlantı yok
+failure-no-browser = Microsoft Edge WebView2 Runtime kurulu değil
+failure-signed-out = giriş yapılmadı
+failure-not-found = bulunamadı
+failure-unsupported = henüz desteklenmiyor
+failure-setup-needed = bir ayar eksik. Ayarlar → Genel bölümüne bak
+failure-game-not-found = oyun bulunamadı
+failure-launch-failed = başlatıcı oyunu başlatamadı, ayrıntılar logda
+failure-not-started = oyun zamanında başlamadı: başlatıcısını kontrol edip tekrar deneyin
+failure-not-running = oyun zamanında başlatılmadı: oyunu kendiniz başlatıp tekrar deneyin
+failure-external-launch = bu trainer yalnızca kendiniz başlattığınız bir oyunla çalışır: oyunu başlatın, sonra Oyun + trainer düğmesine basın
+failure-game-exited = oyun, trainer bağlanmadan kapandı
+failure-refused = reddedildi
+failure-elevated = oyun yönetici olarak çalışıyor: ASCEND'u yönetici olarak yeniden başlat
+failure-protected = oyunun koruması trainer'lara izin vermiyor
+failure-needs-64 = trainer oyunun 64 bit sürümünü istiyor: o sürümü başlatın
+failure-needs-32 = trainer oyunun 32 bit sürümünü istiyor: o sürümü başlatın
+failure-load-failed = trainer oyuna yüklenemedi, ayrıntılar logda
+failure-trainer-failed = trainer oyunda başlamadı, ayrıntılar logda
+failure-restart = oyun zaten çalışıyor: kapat, sonra buradan başlat
+failure-internal = bir şeyler ters gitti, ayrıntılar logda
+failure-place = { $why }. Ayarlar → Genel bölümüne bak
+
+## Page
+
+catalog-failed-tag = [ Katalog yok ]
+catalog-failed = Oyun kataloğu açılamadı
+catalog-failed-body = İndirilemedi: { $why }. ASCEND bir sonraki açılışta tekrar dener.
+library-filter = filtrele
+picker-filter = oyun adı
+# Optional selector: $count
+page-search = { $trainers } trainer içinde ara
+page-search-none = trainer ara
+page-search-key = Ctrl K
+page-add-game = Oyun ekle
+page-get-on = { $store } üzerinden al
+page-add-manually = Oyunu elle ekle...
+page-signed-out = Oturum yok
+page-admin = Yönetici olarak çalışıyor: yönetici olarak çalışan oyunlara da bağlanır
+page-overlay = Overlay
+page-star = Favori
+page-folder = Oyunun klasörünü aç
+page-launcher = { $launcher } üzerinden aç
+page-source = Oyun seçenekleri
+page-overlay-default = Overlay: ayarlardaki gibi
+page-overlay-in-game = Overlay: oyun içi
+page-overlay-over = Overlay: oyun üstü
+page-overlay-off = Overlay: kapalı
+page-custom = Özel
+page-live = Aktif
+page-active = { $active }/{ $total } açık
+page-idle = Boşta
+page-log = Log
+page-binding = Tuşlara bas · Esc iptal · Bksp sıfırla
+page-binding-unbind = Tuşlara bas · Esc iptal · Bksp sıfırla · Del kaldır
+page-hotkeys-on = Kısayol açık
+page-hotkeys-off = Kısayol kapalı
+disclaimer-title = Başlamadan önce
+disclaimer-lead = ASCEND, { $sources } hesabın için resmi olmayan bir uygulamadır; { $sources } tarafından yapılmamış ve onaylanmamıştır.
+disclaimer-does = ASCEND ne yapar
+disclaimer-does-sign-in = Hesabına giriş yapar.
+disclaimer-does-ask = Oyunlarını, trainerları ve haritaları { $sources } üzerinden alır.
+disclaimer-does-download = Eksik bileşenleri yalnızca İndir'e bastığında indirir.
+disclaimer-does-local = Oturumunu ve ayarlarını bu bilgisayarda saklar.
+disclaimer-not = ASCEND ne yapmaz
+disclaimer-not-password = Şifreni kaydetmez ve { $sources } dışında hiçbir yere göndermez.
+disclaimer-not-change = Hesabını veya { $sources } uygulamanı değiştirmez.
+disclaimer-not-analytics = Analiz verisi toplamaz ve geliştiricilerine seninle ilgili hiçbir bilgi göndermez.
+disclaimer-risk = Trainerlar çevrimiçi oyunlarda yasaklanmana yol açabilir. Kullanım sorumluluğu sana aittir.
+disclaimer-accept = Kabul ediyorum
+disclaimer-exit = Çık
+signed-out-title = Giriş yapılamadı
+signed-out-body = ASCEND { $sources } hesabına giriş yapamadı. Uygulamanın bu bilgisayarda kurulu olduğunu, oturumunun açık olduğunu ve internete bağlı olduğunu kontrol edip tekrar dene. Giriş yapmadan trainerlar yüklenmez.
+signed-out-no-browser = ASCEND, { $sources } ile Microsoft Edge WebView2 Runtime üzerinden iletişim kurar; ancak bu bileşen bu bilgisayarda kurulu değil. Kurup tekrar dene. Çalışana kadar trainerlar yüklenemez.
+signed-out-get-browser = WebView2'yi edin
+signed-out-retry = Yeniden dene
+signed-out-why = Neden: { $why }
+signed-out-trying = Giriş yapılıyor…
+signed-out-close = Kapat
+signed-out-form-title = Giriş yap
+signed-out-unofficial = Resmi olmayan giriş
+signed-out-form-body = ASCEND, { $sources } tarafından yapılmamıştır. Şifren yalnızca { $sources } sunucularına gider ve saklanmaz.
+signed-out-login = E-posta veya kullanıcı adı
+signed-out-password = Şifre
+signed-out-sign-in = Giriş yap
+signed-out-confirm = Küçük pencerede insan olduğunu doğrula
+signed-out-no-account = Hesabın yok mu?
+signed-out-sign-up = Hesap oluştur
+signed-out-reset = Şifreni mi unuttun?
+setup-title = Bileşenler
+setup-title-missing = Eksik
+setup-body = ASCEND'un giriş yapması ve trainerları çalıştırması için bunlar gerekir.
+setup-missing = Bu bilgisayarda yok
+setup-download = İndir
+setup-update = { $version } sürümüne güncelle
+setup-cancel = İptal
+setup-retry = Tekrar dene
+setup-why = Neden: { $why }
+setup-installing = Kuruluyor…
+setup-progress = { $done } / { $total } MB
+setup-progress-open = { $done } MB
+setup-check = Güncellemeleri denetle
+setup-checking = Denetleniyor…
+setup-current = Her şey güncel
+setup-open = Aç
+page-minimize = Simge durumuna küçült
+page-maximize = Ekranı kapla
+page-restore = Önceki boyutuna getir
+
+## Library
+
+library-favorites = Favoriler
+library-games = Oyunlar
+library-no-match = Eşleşen oyun yok
+library-add = + Ekle
+library-add-game = Oyun ekle
+library-resize = Oyun listesini yeniden boyutlandır
+library-live = Aktif
+library-scanning-tag = [ Tarama ]
+library-scanning = Kurulu oyunlar aranıyor
+library-scanning-body = Oyun kataloğu ve başlatıcıların taranıyor.
+library-empty-tag = [ Oyun yok ]
+library-empty = Kurulu oyun bulunamadı
+library-empty-body = ASCEND, trainerı olan oyunları Steam, Epic, GOG, Ubisoft, Xbox, Rockstar ve EA'da arar.
+library-source-exe = EXE  { $file }
+library-source-add = + .exe ekle
+library-source-change = .exe değiştir
+library-source-remove = .exe kaldır
+library-source-trainer = Trainer değiştir...
+library-source-own-trainer = Kendi trainer'ı
+library-source-version = Sürüm
+library-version-row = { $date } · { $count } hile
+library-version-latest = { $date } · { $count } hile · en son
+library-version-loading = Yükleniyor...
+library-version-none = Listelenen sürüm yok
+
+## Picker
+
+picker-title = Oyun ekle
+picker-owned = Birden fazla oyun bulundu. Hangisi?
+picker-unowned = Katalogda eşleşme yok. Oyun adıyla ara
+picker-in-library = { $store }  Kütüphanede
+picker-prompt = Oyunun .exe dosyasını seç
+picker-trainer-title = Trainer seç
+picker-trainer = Önce diğer mağazalar, sonra ada göre: başka sürüm için trainer uymayabilir
+picker-in-use = Kullanımda
+picker-find-title = Oyun bul
+picker-find = Tüm trainerlar ada göre · ↑ ↓ seç, Enter ile aç
+
+## Cheats
+
+cheats-failed-tag = [ Veri yok ]
+cheats-failed = Hile listesi indirilemedi
+cheats-failed-body = İndirilemedi: { $why }. Oyunu açtığında ASCEND tekrar dener.
+cheats-filter = hile ara
+cheats-pinned = Sabit
+cheats-kept = Bir kez indirilir, sonra diskte kalır.
+cheats-notes = Oynamadan önce oku
+cheats-no-trainer-tag = [ Trainer yok ]
+cheats-no-trainer = { $game } için henüz trainer yok
+cheats-no-trainer-body = Bu oyun için henüz trainer yok. Çıktığında kütüphanende görürsün.
+cheats-other-store = Bu mağaza için henüz yok, ama { $store } sürümünde var. Sürümler mağazalar arasında farklı olabilir, bu yüzden seninkine uymayabilir.
+cheats-use-trainer = { $store } trainer'ını kullan
+cheats-other-trainer = Başka trainer...
+cheats-not-installed = Kurulu değil · hileleri kullanmak için oyunu ekle
+cheats-loading-tag = [ Yükleniyor ]
+cheats-loading = Hile listesi yükleniyor
+# Optional selector: $count
+cheats-shown = { $shown } hile
+cheats-no-match = Eşleşen hile yok
+cheats-updated = Oyun güncellendi
+cheats-updated-body = Oyunun sürümü trainerın desteklediği sürümden daha yeni. Trainer güncellenene kadar bazı hileler çalışmayabilir.
+cheats-set = Ata
+cheats-set-done = OK
+cheats-execute = Uygula
+cheats-execute-done = Tamam
+cheats-save = Kaydet
+# Optional selector: $count
+cheats-saved = { $saved } kayıtlı
+cheats-save-tip = Oturumu bitirirken açık bıraktığın hileler sonraki oturumda yeniden açılır.
+cheats-reset = Sıfırla
+cheats-no-collections = Koleksiyon yok
+cheats-collect-tip = Açık hileleri koleksiyon olarak kaydet.
+cheats-edit = Düzenle
+cheats-delete = Sil
+cheats-name-field = ad
+cheats-cancel = İptal
+cheats-name = Ad
+cheats-icon = Simge
+# Optional selector: $count
+cheats-collection-mods = { $mods } hile
+cheats-edit-collection = Koleksiyonu düzenle
+cheats-new-collection = Yeni koleksiyon
+cheats-pin = Sabitle
+cheats-unpin = Sabitlemeyi kaldır
+
+## Hotkeys
+
+hotkeys-press-keys = Tuşlara bas
+hotkeys-off = Kapalı
+hotkeys-in-game = Oyun içi
+hotkeys-global = Genel
+hotkeys-enabled = Kısayollar
+hotkeys-enabled-hint = trainer kısayolları oturum boyunca çalışır
+hotkeys-works-in = Nerede çalışır?
+hotkeys-works-in-hint = oyun içi kısayollar sadece oyun penceresi öndeyken çalışır
+hotkeys-bind-hint = Esc iptal · Bksp sıfırla · Del kaldır
+hotkeys-clash = { $keys } zaten kullanımda: { $name }
+hotkeys-clash-overlay = { $keys } overlay için ayrılmış
+hotkeys-keep = İkisini de tut
+hotkeys-rebind = Yeniden ata
+hotkeys-shared-tip = başka bir hilede de bu kısayol var: ikisi de çalışır
+
+## Trainer
+
+trainer-none = Trainer yok
+trainer-mods = { $count } hile
+trainer-from = { $store } trainer
+trainer-version = v{ $version }
+trainer-version-unknown = Sürüm bilinmiyor
+trainer-not-installed = Kurulu değil
+trainer-update-pending = Güncelleme bekliyor
+trainer-sessions = { $count ->
+    [one] { $count } oturum
+   *[other] { $count } oturum
+}
+trainer-played-min = { $count } dk
+# Optional selector: $count
+trainer-played-hours = { $hours } sa
+
+## Run
+
+run-no-cheats = hile listesi yüklenmedi
+run-preparing = Trainer hazırlanıyor
+run-launching = Oyun açılıyor
+run-waiting = Oyun bekleniyor
+run-attaching = Trainer yükleniyor
+run-stopping = Trainer kapanıyor
+run-stop = Durdur
+run-launch = Oyun + trainer
+run-enter = Enter
+run-session = Oturum
+run-last-session = Son oturum
+run-active = Açık
+run-hotkeys = Kısayol
+run-idle = Trainer kapalı · hileler için başlat
+run-unconfirmed-title = Oyun güncellendi
+run-unconfirmed-body = Oyunun sürümü trainerın desteklediği sürümden daha yeni. Trainer güncellenene kadar bazı hileler çalışmayabilir. Yine de başlatılsın mı?
+run-unconfirmed-skip = Her zaman başlat
+run-ask-cancel = İptal
+run-unconfirmed-play = Yine de başlat
+run-unconfirmed-ask = Oyun güncellenince sor
+run-unconfirmed-ask-hint = oyunun sürümü trainerın desteklediğinden yeniyse başlatmadan önce sor
+run-outside-title = Oyunu kendiniz başlatın
+run-outside-body = Bu trainer yalnızca ASCEND dışında başlatılan bir oyuna bağlanır ve oyun çalışmıyor. Oyunu başlatın, yüklenmesini bekleyin, sonra Oyun + trainer düğmesine basın.
+run-outside-start = Oyunu başlat
+run-elevate-title = Oyun yönetici olarak çalışıyor
+run-elevate-body = Oyuna bağlanabilmesi, kısayolların ve overlay'in çalışabilmesi için ASCEND da yönetici olarak çalışmalıdır.
+run-elevate-restart = Yönetici olarak yeniden başlat
+run-rival-wait = { $app } uygulamasının kapanması bekleniyor
+run-rival-close = { $app } uygulamasını kapat
+run-rival-elevated = { $app } yönetici olarak çalışıyor: kendin kapatıp tekrar başlat
+
+## Map
+
+teleport-failed = Işınlanma başarısız: { $why }
+map-failed-tag = [ Harita yok ]
+map-failed = Harita açılamadı
+map-failed-body = Yüklenemedi: { $why }.
+map-title = Harita
+map-none = Bu oyun için etkileşimli harita yok
+map-link = Harita bağla
+map-unlink = Bağı kaldır
+map-link-title = Harita bağla
+map-link-caption = Oyunu listeden seç
+map-link-empty = Harita kaynaklarında bu adla bir oyun bulunamadı.
+map-refresh = Yenile
+map-tour = Harita turu
+map-data = Veri
+map-import-from = { $source } üzerinden içe aktar
+map-loading-tag = [ Yükleniyor ]
+map-loading = Harita yükleniyor
+map-loading-body = İşaretler ve harita parçaları ilk yüklemeden sonra diskte kalır.
+map-search = yer, grup veya kelime ara
+map-search-in = burada ara
+map-search-key = Ctrl F
+map-search-clear = Aramayı temizle
+map-unfinished = Harita henüz tamamlanmadı. Bazı işaretler eksik olabilir ya da yer değiştirebilir.
+map-view = Görünüm
+map-view-everything = Tümü
+map-view-nothing = Hiçbiri
+map-view-custom = Özel
+map-view-count = { $view } ({ $count })
+map-my-views = Görünümlerim
+map-view-save-current = Mevcut durumu görünüm olarak kaydet…
+map-view-rename = Yeniden adlandır
+map-view-delete = Sil
+map-view-changed = Bu görünümü değiştirdin
+map-view-reset = Sıfırla
+map-view-update = Güncelle
+map-view-save-new = Yeni olarak kaydet…
+map-view-show-only = Yalnızca bunu göster
+map-view-show-all = Tümünü göster
+map-view-save = Görünümü kaydet
+map-view-rename-title = Görünümü yeniden adlandır
+map-view-name = Ad
+map-view-cancel = İptal
+map-view-keeps = Neleri saklar
+map-view-groups = Haritadaki gruplar
+map-view-found = Bulunan filtresi
+map-view-all = Tümü
+map-view-none = Hiçbiri
+map-view-some = { $names } ({ $shown }/{ $all })
+map-view-kept = Bu bilgisayarda her harita için ayrı saklanır.
+map-found = Bulundu
+map-found-count = Bulunan
+map-found-in = Bulundu · { $group }
+map-found-percent = · %{ $percent }
+map-mark-found = Bulundu işaretle
+map-mark-all-found = Tümünü bulundu işaretle
+map-clear-found = Bulunanları temizle
+map-unfound = Bulunmayan
+map-back = Tüm gruplara dön
+map-on-map = Haritada
+map-teleport = Işınlan
+map-teleportable-only = Yalnızca ışınlanabilirler
+map-teleport-here = Buraya ışınlan
+map-teleport-height = Işınlanma yüksekliği
+map-teleport-height-hint = Haritadaki işaretlere ve noktalara ışınlanma yüksekliğine eklenir, oyun birimiyle
+map-pin-here = Burayı işaretle
+map-pin-shot = Fotoğrafla işaretle
+map-confirm-teleport = Işınlanmayı onayla
+map-delete-pin = İşareti sil
+map-delete-pin-hint = İşaretlerim'den kaldırır
+map-confirm-delete = Silmeyi onayla
+map-confirm-delete-hint = Kalıcı olarak silmek için tekrar bas
+map-add-pin = Buraya işaretimi ekle
+map-my-pin = İşaretim
+map-my-pins = İşaretlerim
+# Optional selector: $count
+map-pin-name = İşaret { $number }
+map-name-field = işaret adı
+map-note-field = not
+map-no-pins = İşaret eklemek için haritaya sağ tıkla.
+map-group = Grup
+map-group-none = Grup yok
+map-group-pick = Grup seç
+map-group-search = Grup ara
+map-built-in = Yerleşik
+map-my-map = Haritam
+map-mine = Benim
+map-group-new-in = { $category } içinde yeni grup…
+map-category-new = Yeni kategori…
+map-group-new = Yeni grup
+map-group-name = Ad
+map-group-category = Kategori
+map-category-name = Yeni kategorinin adı
+map-group-color = Renk
+map-group-color-follows = Kategorinin rengi
+map-group-cancel = İptal
+map-group-save = Grubu kaydet
+map-icon = Simge
+map-icon-pick = Simge seç
+map-icon-search = Simge ara
+map-icon-default = Varsayılan
+map-icon-upload = Yükle…
+map-my-icons = Simgelerim
+map-my-icon = Simgem
+map-regions = Bölgeler
+map-layer-regions = Bölgeler
+# Optional selector: $count
+map-places = { $places } yer
+map-no-matches = Sonuç yok. Bir grup adı veya daha kısa bir kelimeyle ara.
+map-show-more = { $count } tane daha göster
+map-nearby = Yakında
+map-copy = Kopyala
+map-copied = Kopyalandı
+map-hide-group = Haritada tümünü gizle: { $group }
+map-hide-group-hint = Listesindeki Haritada seçeneğiyle geri getir
+map-this-pin = Bu işaret
+map-pin-hide = Bu işareti gizle
+map-pin-hide-hint = Haritadan gizlenir ve sayıma katılmaz
+map-pin-unhide = Bu işareti göster
+map-pin-unhide-hint = Haritada görünür ve sayıma katılır
+map-pin-copy = Kendi kopyamı oluştur
+map-pin-copy-hint = Orijinalini gizler ve kopyanı grubuna ekler
+map-add-media = Medya ekle
+map-media-remove = Kaldır
+map-hidden-pins = Gizli işaretler
+map-pin-drag = Alt + sürükle taşır
+map-video = Video
+map-photo = Fotoğraf
+map-layer-labels = Yer adları
+map-layer-clusters = Yakın işaretleri grupla
+map-layer-mini-clusters = Mini haritada da
+map-layer-rises = Yakındaki yükseklikler
+map-axis-x = X
+map-axis-y = Y
+map-axis-z = Z
+map-open = Haritayı aç
+map-sidebar = Yan çubuğu aç/kapat
+map-media = Medya
+map-follow = Oyuncuyu takip et
+map-zoom-in = Yakınlaştır
+map-zoom-out = Uzaklaştır
+map-layers = Katmanlar
+map-style = Harita stili
+map-show-on-map = Haritada göster
+map-more = Daha fazla
+map-keys-game = Oyun öndeyken
+map-pin-off = Olduğun yeri işaretlemek için oyunu başlat
+map-follow-off = Takip etmek için oyunu başlat
+map-teleport-off = Işınlanmak için oyunu başlat
+map-this-spot = Bu nokta
+map-pin-name-new = İşaretim { $number }
+map-teleported = Işınlanıldı
+map-pin-deleted = İşaret silindi
+map-imported = İçe aktarıldı
+map-import-counts = Bulunan { $found } · yeni işaret { $added } · güncellenen { $updated }
+map-import-failed = İçe aktarılamadı: { $why }
+map-pack-export = Paketi dışa aktar…
+map-pack-import = Paketi içe aktar…
+map-pack-export-title = Paketi dışa aktar
+map-pack-import-title = Paketi içe aktar
+map-pack-name = Ad
+map-pack-author = Oluşturan
+map-pack-description = Açıklama
+map-pack-holds = İçindekiler
+map-pack-counts = İşaret { $pins } · grup { $groups } · kategori { $categories } · gizli { $hidden }
+map-pack-size = Boyut yaklaşık { $size }
+map-pack-with-progress = İlerlememle birlikte
+map-pack-with-views = Görünümlerimle birlikte ({ $count })
+map-pack-views = Görünüm { $count }
+map-pack-take-progress = Paketin ilerlemesiyle (bulunanlar yalnızca eklenir)
+map-pack-save = Dışa aktar…
+map-pack-take = İçe aktar
+map-pack-restore = Geri yükle
+map-pack-cancel = İptal
+map-pack-pick = Bir paket seç
+map-pack-file = Harita paketi
+map-pack-saved = Paket dışa aktarıldı
+map-pack-not-saved = Dışa aktarılamadı: { $why }
+map-pack-taken = Paket içe aktarıldı
+map-pack-restored = Haritam geri yüklendi
+map-pack-unreadable = Geçerli bir paket değil ya da dosya bozuk
+map-pack-by = Oluşturan: { $author } · revizyon { $revision }
+map-pack-revision = Revizyon { $revision }
+map-pack-elsewhere = Bu paket şu harita için: { $map }. İçe aktarmak için o haritayı aç.
+map-pack-own = Kendi haritan: Haritam bu sürüme geri döner.
+map-pack-newer = Sendeki paketi günceller (revizyon { $revision }).
+map-pack-older = Sendeki paketten daha eski (revizyon { $revision }).
+map-pack-same = Bu revizyon sende zaten var.
+map-pack-remove = Paketi kaldır
+map-pack-remove-again = Kaldırmak için tekrar bas
+map-pack-not-removed = Kaldırılamadı: { $why }
+map-pack-pin-copy-hint = Kopyayı düzenleyebilirsin; bu işaret paketinde kalır
+map-pin-show-anyway = Yine de göster
+map-pin-show-anyway-hint = Bir paket gizlese bile haritada tekrar görünür
+map-pin-hidden-by = Gizleyen: { $who }
+map-hidden-by-you = sen
+map-actions = İşlemler
+map-group-new-here = Buraya yeni grup…
+map-show-all = Tümünü göster
+map-hide-all = Tümünü gizle
+map-group-show = Haritada göster
+map-group-hide = Haritada gizle
+map-mark-unfound = Bulunmadı işaretle
+map-group-edit = Grubu düzenle…
+map-group-edit-title = Grubu düzenle
+map-group-delete = Grubu sil…
+map-group-delete-title = Grubu sil
+map-group-delete-ask = { $name } grubu silinsin mi? İşaretleri İşaretlerim'de kalır.
+map-category-edit = Kategoriyi düzenle…
+map-category-new-title = Yeni kategori
+map-category-edit-title = Kategoriyi düzenle
+map-category-save = Kategoriyi kaydet
+map-category-delete = Kategoriyi sil…
+map-category-delete-title = Kategoriyi sil
+map-category-delete-ask = { $name } kategorisi ve grupları silinsin mi? İşaretleri İşaretlerim'de kalır.
+map-pin-delete = İşareti sil…
+map-pin-delete-ask = { $name } işareti kalıcı olarak silinsin mi?
+map-delete = Sil
+map-pack-turn-on = Aç
+map-pack-turn-off = Kapat
+map-pack-remove-menu = Paketi kaldır…
+map-pack-remove-ask = { $name } paketi kaldırılsın mı? İşaretlerindeki bulundu işaretlerin kalır.
+map-pack-remove-yes = Kaldır
+map-fold-all = Tümünü daralt
+map-unfold-all = Tümünü genişlet
+map-new = Yeni
+map-list-which = Hangi işaretler
+map-list-all = Tümü
+map-list-from-packs = Paketlerden
+map-pack-details = Ayrıntılar…
+map-pack-compare = Haritada karşılaştır
+map-compare-original = Orijinal
+map-compare-with-packs = Paketlerle
+map-pack-changes = Bu paketin değiştirdikleri
+map-pack-added = Eklenen
+map-pack-hidden = Gizlenen
+map-pack-replaced = Kopyalarıyla değiştirilen
+map-pack-files = Dosyalar
+map-pack-in-group = { $category } / { $group }
+map-pack-groups-pins = { $groups ->
+    [one] 1 grup
+   *[other] { $groups } grup
+} · { $pins ->
+    [one] 1 işaret
+   *[other] { $pins } işaret
+}
+map-pack-pins = { $count ->
+    [one] 1 işaret
+   *[other] { $count } işaret
+}
+map-pack-files-count = { $icons ->
+    [one] 1 simge
+   *[other] { $icons } simge
+} · { $media ->
+    [one] 1 medya dosyası
+   *[other] { $media } medya dosyası
+}
+map-with-key = { $name } ({ $key })
+map-keys-map = Haritada
+map-find = Ara
+map-sidebar-key = Ctrl B
+map-follow-key = F
+map-found-key = M
+map-teleport-key = T
+map-media-turn = Medyayı değiştir
+map-media-turn-key = Shift ← →
+
+## Overlay
+
+overlay-dock-mods = Hile
+overlay-dock-map = Harita
+overlay-dock-session = Oturum
+overlay-dock-minimap = Mini harita
+overlay-minimap-tag = [ Mini harita ]
+overlay-no-live-map = Canlı harita yok
+overlay-no-live-map-hint = Mini haritanın seni takip etmesi için oyunun haritası olmalı ve trainer oyun içindeki konumunu okuyabilmeli.
+overlay-mode = Mod
+overlay-mode-hint = oyun içi modda katman, oyun izin veriyorsa doğrudan oyunun görüntüsüne çizilir ve odak oyunda kalır
+overlay-mode-over = Oyun üstü
+overlay-mode-in-game = Oyun içi
+overlay-unavailable = Oyun içi overlay kullanılamıyor
+overlay-unavailable-body = Bu oyun için Proton altında oyun içi overlay kullanılamıyor gibi görünüyor. Bunun yerine uzaktan kontrol panelini kullan: telefonundan veya Steam arayüzündeki tarayıcıdan (Shift+Tab).
+overlay-unavailable-off = Bu oyun için overlay'i kapat
+overlay-unavailable-ok = Tamam
+overlay-hotkey = Kısayol
+overlay-hotkey-hint = Ctrl, Shift veya Alt ile bir tuş seç. Başka uygulamalarda ya da hilelerde kullanılan bir kısayol olmasın. Sadece oyun penceresi öndeyken çalışır.
+overlay-minimap-hotkey = Mini harita kısayolu
+overlay-minimap-hotkey-hint = mini haritayı açıp kapatır; sadece oyun penceresi öndeyken çalışır
+overlay-zoom-in-hotkey = Yakınlaştır
+overlay-zoom-in-hotkey-hint = mini haritayı yakınlaştırır; sadece oyun penceresi öndeyken çalışır
+overlay-zoom-out-hotkey = Uzaklaştır
+overlay-zoom-out-hotkey-hint = mini haritayı uzaklaştırır; sadece oyun penceresi öndeyken çalışır
+overlay-settings = Overlay ayarları
+overlay-exclusive-title = Özel tam ekran
+overlay-exclusive-body = Özel tam ekranda overlay görünmeyebilir veya oyun simge durumuna küçülebilir. En iyi sonuç için oyunun görüntü ayarlarından kenarlıksız pencere moduna geç.
+overlay-exclusive-chip = Özel tam ekran · kenarlıksız pencereye geç
+overlay-exclusive-skip = Bir daha gösterme
+overlay-exclusive-ok = Tamam
+overlay-exclusive-ask-hint = Overlay özel tam ekrandaki bir oyunun üzerinde açılırken sor.
+
+## Settings
+
+settings = Ayarlar
+settings-appearance = Görünüm
+settings-overlay = Overlay
+settings-hotkeys = Kısayol
+settings-app = Genel
+settings-resources = Depolama
+settings-plugins = Eklentiler
+settings-about = Hakkında
+accent = Vurgu rengi
+accent-hint = yalnızca aktif durumu vurgular
+sidebar = Yan çubuk
+sidebar-hint = oyun adının yanında ne görünsün?
+sidebar-number = Numara
+sidebar-thumbnail = Küçük resim
+panels = Paneller
+panels-hint = harita ve oturum panelleri hilelerin üstünde mi, yanında mı?
+panels-top = Üst
+panels-side = Yan
+banner = Oyun afişi
+banner-hint = oyun adının arkasındaki görsel
+language = Dil
+language-hint = ASCEND'un arayüz dili
+language-system = Sistem
+language-option = { $name } (%{ $percent })
+language-override = Özel dosya
+language-folder = Klasörü aç
+language-folder-tip = Çeviri dosyaları için locales klasörünü aç
+language-export = Dışa aktar
+language-export-tip = Eksikleri çevirmek için bu dilin dosyasını üzerine yazmadan oluştur
+language-reload = Yeniden yükle
+language-reload-tip = Çeviri dosyalarını diskten yeniden yükle
+close-to-tray = Tepsiye küçült
+close-to-tray-hint = Kapat düğmesi ASCEND'u gizler. Çıkmak için sistem tepsisi simgesini kullan.
+hide-from-capture = Kayıtta gizle
+hide-from-capture-hint = ekran görüntüleri, kayıtlar ve yayınlarda ASCEND penceresi görünmez
+hide-from-capture-inside = oyun içi overlay oyunun görüntüsünün bir parçasıdır: yalnızca ASCEND penceresi gizlenir, oyunun içine çizdikleri gizlenmez
+folder-path = klasör yolu
+folder-select = Klasörü seç
+folder-choices = Bulunan klasörler
+settings-sounds = Sesler
+sounds-toggle-on = Açma
+sounds-toggle-on-hint = hile açıldığında yükselen bir ses
+sounds-toggle-off = Kapama
+sounds-toggle-off-hint = hile kapandığında alçalan bir ses
+sounds-slider = Kaydırıcılar
+sounds-slider-hint = kaydırıcıyı sürüklerken her adımda bir tık
+sounds-number = Sayılar
+sounds-number-hint = değer değiştiğinde bir tık
+sounds-button = Düğmeler
+sounds-button-hint = hileyi uygulayan düğmeye basınca bir tık
+sounds-selection = Seçenekler
+sounds-selection-hint = farklı bir seçeneğe geçince çalan ses
+sounds-listen = Dinle
+sounds-choose = Özel ses için bir WAV dosyası seç
+sounds-reset = Varsayılan sese dön
+sounds-refused = WAV dosyası değil ya da 1 MB'tan büyük
+sounds-prompt = Bir WAV dosyası seç
+
+## Look
+
+look-preset = Hazır temalar
+look-preset-hint = Bir görünüm yükle veya kaydet
+look-preset-default = Varsayılan
+look-preset-web = Web
+look-name = Ad
+look-save = Kaydet
+look-rename = Yeniden adlandır
+look-delete = Sil
+look-refused-name = Bir ad gir
+look-refused-full = Çok fazla kayıtlı görünüm var: birini sil
+look-refused-big = Kaydetmek için çok büyük
+look-accent-auto = Otomatik
+look-mode = Mod
+look-mode-hint = Koyu veya açık
+look-mode-dark = Koyu
+look-mode-light = Açık
+look-style = Stil
+look-style-hint = Yumuşak ya da HUD tarzı büyük harfler ve çerçeveler
+look-style-soft = Yumuşak
+look-style-hud = HUD
+look-surface = Yüzey
+look-surface-hint = Panellerin sayfa üzerinde nasıl duracağı
+look-surface-flat = Düz
+look-surface-subtle = Hafif
+look-surface-glass = Cam
+look-stage = Arka plan
+look-stage-hint = Her şeyin arkasında ne görüneceği
+look-stage-plain = Düz
+look-stage-clean = Temiz
+look-stage-noisy = Grenli
+look-stage-grid = Izgara
+look-stage-image = Görsel
+look-stage-video = Video
+look-media = Dosya
+look-media-none = Dosya yok
+look-media-choose = Dosya seç
+look-blur = Bulanıklık
+look-blur-hint = Resmin üzerinde, px cinsinden
+look-fps = Maks. FPS
+look-fps-hint = Videonun saniyede çizeceği kare sayısı
+look-dim = Karartma
+look-dim-hint = Sayfa renginin görseli ne kadar örteceği
+look-density = Yoğunluk
+look-density-hint = Kontrollerin ne kadar yer kaplayacağı
+look-density-compact = Kompakt
+look-density-comfortable = Rahat
+look-density-spacious = Ferah
+look-motion = Hareket
+look-motion-hint = Arayüzün ne kadar hareketli olacağı
+look-motion-none = Yok
+look-motion-reduced = Azaltılmış
+look-motion-full = Tam
+look-theme = Tema
+look-layout = Düzen
+look-color = Renk
+look-details = Ayrıntılar
+look-advanced = Gelişmiş
+look-lightness = Vurgu parlaklığı
+look-lightness-hint = Seçilen rengin ne kadar açık olduğu
+look-chroma = Vurgu doygunluğu
+look-chroma-hint = Rengin ne kadar canlı olduğu
+look-hue = Vurgu tonu
+look-hue-hint = Renk çarkındaki yeri
+look-contrast = Kontrast
+look-contrast-hint = Metin ve çizgilerin ne kadar belirgin duracağı
+look-ground = Zemin
+look-ground-hint = Sayfanın parlaklığı
+look-lift = Yükselti
+look-lift-hint = Panellerin sayfadan ne kadar ayrılacağı
+look-pop-lift = Açılır pencere yükseltisi
+look-pop-lift-hint = Menüler ve iletişim kutuları için aynısı
+look-tint = Renk tonu
+look-tint-hint = Grilerin içindeki vurgu tonu
+look-veil = Örtü
+look-veil-hint = Arkasındakinin üzerindeki kendi rengi
+look-frost = Buzlanma
+look-frost-hint = Arkasındaki bulanıklık, px cinsinden
+look-pop-veil = Açılır pencere örtüsü
+look-pop-veil-hint = Menüler ve iletişim kutuları için aynısı
+look-pop-frost = Açılır pencere buzlanması
+look-pop-frost-hint = Ve bunların bulanıklığı
+look-lens = Mercek
+look-lens-hint = Kenarın arkasındaki görüntüyü ne kadar bükeceği
+look-radius = Köşe yarıçapı
+look-radius-hint = Köşelerin ne kadar yuvarlak olduğu, px cinsinden
+look-text = Metin boyutu
+look-text-hint = Gövde metni, px cinsinden
+look-nose = Ok ucu
+look-nose-hint = Açılır pencerenin hedefini gösterir
+look-font = Arayüz yazı tipi
+look-mono = Eş aralıklı yazı tipi
+look-font-default = Varsayılan
+look-font-list = Yüklü yazı tipleri
+look-colors = Renkler
+look-colors-hint = #RRGGBB, türetmek için boş bırak
+look-color-page = Sayfa
+look-color-text = Metin
+look-color-success = Başarı
+look-color-warning = Uyarı
+look-color-danger = Tehlike
+look-color-info = Bilgi
+look-color-unset = Türetilen
+look-file = Tema dosyası
+look-file-hint = JSON olarak görünüm
+look-copy = JSON kopyala
+look-paste = JSON yapıştır
+look-reset = Sıfırla
+
+## Remote
+
+remote = Uzaktan kontrol
+remote-open = ASCEND'u telefondan kontrol et
+# nav-remote = Remote
+remote-switch = Telefon erişimi
+remote-hint = ASCEND'u aynı ağa bağlı telefonundan kontrol et
+remote-address = Adres
+remote-address-hint = QR kodunu telefonunun kamerasıyla tara. Kod tek kullanımlık ve beş dakikada bir yenilenir.
+remote-failed = kullanılabilir ağ adresi bulunamadı
+remote-devices = Cihazlar
+remote-devices-hint = Eşleşen telefonlar ve tarayıcılar. Kaldırdığın cihazın oturumu hemen kapanır.
+remote-no-devices = henüz cihaz yok
+remote-device = cihaz { $number }
+remote-unknown-device = Tarayıcı
+remote-revoke = Kaldır
+remote-trust = Bağlantı şifrelenmez (HTTP). Bu ağdaki herkes trafiği görebilir. Sadece güvendiğin ağlarda kullan.
+remote-blocked = Windows Güvenlik Duvarı telefonları engelliyor
+remote-blocked-body = Özel ağlarda ASCEND'a izin ver: Windows yönetici izni isteyecek.
+remote-allow = Güvenlik duvarında izin ver
+remote-allowing = Windows bekleniyor
+remote-allow-failed = Güvenlik duvarı kuralı eklenemedi: loga bak.
+remote-public = Bu ağ Genel profilinde
+remote-public-body = Windows, Genel ağlarda telefonları engeller: güveniyorsan ağı Özel yap.
+remote-network-settings = Ağ ayarları
+remote-tips = Telefon bağlanmazsa
+remote-tip-network = Telefon ve bilgisayar aynı ağda olmalı. Mobil veri, misafir Wi-Fi ağı veya VPN kullanma.
+remote-tip-firewall = Windows Güvenlik Duvarı, özellikle genel ağlarda, ASCEND'u uyarı vermeden engelleyebilir. Ağ profilini Özel yap veya Windows Güvenliği → Güvenlik duvarı ve ağ koruması → Güvenlik duvarı üzerinden bir uygulamaya izin ver yolunu izleyip ASCEND'a izin ver.
+remote-tip-isolation = Bazı modem ve yönlendiriciler Wi-Fi cihazlarının birbirine bağlanmasını engeller. AP veya istemci izolasyonunu kapat ya da başka bir ağ dene.
+remote-note-changed = Liste değişti. Tekrar dene.
+remote-note-not-live = Önce oyunu başlat.
+remote-note-busy = Başka bir oturum açık ya da trainer henüz hazır değil.
+remote-note-nothing-on = Önce en az bir hile aç.
+remote-note-name = Önce koleksiyona ad ver.
+remote-note-full = Bu trainer için çok fazla koleksiyon var.
+
+## Plugins
+
+plugins-install = Kur
+plugins-install-hint = manifest.json içeren bir klasör ya da .zip dosyası seç. Kurmadan önce erişim izinlerini onayla.
+plugins-folder = Klasör
+plugins-zip = ZIP
+plugins-pick-folder = Eklentinin klasörünü seç
+plugins-pick-zip = Eklentinin .zip dosyasını seç
+plugins-none = kurulu eklenti yok
+plugins-approve-title = { $name } { $version } kurulsun mu?
+plugins-replaces = { $version } sürümünün yerini alır
+plugins-hosts = Veri kaynakları
+plugins-links = Açabildiği siteler
+plugins-no-hosts = yok
+plugins-new = Yeni
+plugins-sandbox = Eklenti yalıtılmış bir ortamda çalışır ve yalnızca listedeki adreslere erişebilir. Sadece güvendiğin eklentileri kur.
+plugins-approve = Onayla
+plugins-cancel = İptal
+plugins-version = sürüm { $version } · { $size }
+plugins-remove = Kaldır
+plugins-value = değer
+
+## Resources
+
+media-pictures = Görseller
+media-pictures-hint = oyun görselleri ve harita işaretlerindeki resimler
+media-tiles = Harita parçaları
+media-tiles-hint = açtığın haritaların zemin görselleri
+media-videos = Videolar
+media-videos-hint = harita işaretlerindeki videolar
+resources-reading = Boyut hesaplanıyor...
+resources-in-use = Disk kullanımı
+resources-in-use-hint = ASCEND'un bu bilgisayarda sakladığı tüm veriler
+resources-clear = Temizle
+resources-on-restart = Sonraki açılışta
+resources-clears-on-restart = Sonraki açılışta silinir
+resources-clear-caches = Önbelleği temizle
+resources-clear-caches-hint = aşağıda listelenen veriler silinmez
+resources-clear-all = Hepsini temizle
+resources-limit = Medya sınırı
+resources-limit-hint = Sınır aşılırsa en uzun süredir kullanılmayan medya dosyaları silinir.
+resources-limit-500m = 500 MB
+resources-limit-1g = 1 GB
+resources-limit-2g = 2 GB
+resources-limit-5g = 5 GB
+resources-limit-none = Yok
+resources-kept = Saklanan
+resources-progress = Harita ilerlemesi
+resources-progress-hint = bulunan işaretler ve kendi işaretlerin
+resources-hotkeys = Kısayollar
+resources-hotkeys-hint = atadığın tuşlar
+resources-logs = Loglar
+resources-logs-hint = en fazla iki dosya, Log panelinde görüntülenir
+resources-bytes = { $size } B
+resources-kilobytes = { $size } KB
+resources-megabytes = { $size } MB
+resources-gigabytes = { $size } GB
+
+## Log
+
+log-title = Log
+log-error = Hata
+log-warn = Uyarı
+log-info = Bilgi
+log-debug = Debug
+log-filter = logda ara
+log-follow = Takip et
+log-copy-all = Hepsini kopyala
+log-copy = { $count } kaydı kopyala
+log-copied = Kopyalandı
+log-clear = Temizle
+log-folder = Klasör
+log-detail-empty = Kaydın tamamını görmek için bir satıra tıkla
+
+## About
+
+about-version = Sürüm { $version }
+# about-tagline = Based on Impulse · free and open source (GPL-3.0)
+# about-intro = ASCEND – Game Control Suite is a new interface for Impulse, the free and open-source trainer client by kitbyte. Every feature is Impulse's own: ASCEND adds none and keeps its GPL-3.0 license.
+# about-github = Impulse on GitHub
+# about-github-hint = the open-source project ASCEND is built on: its code, its license and its history
+about-star = Yıldız
+about-discord = Discord
+# about-discord-hint = the Impulse community: questions, game and feature requests, chat
+about-join = Katıl
+about-bug = Hata mı buldun?
+about-bug-hint = ne olduğunu ve ne beklediğini yazan bir issue aç. Durum çubuğundaki Log işe yarar.
+about-report = Bildir
+# about-support = Support the Impulse author
+# about-support-hint = Impulse is free and open source; a coffee funds its next update
+about-coffee = Kahve ısmarla
+# about-contact = Contact the Impulse author
+# about-contact-hint = for Impulse itself, or something private: { $address }
+about-email = E-posta
+alpha = Alpha
+plugins-alpha-hint = Eklentiler deneysel. Biçim değişebilir ve bir eklenti güncellemeden sonra çalışmayabilir.
+remote-copy = adresi kopyala
+
+## Updates
+
+update-title = Güncellemeler
+update-state-idle = sürüm { $version }
+# update-state-no-feed = version { $version } · no update channel is set up for this build
+update-state-current = en son sürümdesin, { $version }
+update-state-skipped = { $version } sürümü atlandı: Şimdi denetle onu yeniden sunar
+update-state-checking = güncellemeler aranıyor...
+update-state-available = { $version } sürümü hazır
+update-state-downloading = { $version } indiriliyor...
+update-state-ready = { $version } hazır: kurmak için ASCEND'u yeniden başlat
+update-check-failed = sürüm listesine ulaşılamadı
+update-install-failed = güncelleme kurulamadı
+update-check = Şimdi denetle
+update-changelog = Değişiklikler
+update-channel = Güncelleme kanalı
+update-channel-hint = ön sürümler daha erken gelir ve kararsız olabilir; kararlı kanala dönmek asla eski sürüme düşürmez
+update-channel-stable = Kararlı
+update-channel-pre = Ön sürüm
+update-auto = Güncellemeleri denetle
+update-auto-hint = açılışta ve birkaç saatte bir; yalnızca sürüm listesi istenir, hakkında hiçbir şey gönderilmez
+update-title-available = Güncelleme var
+update-title-new = { $version } sürümünde yeniler
+update-from-to = { $current } sürümünden { $latest } sürümüne
+update-later = Sonra
+update-skip = Bu sürümü atla
+update-restart = Şimdi yeniden başlat
+update-close = Kapat
+update-busy = bir trainer çalışıyor: güncelleme ASCEND'tan çıkınca kurulur
+update-no-notes = sürüm notu yok
+update-chip-available = Güncelle { $version }
+update-chip-downloading = İndiriliyor...
+update-chip-ready = Güncellemek için yeniden başlat
+update-changelog-hint = her sürümde neyin değiştiği
+update-open = Aç
+
+## Help
+
+help = Yardım
+help-filter = yardımda ara
+help-tour = Tur
+help-start = Başlat
+help-no-match = Eşleşen sonuç yok: Discord'da sor
+tour-next = İleri
+tour-done = Bitti
+tour-back = Geri
+tour-skip = Adımı atla
+tour-exit = Turu bitir
+tour-missing = Şu an ekranda değil: bu adımı atla ya da turu bitir.
+tour-onboarding-title = Başlangıç
+tour-onboarding-keywords = başlangıç ilk temel genel bakış tur hoş geldin
+tour-onboarding-search = Trainerı olan herhangi bir oyunu burada bul ya da her yerden Ctrl K tuşlarına bas.
+tour-onboarding-add = Listede bir oyun eksik mi? .exe dosyasını seçerek buradan ekle.
+# tour-onboarding-links = These links lead to Impulse, the open-source project ASCEND is built on: its GitHub, its Discord and support for its author.
+tour-onboarding-log = Bir şeyler ters mi gitti? Buradaki log nedenini gösterir. Hata bildirirken lütfen onu da ekle.
+tour-onboarding-hotkey = Başka bir tuş mu istersin? Bir hilenin kısayoluna tıkla ve istediğin tuşlara bas.
+tour-onboarding-hotkeys = Kısayollar oyun çalışırken işler. Değiştirmek için bir oyun aç ve hilenin kısayoluna tıkla.
+tour-onboarding-settings = Overlay, kısayollar, sesler, dil ve ASCEND'un görünümünü ayarlamak için Ayarlar'ı aç.
+tour-onboarding-remote = Hilelerini telefonundan ya da Steam arayüzündeki web tarayıcısından kontrol et.
+tour-onboarding-help = Takıldın mı? Turlar ve yanıtlar burada; F1 tuşuyla da açabilirsin.
+tour-map-title = Harita
+tour-map-view = Haritada nelerin görüneceğini buradan seç ya da ayarladığın filtreleri görünüm olarak kaydedip tek tıkla geri dön. Paketler de kendi görünümlerini getirebilir.
+tour-map-menus = Yalnızca o grubu göstermek, tüm işaretlerini bulundu işaretlemek ya da kendi oluşturduğun bir grubu düzenlemek için bir satıra sağ tıkla. Kendi işaretini eklemek veya trainer destekliyorsa oraya ışınlanmak için haritaya sağ tıkla.
+tour-map-layers = Haritanın stilini değiştir ve üzerinde nelerin görüneceğini seç.
+tour-map-more = Bulunduğun yere işaret ekleme, paketler ve harita kısayolları bu menüdedir. Devam etmek için menüyü aç.
+tour-map-pin-here = Oyun çalışırken bulunduğun yere işaret bırakabilir, istersen ekran görüntüsü de ekleyebilirsin. İkisinin de oyun içinde çalışan kısayolları vardır.
+tour-map-packs = Harita güncel değil mi ya da küçük ayrıntılar mı eksik? Başka bir oyuncunun paketi kendi işaretlerini ekler, oyundan kalkmış olanları gizler ve yeri değişenleri taşır. Buradan bir paket içe aktarabilir ya da paylaşmak için kendininkini dışa aktarabilirsin. Bir paketi istediğin zaman kapatabilirsin; kendi işaretlerin olduğu gibi kalır.
+tour-map-again = Bu tura istediğin zaman buradan yeniden başlayabilirsin.
+answer-missing-game-title = Oyunum listede yok
+answer-missing-game-body = ASCEND, başlatıcılarının bildiği oyunları listeler. Arama (Ctrl K) trainerı olan tüm oyunları bulur; Oyun ekle ile başka bir yere kurulu oyunu .exe dosyasından ekleyebilirsin.
+answer-missing-game-keywords = bulunamadı eksik liste ekle exe çalıştırılabilir algıla kurulu
+answer-hotkeys-title = Kısayollar çalışmıyor
+answer-hotkeys-body = Kısayollar bir trainer çalışırken işler. Ayarlar → Kısayol bölümünden açık olduklarını kontrol et; Oyun içi seçeneği yalnızca oyun penceresi öndeyken çalışır.
+answer-hotkeys-keywords = kısayollar tuşlar klavye çalışmıyor
+answer-overlay-title = Overlay görünmüyor
+answer-overlay-body = Özel tam ekranda overlay görünmeyebilir: oyunu kenarlıksız pencere moduna al. Oyun seçenekleri (⋯) üzerinden overlay'i oyun içi veya oyun üstü olarak değiştirebilirsin.
+answer-overlay-keywords = overlay hud görünmüyor tam ekran özel kenarlıksız
+
+## Wand
+
+wand-store-maps = Haritalar
+wand-store-maps-hint = işaretler, bölgeler ve simgeler
+wand-store-catalog = Katalog
+wand-store-catalog-hint = oyunlar ve hesap adın
+wand-store-trainers = Trainerlar
+wand-store-trainers-hint = hile listeleri
+wand-store-trainer-files = Trainer dosyaları
+wand-store-trainer-files-hint = CDN'den trainer DLL'leri
+wand-store-browser = Tarayıcı
+wand-store-browser-hint = WebView2 önbelleği
+wand-folder = Wand klasörü
+wand-folder-hint = ASCEND trainer dosyalarını bu klasörden alır
+wand-folder-empty = bu klasörde Wand trainer dosyası yok
+wand-folder-unset = Wand'ın trainer dosyaları eksik
+wand-part-files = Trainer dosyaları
+wand-part-files-site = Wand'ı kendi sitesinden kur ve orada giriş yap (önerilen)
+wand-part-files-about = Wand'ın trainerları çalıştıran dosyaları, yaklaşık 70 MB
+wand-part-browser = WebView2 Runtime
+wand-part-browser-about = Giriş yapmak için Microsoft'un tarayıcısı, yaklaşık 300 MB
+wand-files-unsigned = indirilen bir dosya WeMod tarafından imzalanmamış
+wand-browser-unfinished = WebView2 yükleyicisi tamamlanmadı
+wand-category-challenge = Zorluk
+wand-category-enemies = Düşmanlar
+wand-category-game = Oyun
+wand-category-inventory = Envanter
+wand-category-physics = Fizik
+wand-category-player = Oyuncu
+wand-category-stats = Değerler
+wand-category-teleport = Işınlanma
+wand-category-vehicles = Araçlar
+wand-category-weapons = Silahlar
+wand-signed-out = Wand oturumun sona erdi: yeniden giriş yap
+wand-not-installed = Wand hesabına giriş yapmadın
+wand-login-refused = hatalı e-posta, kullanıcı adı veya şifre
+wand-login-unchecked = güvenlik doğrulaması kabul edilmedi, tekrar dene
+wand-login-unfinished = güvenlik doğrulaması tamamlanmadı, tekrar dene
+wand-form-google = Google ile açılan bir hesabın henüz şifresi yoktur: belirlemek için şifreni sıfırla.
+wand-form-wine = Ya da Wand'a giriş yapılmış bir Windows bilgisayardan %APPDATA%\wemod klasörünü ~/.local/share/ascend/Roaming/wemod konumuna kopyalayıp yeniden başlat.
+wand-probe-failed = Wand bağlantı testi de başarısız oldu. Bağlantını ve VPN veya proxy ayarlarını kontrol et
+wand-probe-ok = Wand bağlantı testi başarılı oldu, ancak API isteği bilinmeyen bir nedenle başarısız oldu
+wand-proxy-missing = Wand klasöründe GameLauncher.exe yok, Wand'ı güncelle ya da geçerli klasörünü ayarla
+wand-proxy-failed = oyun hile koruması olmadan başlayacak şekilde hazırlanamadı
+wand-proxy-restart = oyunun hile koruması çalışıyor: oyunu kapat ve trainer ile başlat
+wand-service-silent = Wand hizmeti yanıt vermedi, Wand'ı güncelle ya da geçerli klasörünü ayarla
+wand-activate-unsupported = bu trainer Wand'ın kendi yükleme yöntemini gerektiriyor, bu henüz desteklenmiyor
+wand-trainer-file-missing = trainer dosyası bulunamadı (404): oyunu yeniden aç ya da trainer'ı bir kez Wand'da çalıştır
+
+## Panel
+
+panel-brand = ASCEND · Uzaktan kontrol
+panel-no-game = Açık oyun yok
+panel-dock-no-run = Oturum yok
+panel-drawer-close = Kapat
+panel-search-clear = Aramayı temizle
+panel-link-open = Çevrimiçi
+panel-link-connecting = Bağlanıyor
+panel-link-lost = Çevrimdışı
+panel-connection-title = Bağlantı
+panel-connection-close = Bağlantı panelini kapat
+panel-connection-pairing = Başka bir cihazı eşleştirmek için ASCEND'un üst çubuğundaki telefon simgesine tıkla. QR kodunu eşleştireceğin cihazla tara.
+panel-connection-follows = Panel, ASCEND'taki dil ve vurgu rengini kullanır.
+panel-placeholder-refused = Cihaz eşleştirilemedi
+panel-placeholder-refused-body = Kod kullanılmış, süresi dolmuş ya da çok fazla denenmiş. ASCEND'taki QR kodunu yeniden tara.
+panel-placeholder-outdated = Sayfayı yenile
+panel-placeholder-outdated-body = ASCEND güncellendi. Devam etmek için bu sayfayı yenile.
+panel-placeholder-reload = Yenile
+panel-placeholder-offline = Bağlantı yok
+panel-placeholder-offline-body = Bilgisayarında ASCEND'u aç ve üst çubuktaki telefon simgesine tıkla. Telefon erişimini açıp QR kodunu tara. Bu cihaz bilgisayarla aynı ağda olmalı.
+panel-placeholder-connecting = ASCEND'a bağlanıyor
+panel-placeholder-pick = Bir oyun seç
+panel-placeholder-pick-body = Açık oyun yok. Kütüphaneyi açıp birini seç.
+panel-placeholder-browse = Kütüphaneyi aç
+panel-library-title = Kütüphane
+panel-library-close = Kütüphaneyi kapat
+panel-library-count = { $count ->
+    [one] { $count } oyun
+   *[other] { $count } oyun
+}
+panel-library-search = Oyun ara
+panel-library-playing = Aktif oyun
+panel-library-favorites = Favoriler
+panel-library-all = Tüm oyunlar
+panel-library-open = Açık
+panel-library-no-match = “{ $query }” ile eşleşen oyun yok
+panel-library-empty = Kütüphane boş.
+panel-game-start = Oyunu ve trainerı başlat
+panel-game-stop = Trainerı durdur
+panel-game-favorite = Favorilere ekle
+panel-game-unfavorite = Favorilerden kaldır
+panel-run-idle = Trainer kapalı
+panel-run-starting = Başlatılıyor
+panel-run-live = Trainer açık
+panel-run-stopping = Trainer kapanıyor
+panel-run-failed = Başlatılamadı
+panel-sheet-none = Henüz trainer yok
+panel-sheet-none-body = Bu oyun için henüz trainer yok. Çıktığında kütüphanende görürsün.
+panel-sheet-pending = Hile listesi yükleniyor
+panel-sheet-failed = Hile listesi indirilemedi
+panel-sheet-search = Hile ara
+panel-sheet-start-first = Hileleri kullanmak için oyunu başlat.
+panel-sheet-no-match = “{ $query }” ile eşleşen hile yok
+panel-sheet-matches = { $count ->
+    [one] { $count } sonuç
+   *[other] { $count } sonuç
+}
+panel-sheet-end = Son · { $count ->
+    [one] { $count } hile
+   *[other] { $count } hile
+}
+panel-section-mods = { $count ->
+    [one] { $count } hile
+   *[other] { $count } hile
+}
+panel-section-mods-on = { $count ->
+    [one] { $count } hile
+   *[other] { $count } hile
+} · { $on }/{ $toggles } açık
+panel-cheat-pin = Sabitle: { $name }
+panel-cheat-unpin = Sabitlemeyi kaldır: { $name }
+panel-actions-reset = Sıfırla
+panel-actions-collect = Koleksiyon
+panel-actions-forget = { $name } koleksiyonunu sil
+panel-collect-title = Yeni koleksiyon
+panel-collect-tip = Açık hileleri koleksiyon olarak kaydet.
+panel-collect-name = Ad
+panel-collect-cancel = İptal
+panel-collect-save = Kaydet
+panel-collect-close = Kapat
+panel-control-press = Uygula
+panel-control-apply = Uygula
+panel-control-value = { $name }: değer
+panel-control-decrease = { $name } değerini azalt
+panel-control-increase = { $name } değerini artır
+panel-control-no-options = Seçenek yok

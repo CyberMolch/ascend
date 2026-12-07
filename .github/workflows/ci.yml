@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    # Cargo.toml reaches the GPUI fork at ../tweak-ui, so ASCEND is checked out in a folder of its own, beside it.
+    defaults:
+      run:
+        working-directory: ascend
+    env:
+      ASCEND_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: ascend
+
+      - uses: ./ascend/.github/actions/tweak-ui
+        with:
+          token: ${{ secrets.TWEAK_UI_TOKEN || github.token }}
+
+      - uses: pnpm/action-setup@v5
+        with:
+          package_json_file: ascend/web/panel/package.json
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: ascend/web/panel/pnpm-lock.yaml
+
+      - name: Build the remote panel
+        shell: pwsh
+        run: ./scripts/panel.ps1
+
+      - name: Check the panel (types, lint, tests)
+        working-directory: ascend/web/panel
+        run: pnpm verify
+
+      # Only the default branch saves the cache: a pull request reads it.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ascend
+          save-if: ${{ github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main' }}
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Keep the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASCEND-${{ github.sha }}
+          path: ascend/target/release/ASCEND.exe
+          if-no-files-found: error
+
+      # Upstream's CI set, plus the crates ASCEND's changes touch that build without a window.
+      - name: Test
+        run: cargo test --quiet -p checks -p updater -p i18n -p remote -p journal -p tray
+
+      # `scripts/check.ps1`'s gate: warnings denied.
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings

@@ -1,0 +1,143 @@
+//! Our dialogs over the kit's `Dialogs` host: it owns the scrim, the focus, Escape and the press beside the box.
+
+use std::rc::Rc;
+
+use gpui_kit::{
+    App, Context, Div, ElementId, Entity, IntoElement, Render, SharedString, Stateful, Window,
+    component::{h_flex, v_flex},
+    div,
+    prelude::*,
+    px,
+};
+use i18n::{Arg, Key};
+use tweak_ui::{
+    Role, Text, tokens,
+    widgets::{Dialog, DialogCard, DialogHandle, Dialogs, Press, Size, Variant, button, dialog, dialog_card, eyebrow, styled},
+};
+
+use super::{
+    key,
+    text::{t, tf},
+};
+
+// A question's card.
+const WIDTH: f32 = 420.;
+
+/// What a dialog's owner keeps of it: `None` until it opened.
+pub trait Kept {
+    fn close(&self, window: &mut Window, cx: &mut App);
+    fn is_open(&self, cx: &App) -> bool;
+}
+
+impl Kept for Option<DialogHandle> {
+    fn close(&self, window: &mut Window, cx: &mut App) {
+        if let Some(handle) = self {
+            handle.close(window, cx);
+        }
+    }
+
+    fn is_open(&self, cx: &App) -> bool {
+        self.as_ref().is_some_and(|handle| handle.is_open(cx))
+    }
+}
+
+/// A form dialog's body, its parts spaced.
+pub fn form(cx: &App) -> Div {
+    let tk = tokens(cx);
+    v_flex().p(tk.u(4.)).gap(tk.u(4.))
+}
+
+/// A form's part: `caption` over what the caller adds.
+pub fn captioned(caption: Key, cx: &App) -> Div {
+    v_flex().gap(tokens(cx).u(2.)).child(eyebrow(t(cx, caption), cx))
+}
+
+/// A form's foot: `cancel`, which closes `dialog`, then `yes`, which runs `on_yes` only while `ready`.
+pub fn form_buttons<V: 'static>(
+    dialog: &Option<DialogHandle>,
+    cancel: Key,
+    yes: Key,
+    on_yes: fn(&mut V, &mut Window, &mut Context<V>),
+    ready: bool,
+    cx: &Context<V>,
+) -> Div {
+    let dialog = dialog.clone();
+    h_flex()
+        .justify_end()
+        .gap(tokens(cx).u(2.))
+        .child(
+            button(cancel.0, t(cx, cancel), Variant::Outline, Role::Neutral, Size::Md, cx)
+                .on_press(move |_, window, cx| dialog.close(window, cx)),
+        )
+        .child(
+            button(yes.0, t(cx, yes), Variant::Solid, Role::Accent, Size::Md, cx)
+                .on_press_unless(!ready, cx.listener(move |view, _, window, cx| on_yes(view, window, cx))),
+        )
+}
+
+/// Opens `dialog` over the window's others, hung from the top: Settings' tabs and the lists differ in height, and a
+/// centered card would jump. None without a host (a window made without `Root`).
+pub fn show(dialog: Dialog, window: &mut Window, cx: &mut App) -> Option<DialogHandle> {
+    Dialogs::of(window, cx).map(|dialogs| dialogs.open(dialog.at_top(), window, cx))
+}
+
+/// A titled box `width` wide around `body`. With a `close` it has a ×; without, only the body's buttons end it.
+pub fn card(title: impl Into<SharedString>, width: f32, close: Option<&DialogHandle>, body: impl IntoElement, cx: &App) -> DialogCard {
+    let card = dialog_card().headed().title(title).w(px(width)).child(body);
+    match close {
+        Some(handle) => card.close_label(t(cx, key::CLOSE)).closable(handle),
+        None => card,
+    }
+}
+
+/// A dialog of `view`'s body under the fixed `title`, which is its name for assistive tech in the language it opens in.
+pub fn titled<V: Render>(title: Key, width: f32, view: Entity<V>, cx: &App) -> Dialog {
+    dialog(t(cx, title), move |handle, _, cx| card(t(cx, title), width, Some(handle), view.clone(), cx))
+}
+
+/// Asks before something that cannot be undone to `name`: `words` over CANCEL and `yes`, which closes it and runs `on_yes`.
+pub fn ask(
+    (title, words, yes): (Key, Key, Key),
+    name: &str,
+    on_yes: impl Fn(&mut Window, &mut App) + 'static,
+    window: &mut Window,
+    cx: &mut App,
+) -> Option<DialogHandle> {
+    let (words, yes) = (tf(cx, words, &[("name", Arg::Str(name))]), t(cx, yes));
+    let on_yes = Rc::new(on_yes);
+    let asked = dialog(t(cx, title), move |handle, _, cx| {
+        let (no, sure, on_yes) = (handle.clone(), handle.clone(), on_yes.clone());
+        let buttons = [
+            button("ask-no", t(cx, key::CANCEL), Variant::Outline, Role::Neutral, Size::Md, cx)
+                .on_press(move |_, window, cx| no.close(window, cx)),
+            button("ask-yes", yes.clone(), Variant::Solid, Role::Danger, Size::Md, cx).on_press(move |_, window, cx| {
+                sure.close(window, cx);
+                on_yes(window, cx);
+            }),
+        ];
+        card(t(cx, title), WIDTH, Some(handle), message(words.clone(), buttons, cx), cx)
+    });
+    show(asked, window, cx)
+}
+
+/// A dialog's body: `words` at reading size over `buttons` pressed to the right.
+pub fn message(words: impl IntoElement, buttons: impl IntoIterator<Item = Stateful<Div>>, cx: &App) -> Div {
+    let t = tokens(cx);
+    div()
+        .flex()
+        .flex_col()
+        .gap(t.u(5.))
+        .p(t.u(5.))
+        .child(styled(div(), Text::Body, t).child(words))
+        .child(div().flex().justify_end().gap(t.u(2.5)).children(buttons))
+}
+
+/// A source's page: only a web address opens.
+pub fn link(id: impl Into<ElementId>, label: SharedString, role: Role, url: &str, cx: &App) -> Stateful<Div> {
+    let url = url.to_owned();
+    button(id, label, Variant::Link, role, Size::Sm, cx).on_press(move |_, _, cx| {
+        if url.starts_with("https://") || url.starts_with("http://") {
+            cx.open_url(&url);
+        }
+    })
+}

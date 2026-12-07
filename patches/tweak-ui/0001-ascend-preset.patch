@@ -1,0 +1,77 @@
+diff --git a/theme/presets/ascend.json b/theme/presets/ascend.json
+new file mode 100644
+index 0000000..98e7ca8
+--- /dev/null
++++ b/theme/presets/ascend.json
+@@ -0,0 +1,34 @@
++{
++  "accent": "#7094C4",
++  "mode": "light",
++  "contrast": 1.0,
++  "ground": 0.0,
++  "lift": 1.0,
++  "tint": 0.35,
++  "surface": "glass",
++  "veil": 0.72,
++  "frost": 18,
++  "lens": 6,
++  "pop_veil": 0.88,
++  "pop_frost": 20,
++  "pop_lift": 1.0,
++  "density": "comfortable",
++  "stage": "clean",
++  "radius": 14,
++  "text": 14.5,
++  "font": "system-ui",
++  "mono": "JetBrains Mono",
++  "fallbacks": ["Microsoft YaHei UI"],
++  "style": "soft",
++  "caps": "captions",
++  "nose": true,
++  "motion": "reduced",
++  "overrides": {
++    "page": "#EDF1F6",
++    "text": "#19222E",
++    "success": "#639B50",
++    "warning": "#C3A15D",
++    "danger": "#B85D5D",
++    "info": "#7094C4"
++  }
++}
+diff --git a/theme/src/file.rs b/theme/src/file.rs
+index ba2cf32..8e71166 100644
+--- a/theme/src/file.rs
++++ b/theme/src/file.rs
+@@ -19,8 +19,11 @@ const BASE: (&str, &str) = ("hud", include_str!("../presets/hud.json"));
+ /// The default look with its names in sentence case, the body at 14.8, a black page and an emerald accent.
+ const OLED: (&str, &str) = ("oled", include_str!("../presets/oled.json"));
+ 
++/// ASCEND's look: light, a muted steel-blue accent, soft characters, frosted panels, the brand's page, text and states.
++const ASCEND: (&str, &str) = ("ascend", include_str!("../presets/ascend.json"));
++
+ /// Built-in looks by name, each a patch over the defaults, in the order a picker shows them.
+-pub const PRESETS: [(&str, &str); 3] = [BASE, OLED, ("web", "{}")];
++pub const PRESETS: [(&str, &str); 4] = [BASE, OLED, ASCEND, ("web", "{}")];
+ 
+ /// A JSON object; anything else is no patch.
+ pub fn parse(json: &str) -> Option<Patch> {
+@@ -235,6 +238,19 @@ mod tests {
+         assert_eq!(overrides.page, Some(Oklch::from_hex(0x000000)));
+     }
+ 
++    #[test]
++    fn the_ascend_preset_is_light_soft_and_steel_blue_with_the_brand_colors() {
++        let (ascend, overrides) = read(&[&extending("ascend")]);
++        assert_eq!((ascend.mode, ascend.style, ascend.surface), (Mode::Light, Style::Soft, Surface::Glass));
++        assert_eq!(ascend.accent, Accent::Set(Oklch::from_hex(0x7094C4)));
++        assert_eq!((ascend.radius, ascend.motion), (14., Motion::Reduced));
++        assert_eq!((overrides.page, overrides.text), (Some(Oklch::from_hex(0xEDF1F6)), Some(Oklch::from_hex(0x19222E))));
++        assert_eq!(
++            (overrides.success, overrides.warning, overrides.danger),
++            (Some(Oklch::from_hex(0x639B50)), Some(Oklch::from_hex(0xC3A15D)), Some(Oklch::from_hex(0xB85D5D)))
++        );
++    }
++
+     #[test]
+     fn the_fallbacks_are_a_list_that_a_file_replaces_whole_and_a_change_writes_whole() {
+         let preset = read(&[&extending("hud")]).0;

@@ -1,0 +1,66 @@
+name: Release
+
+# A tag v1.2.3 publishes a release, v1.2.3-pre a pre-release: ASCEND's updater tells them by that suffix.
+# The build names this repository as ASCEND's own (`ASCEND_REPO`): the app then reads its updates from these releases
+# and opens bug reports here. Nothing is ever read from Impulse's releases.
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    # Cargo.toml reaches the GPUI fork at ../tweak-ui, so ASCEND is checked out in a folder of its own, beside it.
+    defaults:
+      run:
+        working-directory: ascend
+    env:
+      ASCEND_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: ascend
+
+      - uses: ./ascend/.github/actions/tweak-ui
+        with:
+          token: ${{ secrets.TWEAK_UI_TOKEN || github.token }}
+
+      - name: Check the tag and take its notes
+        shell: pwsh
+        run: ./scripts/release-notes.ps1 -Tag $env:GITHUB_REF_NAME -Output release-notes.md
+
+      - uses: pnpm/action-setup@v5
+        with:
+          package_json_file: ascend/web/panel/package.json
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: ascend/web/panel/pnpm-lock.yaml
+
+      - name: Build the remote panel
+        shell: pwsh
+        run: ./scripts/panel.ps1
+
+      - name: Test
+        run: cargo test --quiet -p checks -p updater
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $flags = @('--latest')
+          if ($tag.Contains('-')) { $flags = @('--prerelease', '--latest=false') }
+          # The zip is the shorter download the updater prefers; ASCEND.exe is the portable executable itself.
+          Compress-Archive -Path target/release/ASCEND.exe -DestinationPath target/release/ASCEND.zip -CompressionLevel Optimal
+          # gh uploads assets to a draft before publishing the immutable release.
+          gh release create $tag target/release/ASCEND.exe target/release/ASCEND.zip --verify-tag --title "ASCEND $tag" --notes-file release-notes.md @flags

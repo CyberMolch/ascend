@@ -1,0 +1,1110 @@
+## Shared
+
+off = बंद
+on = चालू
+decrease = घटाएँ
+increase = बढ़ाएँ
+reveal = पासवर्ड दिखाएँ
+previous = पिछला
+next = अगला
+close = बंद करें
+cancel = रद्द करें
+# A number's marks: between thousands, before decimals.
+number-group = ,
+number-decimal = .
+
+## Tray: Windows menu words
+
+tray-open = ASCEND खोलें
+tray-stop = ट्रेनर रोकें
+tray-overlay = ओवरले
+tray-quit = बाहर निकलें
+
+## Failures: a kind's words fit after "It could not be loaded:"
+
+failure-offline = कोई कनेक्शन नहीं
+failure-no-browser = Microsoft Edge WebView2 Runtime इंस्टॉल नहीं है
+failure-signed-out = साइन इन नहीं है
+failure-not-found = नहीं मिला
+failure-unsupported = अभी सपोर्ट नहीं है
+failure-setup-needed = कोई सेटिंग छूट गई है: सेटिंग, ऐप देखें
+failure-game-not-found = गेम नहीं मिला
+failure-launch-failed = लॉन्चर गेम शुरू नहीं कर सका: विवरण लॉग में है
+failure-not-started = गेम समय पर शुरू नहीं हुआ: इसका लॉन्चर जाँचें, फिर कोशिश करें
+failure-not-running = गेम समय पर शुरू नहीं हुआ: इसे खुद शुरू करें, फिर कोशिश करें
+failure-external-launch = यह ट्रेनर केवल आपके खुद शुरू किए गए गेम पर चलता है: पहले गेम शुरू करें, फिर लॉन्च + अटैच दबाएँ
+failure-game-exited = ट्रेनर जुड़ने से पहले गेम बंद हो गया
+failure-refused = अनुरोध ठुकराया गया
+failure-elevated = गेम एडमिनिस्ट्रेटर के रूप में चल रहा है: ASCEND को एडमिनिस्ट्रेटर के रूप में फिर से शुरू करें
+failure-protected = गेम का प्रोटेक्शन ट्रेनर को जुड़ने नहीं दे रहा
+failure-needs-64 = ट्रेनर को गेम का 64-बिट बिल्ड चाहिए: वही शुरू करें
+failure-needs-32 = ट्रेनर को गेम का 32-बिट बिल्ड चाहिए: वही शुरू करें
+failure-load-failed = ट्रेनर गेम में लोड नहीं हो सका: विवरण लॉग में है
+failure-trainer-failed = गेम में ट्रेनर शुरू नहीं हुआ: विवरण लॉग में है
+failure-restart = गेम पहले से चल रहा है: उसे बंद करें, फिर यहाँ से शुरू करें
+failure-internal = कुछ गड़बड़ हुई: विवरण लॉग में है
+failure-place = { $why }: सेटिंग, ऐप देखें
+
+## Page
+
+catalog-failed-tag = [ कैटलॉग नहीं ]
+catalog-failed = गेम कैटलॉग उपलब्ध नहीं है
+catalog-failed-body = यह डाउनलोड नहीं हो सका: { $why }। ASCEND अगली बार शुरू होने पर फिर कोशिश करेगा।
+library-filter = फ़िल्टर करें
+picker-filter = गेम का नाम
+# Optional selector: $count
+page-search = { $trainers } ट्रेनर खोजें
+page-search-none = ट्रेनर खोजें
+page-search-key = Ctrl K
+page-add-game = गेम जोड़ें
+page-get-on = { $store } पर पाएँ
+page-add-manually = गेम मैन्युअली जोड़ें...
+page-signed-out = साइन इन नहीं है
+page-admin = एडमिनिस्ट्रेटर के रूप में चल रहा है: एडमिनिस्ट्रेटर वाले गेम भी अटैच होंगे
+page-overlay = ओवरले
+page-star = स्टार
+page-folder = गेम का फ़ोल्डर खोलें
+page-launcher = { $launcher } में खोलें
+page-source = गेम विकल्प
+page-overlay-default = ओवरले: सेटिंग के अनुसार
+page-overlay-in-game = ओवरले: इन-गेम
+page-overlay-over = ओवरले: गेम के ऊपर
+page-overlay-off = ओवरले: बंद
+page-custom = कस्टम
+page-live = लाइव
+page-active = { $active }/{ $total } चालू
+page-idle = निष्क्रिय
+page-log = लॉग
+page-binding = कुंजियाँ दबाएँ · Esc रद्द · Bksp डिफ़ॉल्ट
+page-binding-unbind = कुंजियाँ दबाएँ · Esc रद्द · Bksp डिफ़ॉल्ट · Del हटाएँ
+page-hotkeys-on = हॉटकी चालू
+page-hotkeys-off = हॉटकी बंद
+disclaimer-title = शुरू करने से पहले
+disclaimer-lead = ASCEND आपके { $sources } अकाउंट के लिए एक अनौपचारिक ऐप है, जिसे { $sources } ने न तो बनाया है और न ही समर्थन दिया है।
+disclaimer-does = ASCEND क्या करता है
+disclaimer-does-sign-in = आपके अकाउंट में साइन इन करता है।
+disclaimer-does-ask = { $sources } से आपके गेम, ट्रेनर और मैप लाता है।
+disclaimer-does-download = ज़रूरी हिस्से तभी डाउनलोड करता है जब आप डाउनलोड दबाते हैं।
+disclaimer-does-local = आपका साइन-इन और सेटिंग इसी PC पर रखता है।
+disclaimer-not = ASCEND क्या नहीं करता
+disclaimer-not-password = आपका पासवर्ड सेव नहीं करता और न ही { $sources } के अलावा कहीं भेजता है।
+disclaimer-not-change = आपके अकाउंट या आपके { $sources } ऐप में कोई बदलाव नहीं करता।
+disclaimer-not-analytics = कोई एनालिटिक्स इकट्ठा नहीं करता और न ही आपके बारे में डेवलपर्स को कुछ भेजता है।
+disclaimer-risk = ऑनलाइन गेम में ट्रेनर इस्तेमाल करने पर बैन लग सकता है। इन्हें अपने जोखिम पर इस्तेमाल करें।
+disclaimer-accept = मैं सहमत हूँ
+disclaimer-exit = बाहर निकलें
+signed-out-title = साइन-इन विफल
+signed-out-body = ASCEND, { $sources } में साइन इन नहीं कर सका। पक्का करें कि यह इस PC पर इंस्टॉल और साइन इन है और आप ऑनलाइन हैं, फिर कोशिश करें। इसके बिना ट्रेनर लोड नहीं होंगे।
+signed-out-no-browser = ASCEND, Microsoft Edge WebView2 Runtime के ज़रिए { $sources } से जुड़ता है, और यह इस PC पर इंस्टॉल नहीं है। इसे इंस्टॉल करके फिर कोशिश करें। इसके बिना ट्रेनर लोड नहीं होंगे।
+signed-out-get-browser = WebView2 पाएँ
+signed-out-retry = फिर कोशिश करें
+signed-out-why = कारण: { $why }
+signed-out-trying = साइन इन हो रहा है…
+signed-out-close = बंद करें
+signed-out-form-title = साइन इन करें
+signed-out-unofficial = अनौपचारिक साइन-इन
+signed-out-form-body = ASCEND को { $sources } ने नहीं बनाया है। आपका पासवर्ड केवल { $sources } को जाता है और सेव नहीं होता।
+signed-out-login = ईमेल या यूज़रनेम
+signed-out-password = पासवर्ड
+signed-out-sign-in = साइन इन करें
+signed-out-confirm = छोटी विंडो में पुष्टि करें कि आप इंसान हैं
+signed-out-no-account = अकाउंट नहीं है?
+signed-out-sign-up = नया बनाएँ
+signed-out-reset = पासवर्ड भूल गए?
+setup-title = कॉम्पोनेंट
+setup-title-missing = अनुपलब्ध
+setup-body = साइन इन करने और ट्रेनर चलाने के लिए ASCEND को इनकी ज़रूरत है।
+setup-missing = इस PC पर नहीं है
+setup-download = डाउनलोड करें
+setup-update = { $version } पर अपडेट करें
+setup-cancel = रद्द करें
+setup-retry = फिर कोशिश करें
+setup-why = कारण: { $why }
+setup-installing = इंस्टॉल हो रहा है…
+setup-progress = { $total } में से { $done } MB
+setup-progress-open = { $done } MB
+setup-check = अपडेट जाँचें
+setup-checking = जाँच हो रही है…
+setup-current = सब कुछ अप-टू-डेट है
+setup-open = खोलें
+page-minimize = छोटा करें
+page-maximize = बड़ा करें
+page-restore = रीस्टोर करें
+
+## Library
+
+library-favorites = पसंदीदा
+library-games = गेम
+library-no-match = कोई गेम मेल नहीं खाता
+library-add = + जोड़ें
+library-add-game = गेम जोड़ें
+library-resize = गेम सूची का आकार बदलें
+library-live = लाइव
+library-scanning-tag = [ स्कैन हो रहा है ]
+library-scanning = इंस्टॉल किए गए गेम खोजे जा रहे हैं
+library-scanning-body = गेम कैटलॉग और आपके लॉन्चर पढ़े जा रहे हैं।
+library-empty-tag = [ कोई गेम नहीं ]
+library-empty = कोई इंस्टॉल किया गया गेम नहीं मिला
+library-empty-body = ASCEND उन गेम को Steam, Epic, GOG, Ubisoft, Xbox, Rockstar और EA में ढूँढता है जिनके लिए ट्रेनर मौजूद हैं।
+library-source-exe = EXE  { $file }
+library-source-add = + .exe जोड़ें
+library-source-change = .exe बदलें
+library-source-remove = .exe हटाएँ
+library-source-trainer = ट्रेनर बदलें...
+library-source-own-trainer = इसका अपना ट्रेनर
+library-source-version = वर्शन
+library-version-row = { $date } · { $count } मॉड
+library-version-latest = { $date } · { $count } मॉड · नवीनतम
+library-version-loading = लोड हो रहा है...
+library-version-none = कोई वर्शन सूचीबद्ध नहीं
+
+## Picker
+
+picker-title = गेम जोड़ें
+picker-owned = एक से ज़्यादा गेम मेल खाते हैं: इनमें से कौन-सा है?
+picker-unowned = कैटलॉग का कोई गेम मेल नहीं खाता: नाम से खोजें
+picker-in-library = { $store }  लाइब्रेरी में है
+picker-prompt = गेम की .exe फ़ाइल चुनें
+picker-trainer-title = ट्रेनर चुनें
+picker-trainer = पहले इसके दूसरे स्टोर, फिर नाम से: किसी दूसरे बिल्ड का ट्रेनर शायद न चले
+picker-in-use = इस्तेमाल में
+picker-find-title = गेम खोजें
+picker-find = नाम के अनुसार सभी ट्रेनर · चुनने के लिए ↑ ↓, खोलने के लिए Enter
+
+## Cheats
+
+cheats-failed-tag = [ डेटा नहीं ]
+cheats-failed = चीट सूची डाउनलोड नहीं हुई
+cheats-failed-body = यह डाउनलोड नहीं हो सकी: { $why }। जब आप गेम खोलेंगे, ASCEND फिर कोशिश करेगा।
+cheats-filter = मॉड फ़िल्टर करें
+cheats-pinned = पिन किए गए
+cheats-kept = पहली बार डाउनलोड के बाद यह डिस्क पर सेव रहती है।
+cheats-notes = खेलने से पहले पढ़ें
+cheats-no-trainer-tag = [ ट्रेनर नहीं ]
+cheats-no-trainer = { $game } के लिए अभी कोई ट्रेनर नहीं है
+cheats-no-trainer-body = इस गेम के लिए अभी कोई ट्रेनर नहीं है। जैसे ही कोई ट्रेनर आएगा, ASCEND इसे आपकी लाइब्रेरी में दिखा देगा।
+cheats-other-store = इस स्टोर के लिए अभी कोई ट्रेनर नहीं है, लेकिन इसके { $store } रिलीज़ के लिए एक मौजूद है। अलग-अलग स्टोर के बिल्ड अलग हो सकते हैं, इसलिए हो सकता है यह आपके गेम पर न चले।
+cheats-use-trainer = { $store } ट्रेनर इस्तेमाल करें
+cheats-other-trainer = अन्य ट्रेनर...
+cheats-not-installed = इंस्टॉल नहीं है · इसके मॉड इस्तेमाल करने के लिए गेम जोड़ें
+cheats-loading-tag = [ लोड हो रहा है ]
+cheats-loading = चीट सूची लोड हो रही है
+# Optional selector: $count
+cheats-shown = { $shown } मॉड
+cheats-no-match = फ़िल्टर से कोई मॉड मेल नहीं खाता
+cheats-updated = गेम अपडेट हुआ
+cheats-updated-body = यह बिल्ड ट्रेनर के सपोर्ट वाले वर्शन से नया है। ट्रेनर अपडेट होने तक हो सकता है मॉड काम न करें।
+cheats-set = सेट करें
+cheats-set-done = ठीक
+cheats-execute = लागू करें
+cheats-execute-done = लागू हुआ
+cheats-save = सेव करें
+# Optional selector: $count
+cheats-saved = { $saved } सेव
+cheats-save-tip = खेलते समय जो मॉड चालू रहते हैं, वे अगली बार भी चालू मिलेंगे।
+cheats-reset = रीसेट करें
+cheats-no-collections = कोई कलेक्शन नहीं
+cheats-collect-tip = अभी चालू मॉड को एक कलेक्शन के रूप में सेव करता है।
+cheats-edit = एडिट करें
+cheats-delete = हटाएँ
+cheats-name-field = नाम
+cheats-cancel = रद्द करें
+cheats-name = नाम
+cheats-icon = आइकन
+# Optional selector: $count
+cheats-collection-mods = { $mods } मॉड
+cheats-edit-collection = कलेक्शन एडिट करें
+cheats-new-collection = नया कलेक्शन
+cheats-pin = पिन करें
+cheats-unpin = अनपिन करें
+
+## Hotkeys
+
+hotkeys-press-keys = कुंजियाँ दबाएँ
+hotkeys-off = बंद
+hotkeys-in-game = गेम में
+hotkeys-global = हर जगह
+hotkeys-enabled = हॉटकी
+hotkeys-enabled-hint = खेलते समय ट्रेनर की हॉटकी
+hotkeys-works-in = कहाँ काम करें
+hotkeys-works-in-hint = गेम में: केवल तभी जब गेम स्क्रीन के सामने हो
+hotkeys-bind-hint = Esc रद्द · Bksp डिफ़ॉल्ट · Del हटाएँ
+hotkeys-clash = { $keys } पहले से { $name } के पास है
+hotkeys-clash-overlay = { $keys } ओवरले के लिए रिज़र्व है
+hotkeys-keep = दोनों रखें
+hotkeys-rebind = दोबारा सेट करें
+hotkeys-shared-tip = एक और चीट पर भी यही हॉटकी है: दोनों एक साथ चलेंगे
+
+## Trainer
+
+trainer-none = कोई ट्रेनर नहीं
+trainer-mods = { $count } मॉड
+trainer-from = { $store } ट्रेनर
+trainer-version = v{ $version }
+trainer-version-unknown = वर्शन अज्ञात
+trainer-not-installed = इंस्टॉल नहीं है
+trainer-update-pending = अपडेट बाकी है
+trainer-sessions = { $count ->
+    [one] { $count } सेशन
+   *[other] { $count } सेशन
+}
+trainer-played-min = { $count } मिनट खेला
+# Optional selector: $count
+trainer-played-hours = { $hours } घंटे खेला
+
+## Run
+
+run-no-cheats = चीट सूची लोड नहीं है
+run-preparing = ट्रेनर तैयार हो रहा है
+run-launching = गेम शुरू हो रहा है
+run-waiting = गेम की प्रतीक्षा हो रही है
+run-attaching = ट्रेनर लोड हो रहा है
+run-stopping = ट्रेनर रुक रहा है
+run-stop = रोकें
+run-launch = लॉन्च + अटैच
+run-enter = Enter
+run-session = सेशन
+run-last-session = पिछला सेशन
+run-active = चालू
+run-hotkeys = हॉटकी
+run-idle = ट्रेनर निष्क्रिय · लॉन्च के बाद कंट्रोल खुलेंगे
+run-unconfirmed-title = गेम अपडेट हुआ
+run-unconfirmed-body = यह बिल्ड ट्रेनर के सपोर्ट वाले वर्शन से नया है, इसलिए ट्रेनर अपडेट होने तक हो सकता है कुछ मॉड काम न करें। फिर भी खेलें?
+run-unconfirmed-skip = हमेशा खेलें
+run-ask-cancel = रद्द करें
+run-unconfirmed-play = फिर भी खेलें
+run-unconfirmed-ask = गेम अपडेट पर पूछें
+run-unconfirmed-ask-hint = जब गेम अपने ट्रेनर से नया हो तो लॉन्च करने से पहले पूछें
+run-outside-title = गेम खुद शुरू करें
+run-outside-body = यह ट्रेनर केवल ASCEND के बाहर से शुरू किए गए गेम से जुड़ता है, और गेम अभी चल नहीं रहा है। इसे शुरू करें, लोड होने तक रुकें, फिर लॉन्च + अटैच दबाएँ।
+run-outside-start = गेम शुरू करें
+run-elevate-title = गेम एडमिनिस्ट्रेटर के रूप में चल रहा है
+run-elevate-body = इससे जुड़ने के लिए, इसकी हॉटकी और ओवरले सहित, ASCEND को भी एडमिनिस्ट्रेटर के रूप में चलाना होगा।
+run-elevate-restart = एडमिनिस्ट्रेटर के रूप में फिर से शुरू करें
+run-rival-wait = { $app } के बंद होने का इंतज़ार है
+run-rival-close = { $app } बंद करें
+run-rival-elevated = { $app } एडमिनिस्ट्रेटर के रूप में चल रहा है: इसे खुद बंद करें, फिर दोबारा लॉन्च करें
+
+## Map
+
+teleport-failed = टेलीपोर्ट विफल: { $why }
+map-failed-tag = [ मैप नहीं ]
+map-failed = मैप उपलब्ध नहीं है
+map-failed-body = यह लोड नहीं हो सका: { $why }।
+map-title = मैप
+map-none = इस गेम के लिए कोई इंटरैक्टिव मैप नहीं है
+map-link = मैप लिंक करें
+map-unlink = मैप अनलिंक करें
+map-link-title = मैप लिंक करें
+map-link-caption = इनमें से कौन-सा टाइटल यह गेम है?
+map-link-empty = किसी भी मैप सोर्स में इस नाम का टाइटल नहीं है।
+map-refresh = रिफ़्रेश करें
+map-tour = मैप टूर
+map-data = डेटा
+map-import-from = { $source } से इम्पोर्ट करें
+map-loading-tag = [ लोड हो रहा है ]
+map-loading = मैप लोड हो रहा है
+map-loading-body = पहली बार लोड होने के बाद पिन और टाइल डिस्क पर सेव रहते हैं।
+map-search = जगह, समूह या शब्द खोजें
+map-search-in = यहाँ खोजें
+map-search-key = Ctrl F
+map-search-clear = खोज साफ़ करें
+map-unfinished = मैप अभी बन रहा है: कुछ पिन गायब हो सकते हैं या जगह बदल सकते हैं।
+map-view = व्यू
+map-view-everything = सब कुछ
+map-view-nothing = कुछ नहीं
+map-view-custom = कस्टम
+map-view-count = { $view } ({ $count })
+map-my-views = मेरे व्यू
+map-view-save-current = मौजूदा व्यू के रूप में सेव करें…
+map-view-rename = नाम बदलें
+map-view-delete = हटाएँ
+map-view-changed = आपने यह व्यू बदल दिया है
+map-view-reset = रीसेट करें
+map-view-update = अपडेट करें
+map-view-save-new = नए के रूप में सेव करें…
+map-view-show-only = केवल यही दिखाएँ
+map-view-show-all = सब कुछ दिखाएँ
+map-view-save = व्यू सेव करें
+map-view-rename-title = व्यू का नाम बदलें
+map-view-name = नाम
+map-view-cancel = रद्द करें
+map-view-keeps = इसमें क्या सेव रहेगा
+map-view-groups = मैप पर समूह
+map-view-found = मिले हुए का फ़िल्टर
+map-view-all = सभी
+map-view-none = कोई नहीं
+map-view-some = { $names } ({ $all } में से { $shown })
+map-view-kept = हर मैप के लिए अलग, इसी कंप्यूटर पर सेव रहता है।
+map-found = मिल गया
+map-found-count = मिले
+map-found-in = मिले · { $group }
+map-found-percent = · { $percent }%
+map-mark-found = मिला हुआ चिह्नित करें
+map-mark-all-found = सभी को मिला हुआ चिह्नित करें
+map-clear-found = मिले हुए हटाएँ
+map-unfound = नहीं मिला
+map-back = सभी समूहों पर वापस
+map-on-map = मैप पर
+map-teleport = टेलीपोर्ट
+map-teleportable-only = केवल टेलीपोर्ट योग्य
+map-teleport-here = यहाँ टेलीपोर्ट करें
+map-teleport-height = टेलीपोर्ट ऊँचाई
+map-teleport-height-hint = मैप के पिन और बिंदुओं पर टेलीपोर्ट करते समय गेम की इकाइयों में जोड़ी जाने वाली ऊँचाई
+map-pin-here = यहाँ पिन करें
+map-pin-shot = स्क्रीनशॉट के साथ यहाँ पिन करें
+map-confirm-teleport = टेलीपोर्ट की पुष्टि करें
+map-delete-pin = पिन हटाएँ
+map-delete-pin-hint = इसे मेरे पिन से हटाता है
+map-confirm-delete = हटाने की पुष्टि करें
+map-confirm-delete-hint = हमेशा के लिए हटाने के लिए फिर से दबाएँ
+map-add-pin = यहाँ मेरा पिन जोड़ें
+map-my-pin = मेरा पिन
+map-my-pins = मेरे पिन
+# Optional selector: $count
+map-pin-name = मेरा पिन { $number }
+map-name-field = इस पिन को नाम दें
+map-note-field = कोई नोट
+map-no-pins = जोड़ने के लिए मैप पर राइट क्लिक करें।
+map-group = समूह
+map-group-none = कोई समूह नहीं
+map-group-pick = समूह चुनें
+map-group-search = समूह खोजें
+map-built-in = बिल्ट-इन
+map-my-map = मेरा मैप
+map-mine = मेरा
+map-group-new-in = { $category } में नया समूह…
+map-category-new = नई कैटेगरी…
+map-group-new = नया समूह
+map-group-name = नाम
+map-group-category = कैटेगरी
+map-category-name = नई कैटेगरी का नाम
+map-group-color = रंग
+map-group-color-follows = कैटेगरी वाला
+map-group-cancel = रद्द करें
+map-group-save = समूह सेव करें
+map-icon = आइकन
+map-icon-pick = आइकन चुनें
+map-icon-search = आइकन खोजें
+map-icon-default = डिफ़ॉल्ट
+map-icon-upload = अपलोड करें…
+map-my-icons = मेरे आइकन
+map-my-icon = मेरा आइकन
+map-regions = क्षेत्र
+map-layer-regions = क्षेत्र
+# Optional selector: $count
+map-places = { $count ->
+    [1] { $places } जगह
+   *[other] { $places } जगहें
+}
+map-no-matches = कुछ मेल नहीं खाया। कोई समूह या छोटा शब्द आज़माएँ।
+map-show-more = { $count } और दिखाएँ
+map-nearby = आस-पास
+map-copy = कॉपी करें
+map-copied = कॉपी हो गया
+map-hide-group = मैप पर सभी { $group } छिपाएँ
+map-hide-group-hint = इसकी सूची में 'मैप पर' से इसे वापस लाएँ
+map-this-pin = यह पिन
+map-pin-hide = यह पिन छिपाएँ
+map-pin-hide-hint = मैप और गिनती से बाहर
+map-pin-unhide = यह पिन दिखाएँ
+map-pin-unhide-hint = मैप और गिनती में वापस
+map-pin-copy = अपनी कॉपी बनाएँ
+map-pin-copy-hint = असली पिन छिपाता है और आपकी कॉपी उसके समूह में रखता है
+map-add-media = मीडिया जोड़ें
+map-media-remove = हटाएँ
+map-hidden-pins = छिपे हुए पिन
+map-pin-drag = Alt + ड्रैग से इसे खिसकाएँ
+map-video = वीडियो
+map-photo = फ़ोटो
+map-layer-labels = जगहों के नाम
+map-layer-clusters = पास के पिन समूहित करें
+map-layer-mini-clusters = मिनीमैप पर भी
+map-layer-rises = आस-पास की ऊँचाइयाँ
+map-axis-x = X
+map-axis-y = Y
+map-axis-z = Z
+map-open = मैप खोलें
+map-sidebar = साइडबार खोलें/बंद करें
+map-media = मीडिया
+map-follow = प्लेयर को फ़ॉलो करें
+map-zoom-in = ज़ूम इन
+map-zoom-out = ज़ूम आउट
+map-layers = लेयर
+map-style = मैप स्टाइल
+map-show-on-map = मैप पर दिखाएँ
+map-more = और
+map-keys-game = गेम सामने होने पर
+map-pin-off = जहाँ आप खड़े हैं वहाँ पिन करने के लिए गेम शुरू करें
+map-follow-off = फ़ॉलो करने के लिए गेम शुरू करें
+map-teleport-off = टेलीपोर्ट करने के लिए गेम शुरू करें
+map-this-spot = यह जगह
+map-pin-name-new = मेरा पिन { $number }
+map-teleported = टेलीपोर्ट हो गया
+map-pin-deleted = पिन हटाया गया
+map-imported = इम्पोर्ट हो गया
+map-import-counts = मिले { $found } · नए पिन { $added } · अपडेट { $updated }
+map-import-failed = इम्पोर्ट नहीं हुआ: { $why }
+map-pack-export = पैक एक्सपोर्ट करें…
+map-pack-import = पैक इम्पोर्ट करें…
+map-pack-export-title = पैक एक्सपोर्ट करें
+map-pack-import-title = पैक इम्पोर्ट करें
+map-pack-name = नाम
+map-pack-author = निर्माता
+map-pack-description = विवरण
+map-pack-holds = इसमें क्या शामिल है
+map-pack-counts = पिन { $pins } · समूह { $groups } · कैटेगरी { $categories } · छिपे { $hidden }
+map-pack-size = आकार लगभग { $size }
+map-pack-with-progress = मेरी प्रगति के साथ
+map-pack-with-views = मेरे व्यू के साथ ({ $count })
+map-pack-views = व्यू { $count }
+map-pack-take-progress = इसकी प्रगति के साथ (मिले हुए केवल जुड़ेंगे)
+map-pack-save = एक्सपोर्ट करें…
+map-pack-take = इम्पोर्ट करें
+map-pack-restore = रीस्टोर करें
+map-pack-cancel = रद्द करें
+map-pack-pick = पैक चुनें
+map-pack-file = मैप पैक
+map-pack-saved = पैक एक्सपोर्ट हो गया
+map-pack-not-saved = एक्सपोर्ट नहीं हुआ: { $why }
+map-pack-taken = पैक इम्पोर्ट हो गया
+map-pack-restored = मेरा मैप रीस्टोर हो गया
+map-pack-unreadable = यह पैक नहीं है, या फ़ाइल खराब है
+map-pack-by = { $author } द्वारा · रिवीज़न { $revision }
+map-pack-revision = रिवीज़न { $revision }
+map-pack-elsewhere = यह पैक { $map } के लिए है: इसे इम्पोर्ट करने के लिए वह मैप खोलें।
+map-pack-own = आपका अपना मैप: मेरा मैप इसी वर्शन पर लौट जाएगा।
+map-pack-newer = आपके पास मौजूद पैक को अपडेट करेगा (रिवीज़न { $revision })।
+map-pack-older = आपके पास मौजूद पैक से पुराना है (रिवीज़न { $revision })।
+map-pack-same = आपके पास यह रिवीज़न पहले से है।
+map-pack-remove = पैक हटाएँ
+map-pack-remove-again = हटाने के लिए फिर से दबाएँ
+map-pack-not-removed = हटाया नहीं जा सका: { $why }
+map-pack-pin-copy-hint = इसे आप बदल सकते हैं; असली वाला अपने पैक में ही रहेगा
+map-pin-show-anyway = फिर भी दिखाएँ
+map-pin-show-anyway-hint = मैप पर वापस दिखेगा, भले ही कोई पैक इसे छिपाता हो
+map-pin-hidden-by = छिपाया गया: { $who }
+map-hidden-by-you = आप
+map-actions = कार्रवाइयाँ
+map-group-new-here = यहाँ नया समूह…
+map-show-all = सभी दिखाएँ
+map-hide-all = सभी छिपाएँ
+map-group-show = मैप पर दिखाएँ
+map-group-hide = मैप पर छिपाएँ
+map-mark-unfound = नहीं मिला चिह्नित करें
+map-group-edit = समूह एडिट करें…
+map-group-edit-title = समूह एडिट करें
+map-group-delete = समूह हटाएँ…
+map-group-delete-title = समूह हटाएँ
+map-group-delete-ask = { $name } हटाएँ? इसके पिन मेरे पिन में बने रहेंगे।
+map-category-edit = कैटेगरी एडिट करें…
+map-category-new-title = नई कैटेगरी
+map-category-edit-title = कैटेगरी एडिट करें
+map-category-save = कैटेगरी सेव करें
+map-category-delete = कैटेगरी हटाएँ…
+map-category-delete-title = कैटेगरी हटाएँ
+map-category-delete-ask = { $name } और इसके समूह हटाएँ? इनके पिन मेरे पिन में बने रहेंगे।
+map-pin-delete = पिन हटाएँ…
+map-pin-delete-ask = { $name } को हमेशा के लिए हटाएँ?
+map-delete = हटाएँ
+map-pack-turn-on = चालू करें
+map-pack-turn-off = बंद करें
+map-pack-remove-menu = पैक हटाएँ…
+map-pack-remove-ask = { $name } हटाएँ? इसके पिन पर आपके मिले हुए के निशान बने रहेंगे।
+map-pack-remove-yes = हटाएँ
+map-fold-all = सभी समेटें
+map-unfold-all = सभी खोलें
+map-new = नया
+map-list-which = कौन-से पिन
+map-list-all = सभी
+map-list-from-packs = पैक से
+map-pack-details = विवरण…
+map-pack-compare = मैप पर तुलना करें
+map-compare-original = मूल मैप
+map-compare-with-packs = पैक के साथ
+map-pack-changes = यह पैक क्या बदलता है
+map-pack-added = जोड़े गए
+map-pack-hidden = छिपाए गए
+map-pack-replaced = अपनी कॉपियों से बदले गए
+map-pack-files = फ़ाइलें
+map-pack-in-group = { $category } / { $group }
+map-pack-groups-pins = { $groups ->
+    [one] { $groups } समूह
+   *[other] { $groups } समूह
+} · { $pins ->
+    [one] { $pins } पिन
+   *[other] { $pins } पिन
+}
+map-pack-pins = { $count ->
+    [one] { $count } पिन
+   *[other] { $count } पिन
+}
+map-pack-files-count = { $icons ->
+    [one] { $icons } आइकन
+   *[other] { $icons } आइकन
+} · { $media ->
+    [1] 1 मीडिया फ़ाइल
+    [one] { $media } मीडिया फ़ाइलें
+   *[other] { $media } मीडिया फ़ाइलें
+}
+map-with-key = { $name } ({ $key })
+map-keys-map = मैप में
+map-find = खोजें
+map-sidebar-key = Ctrl B
+map-follow-key = F
+map-found-key = M
+map-teleport-key = T
+map-media-turn = मीडिया बदलें
+map-media-turn-key = Shift ← →
+
+## Overlay
+
+overlay-dock-mods = मॉड
+overlay-dock-map = मैप
+overlay-dock-session = सेशन
+overlay-dock-minimap = मिनीमैप
+overlay-minimap-tag = [ मिनीमैप ]
+overlay-no-live-map = कोई लाइव मैप नहीं
+overlay-no-live-map-hint = यह तब आपको फ़ॉलो करता है जब मैप वाले किसी गेम में लोकेशन दिखाने वाला ट्रेनर चल रहा हो।
+overlay-mode = मोड
+overlay-mode-hint = इन-गेम: जहाँ संभव हो गेम की तस्वीर के अंदर; गेम पर फ़ोकस बना रहता है
+overlay-mode-over = गेम के ऊपर
+overlay-mode-in-game = इन-गेम
+overlay-unavailable = इन-गेम ओवरले उपलब्ध नहीं है
+overlay-unavailable-body = लगता है Proton के तहत इस गेम के लिए इन-गेम ओवरले उपलब्ध नहीं है। इसके बजाय रिमोट पैनल इस्तेमाल करें: अपने फ़ोन पर, या Steam ओवरले के ब्राउज़र (Shift+Tab) में।
+overlay-unavailable-off = इस गेम के लिए ओवरले बंद करें
+overlay-unavailable-ok = ठीक है
+overlay-hotkey = हॉटकी
+overlay-hotkey-hint = मॉडिफ़ायर और एक खाली कुंजी; केवल तब जब गेम सामने हो
+overlay-minimap-hotkey = मिनीमैप हॉटकी
+overlay-minimap-hotkey-hint = मिनीमैप दिखाता या छिपाता है
+overlay-zoom-in-hotkey = मिनीमैप ज़ूम इन
+overlay-zoom-in-hotkey-hint = मिनीमैप को ज़ूम इन करता है
+overlay-zoom-out-hotkey = मिनीमैप ज़ूम आउट
+overlay-zoom-out-hotkey-hint = मिनीमैप को ज़ूम आउट करता है
+overlay-settings = ओवरले सेटिंग
+overlay-exclusive-title = एक्सक्लूसिव फ़ुलस्क्रीन
+overlay-exclusive-body = यह गेम एक्सक्लूसिव फ़ुलस्क्रीन में चल रहा है, जहाँ हो सकता है ओवरले न दिखे और गेम मिनिमाइज़ हो जाए। बेहतर अनुभव के लिए, गेम की वीडियो सेटिंग में इसे बॉर्डरलेस विंडोड पर बदलें।
+overlay-exclusive-chip = एक्सक्लूसिव फ़ुलस्क्रीन: गेम को बॉर्डरलेस पर बदलें
+overlay-exclusive-skip = दोबारा न दिखाएँ
+overlay-exclusive-ok = ठीक है
+overlay-exclusive-ask-hint = एक्सक्लूसिव फ़ुलस्क्रीन पर खोलने से पहले पूछें
+
+## Settings
+
+settings = सेटिंग
+settings-appearance = दिखावट
+settings-overlay = ओवरले
+settings-hotkeys = हॉटकी
+settings-app = ऐप
+settings-resources = संसाधन
+settings-plugins = प्लगइन
+settings-about = जानकारी
+accent = एक्सेंट
+accent-hint = केवल लाइव स्थिति दिखाता है
+sidebar = साइडबार
+sidebar-hint = गेम की पंक्ति का शुरुआती आइटम
+sidebar-number = संख्या
+sidebar-thumbnail = थंबनेल
+panels = पैनल
+panels-hint = मैप और सेशन मॉड के ऊपर, या उनके बगल में
+panels-top = ऊपर
+panels-side = बगल में
+banner = गेम बैनर
+banner-hint = टाइटल के पीछे गेम की तस्वीर
+language = भाषा
+language-hint = ASCEND के खुद के टेक्स्ट की भाषा
+language-system = सिस्टम
+language-option = { $name } ({ $percent }%)
+language-override = ओवरराइड
+language-folder = फ़ोल्डर खोलें
+language-folder-tip = अनुवाद फ़ाइलों के लिए locales फ़ोल्डर खोलें
+language-export = एक्सपोर्ट करें
+language-export-tip = इस भाषा में जो अनुवाद कम हैं उनके लिए फ़ाइल लिखें, बिना पुराना मिटाए
+language-reload = रीलोड करें
+language-reload-tip = डिस्क से अनुवाद फ़ाइलें दोबारा लोड करें
+close-to-tray = ट्रे में बंद करें
+close-to-tray-hint = बंद करने का बटन ASCEND को छिपा देता है; ट्रे आइकन से बाहर निकलें
+hide-from-capture = कैप्चर से छिपाएँ
+hide-from-capture-hint = स्क्रीनशॉट, रिकॉर्डिंग और स्ट्रीम में ASCEND विंडो नहीं दिखेगी
+hide-from-capture-inside = इन-गेम ओवरले चालू है: वह अब भी कैप्चर होगा, केवल विंडो छिपी रहेगी
+folder-path = फ़ोल्डर का पथ
+folder-select = फ़ोल्डर चुनें
+folder-choices = मिले हुए फ़ोल्डर
+settings-sounds = आवाज़ें
+sounds-toggle-on = चालू होने पर
+sounds-toggle-on-hint = मॉड चालू होने पर चढ़ती हुई धुन
+sounds-toggle-off = बंद होने पर
+sounds-toggle-off-hint = मॉड बंद होने पर उतरती हुई धुन
+sounds-slider = स्लाइडर
+sounds-slider-hint = हर चरण पर एक टिक; खींचते समय अक्सर बजती है
+sounds-number = संख्याएँ
+sounds-number-hint = वैल्यू बदलने पर एक टिक
+sounds-button = बटन
+sounds-button-hint = बटन मॉड लागू होने पर एक क्लिक
+sounds-selection = विकल्प
+sounds-selection-hint = दूसरा विकल्प चुनने पर एक धुन
+sounds-listen = सुनें
+sounds-choose = इसके बजाय चलाने के लिए कोई WAV फ़ाइल चुनें
+sounds-reset = पहले वाली बिल्ट-इन आवाज़ पर लौटें
+sounds-refused = WAV फ़ाइल नहीं है, या 1 MB से बड़ी है
+sounds-prompt = WAV फ़ाइल चुनें
+
+## Look
+
+look-preset = प्रीसेट
+look-preset-hint = कोई लुक लोड या सेव करें
+look-preset-default = डिफ़ॉल्ट
+look-preset-web = वेब
+look-name = नाम
+look-save = सेव करें
+look-rename = नाम बदलें
+look-delete = हटाएँ
+look-refused-name = इसे कोई नाम दें
+look-refused-full = बहुत सारे लुक सेव हैं: कोई एक हटाएँ
+look-refused-big = सेव करने के लिए बहुत बड़ा है
+look-accent-auto = ऑटो
+look-mode = मोड
+look-mode-hint = डार्क या लाइट
+look-mode-dark = डार्क
+look-mode-light = लाइट
+look-style = स्टाइल
+look-style-hint = सॉफ़्ट, या HUD के बड़े अक्षर और फ़्रेम
+look-style-soft = सॉफ़्ट
+look-style-hud = HUD
+look-surface = सतह
+look-surface-hint = पेज के ऊपर पैनल कैसे दिखते हैं
+look-surface-flat = सपाट
+look-surface-subtle = हल्की उभरी
+look-surface-glass = काँच जैसी
+look-stage = बैकग्राउंड
+look-stage-hint = सब कुछ के पीछे क्या दिखता है
+look-stage-plain = सादा
+look-stage-clean = साफ़
+look-stage-noisy = दानेदार
+look-stage-grid = ग्रिड
+look-stage-image = इमेज
+look-stage-video = वीडियो
+look-media = फ़ाइल
+look-media-none = कोई फ़ाइल नहीं
+look-media-choose = फ़ाइल चुनें
+look-blur = धुँधलापन
+look-blur-hint = तस्वीर के ऊपर, px में
+look-fps = अधिकतम fps
+look-fps-hint = वीडियो एक सेकंड में जितने फ़्रेम दिखाता है
+look-dim = डिम
+look-dim-hint = पेज का कितना रंग इसे ढकता है
+look-density = सघनता
+look-density-hint = कोई कंट्रोल कितनी जगह लेता है
+look-density-compact = कॉम्पैक्ट
+look-density-comfortable = आरामदायक
+look-density-spacious = खुला-खुला
+look-motion = मोशन
+look-motion-hint = इंटरफ़ेस का कितना हिस्सा हिलता-डुलता है
+look-motion-none = कुछ नहीं
+look-motion-reduced = कम
+look-motion-full = पूरा
+look-theme = थीम
+look-layout = लेआउट
+look-color = रंग
+look-details = विवरण
+look-advanced = एडवांस
+look-lightness = एक्सेंट चमक
+look-lightness-hint = चुना गया रंग कितना हल्का है
+look-chroma = एक्सेंट चटखपन
+look-chroma-hint = यह कितना गाढ़ा या चटख है
+look-hue = एक्सेंट रंग
+look-hue-hint = रंग चक्र पर इसकी जगह
+look-contrast = कंट्रास्ट
+look-contrast-hint = टेक्स्ट और किनारे कितने उभरकर दिखते हैं
+look-ground = बेस सतह
+look-ground-hint = पेज का हल्कापन
+look-lift = उभार
+look-lift-hint = पैनल पेज से कितने उभरे दिखते हैं
+look-pop-lift = पॉपअप उभार
+look-pop-lift-hint = मेनू और डायलॉग के लिए भी यही
+look-tint = टिंट
+look-tint-hint = ग्रे रंगों में एक्सेंट की झलक
+look-veil = परत
+look-veil-hint = पीछे की चीज़ों पर इसका खुद का रंग
+look-frost = फ़्रॉस्ट
+look-frost-hint = इसके पीछे का धुँधलापन, px में
+look-pop-veil = पॉपअप परत
+look-pop-veil-hint = मेनू और डायलॉग के लिए भी यही
+look-pop-frost = पॉपअप फ़्रॉस्ट
+look-pop-frost-hint = और उनका धुँधलापन
+look-lens = लेंस
+look-lens-hint = किनारा पीछे की चीज़ों को कितना मोड़ता है
+look-radius = गोलाई
+look-radius-hint = कोने कितने गोल हैं, px में
+look-text = टेक्स्ट साइज़
+look-text-hint = मुख्य टेक्स्ट, px में
+look-nose = नोक
+look-nose-hint = पॉपअप अपने लक्ष्य की ओर इशारा करता है
+look-font = इंटरफ़ेस फ़ॉन्ट
+look-mono = मोनो फ़ॉन्ट
+look-font-default = डिफ़ॉल्ट
+look-font-list = इंस्टॉल किए गए फ़ॉन्ट
+look-colors = रंग
+look-colors-hint = #RRGGBB, अपने-आप निकालने के लिए खाली छोड़ें
+look-color-page = पेज
+look-color-text = टेक्स्ट
+look-color-success = सफलता
+look-color-warning = चेतावनी
+look-color-danger = खतरा
+look-color-info = जानकारी
+look-color-unset = अपने-आप तय
+look-file = थीम फ़ाइल
+look-file-hint = JSON के रूप में लुक
+look-copy = JSON कॉपी करें
+look-paste = JSON पेस्ट करें
+look-reset = रीसेट करें
+
+## Remote
+
+remote = रिमोट पैनल
+remote-open = रिमोट पैनल: फ़ोन से ASCEND कंट्रोल करें
+# nav-remote = Remote
+remote-switch = फ़ोन एक्सेस
+remote-hint = इसी नेटवर्क के फ़ोन से ASCEND कंट्रोल करें
+remote-address = पता
+remote-address-hint = इसे फ़ोन से स्कैन करें; कोड एक बार पेयर होता है और हर 5 मिनट में बदलता है
+remote-failed = सुनने के लिए कोई नेटवर्क पता नहीं मिला
+remote-devices = डिवाइस
+remote-devices-hint = पेयर किए गए फ़ोन और ब्राउज़र; हटाया गया डिवाइस तुरंत साइन आउट हो जाता है
+remote-no-devices = अभी कोई डिवाइस नहीं
+remote-device = डिवाइस { $number }
+remote-unknown-device = ब्राउज़र
+remote-revoke = हटाएँ
+remote-trust = सादा HTTP: इस नेटवर्क पर कोई भी इसे देख सकता है। केवल भरोसेमंद नेटवर्क पर इस्तेमाल करें।
+remote-blocked = Windows फ़ायरवॉल फ़ोन को ब्लॉक कर रहा है
+remote-blocked-body = निजी नेटवर्क पर ASCEND को अनुमति दें: Windows एडमिनिस्ट्रेटर अधिकार माँगेगा।
+remote-allow = फ़ायरवॉल में अनुमति दें
+remote-allowing = Windows का इंतज़ार हो रहा है
+remote-allow-failed = फ़ायरवॉल नियम नहीं जोड़ा जा सका: लॉग देखें।
+remote-public = यह नेटवर्क Public है
+remote-public-body = Windows Public नेटवर्क पर फ़ोन को ब्लॉक करता है: अगर आपको इस पर भरोसा है तो इसे Private बनाएँ।
+remote-network-settings = नेटवर्क सेटिंग
+remote-tips = अगर फ़ोन कनेक्ट न हो
+remote-tip-network = फ़ोन इसी PC के नेटवर्क पर होना चाहिए: मोबाइल डेटा, गेस्ट Wi-Fi या VPN पर नहीं।
+remote-tip-firewall = Windows फ़ायरवॉल बिना पूछे ASCEND को ब्लॉक कर सकता है, खासकर Public नेटवर्क पर: इस नेटवर्क को Private बनाएँ, या Windows Security > Firewall & network protection > Allow an app through firewall में ASCEND को अनुमति दें।
+remote-tip-isolation = कुछ राउटर Wi-Fi डिवाइस को एक-दूसरे से अलग रखते हैं (AP या क्लाइंट आइसोलेशन): इसे बंद करें, या दूसरा नेटवर्क आज़माएँ।
+remote-note-changed = सूची बदल गई है: फिर कोशिश करें।
+remote-note-not-live = पहले गेम शुरू करें।
+remote-note-busy = कोई दूसरा गेम चल रहा है, या ट्रेनर अभी तैयार नहीं है।
+remote-note-nothing-on = पहले कुछ मॉड चालू करें।
+remote-note-name = पहले कलेक्शन को नाम दें।
+remote-note-full = इस ट्रेनर के लिए बहुत ज़्यादा कलेक्शन हो गए हैं।
+
+## Plugins
+
+plugins-install = इंस्टॉल करें
+plugins-install-hint = manifest.json वाला फ़ोल्डर या .zip; पहले आप इसके एक्सेस को मंज़ूरी देंगे
+plugins-folder = फ़ोल्डर
+plugins-zip = ZIP
+plugins-pick-folder = प्लगइन का फ़ोल्डर चुनें
+plugins-pick-zip = प्लगइन की .zip फ़ाइल चुनें
+plugins-none = कोई प्लगइन इंस्टॉल नहीं है
+plugins-approve-title = { $name } { $version } इंस्टॉल करें?
+plugins-replaces = वर्शन { $version } की जगह लेगा
+plugins-hosts = डेटा मँगाता है
+plugins-links = लिंक खोलता है
+plugins-no-hosts = कुछ नहीं
+plugins-new = नया
+plugins-sandbox = यह एक सैंडबॉक्स में चलता है और केवल इन्हीं होस्ट से जुड़ता है। केवल उन्हीं प्लगइन को इंस्टॉल करें जिन पर आपको भरोसा हो।
+plugins-approve = मंज़ूर करें
+plugins-cancel = रद्द करें
+plugins-version = वर्शन { $version }, { $size } जगह लेता है
+plugins-remove = हटाएँ
+plugins-value = वैल्यू
+
+## Resources
+
+media-pictures = तस्वीरें
+media-pictures-hint = गेम आर्ट और पिन की तस्वीरें
+media-tiles = मैप टाइल
+media-tiles-hint = आपके खोले गए मैप की ज़मीन
+media-videos = वीडियो
+media-videos-hint = पिन क्लिप
+resources-reading = आकार पढ़ा जा रहा है...
+resources-in-use = इस्तेमाल में
+resources-in-use-hint = वह सब कुछ जो ASCEND इस PC पर रखता है
+resources-clear = साफ़ करें
+resources-on-restart = रीस्टार्ट पर
+resources-clears-on-restart = रीस्टार्ट पर साफ़ होगा
+resources-clear-caches = सभी कैश साफ़ करें
+resources-clear-caches-hint = नीचे दिया गया आपका डेटा सुरक्षित रहेगा
+resources-clear-all = सब साफ़ करें
+resources-limit = मीडिया सीमा
+resources-limit-hint = इसके पार होने पर सबसे लंबे समय से इस्तेमाल न हुआ मीडिया हट जाता है
+resources-limit-500m = 500 MB
+resources-limit-1g = 1 GB
+resources-limit-2g = 2 GB
+resources-limit-5g = 5 GB
+resources-limit-none = कोई सीमा नहीं
+resources-kept = सुरक्षित रखा गया
+resources-progress = मैप प्रगति
+resources-progress-hint = मिले हुए पिन और आपके अपने पिन
+resources-hotkeys = हॉटकी
+resources-hotkeys-hint = आपके द्वारा सेट की गई कुंजियाँ
+resources-logs = लॉग
+resources-logs-hint = ज़्यादा से ज़्यादा दो फ़ाइलें, जिन्हें लॉग पढ़ता है
+resources-bytes = { $size } B
+resources-kilobytes = { $size } KB
+resources-megabytes = { $size } MB
+resources-gigabytes = { $size } GB
+
+## Log
+
+log-title = लॉग
+log-error = त्रुटि
+log-warn = चेतावनी
+log-info = जानकारी
+log-debug = डीबग
+log-filter = लॉग फ़िल्टर करें
+log-follow = फ़ॉलो करें
+log-copy-all = सब कॉपी करें
+log-copy = { $count } कॉपी करें
+log-copied = कॉपी हो गया
+log-clear = साफ़ करें
+log-folder = फ़ोल्डर
+log-detail-empty = पूरा रिकॉर्ड पढ़ने और चुनने के लिए किसी पंक्ति पर क्लिक करें
+
+## About
+
+about-version = वर्शन { $version }
+# about-tagline = Based on Impulse · free and open source (GPL-3.0)
+# about-intro = ASCEND – Game Control Suite is a new interface for Impulse, the free and open-source trainer client by kitbyte. Every feature is Impulse's own: ASCEND adds none and keeps its GPL-3.0 license.
+# about-github = Impulse on GitHub
+# about-github-hint = the open-source project ASCEND is built on: its code, its license and its history
+about-star = स्टार दें
+about-discord = Discord
+# about-discord-hint = the Impulse community: questions, game and feature requests, chat
+about-join = जुड़ें
+about-bug = कोई बग मिला?
+about-bug-hint = क्या हुआ और क्या होना चाहिए था; लॉग इसमें मदद करता है
+about-report = रिपोर्ट करें
+# about-support = Support the Impulse author
+# about-support-hint = Impulse is free and open source; a coffee funds its next update
+about-coffee = कॉफ़ी खरीदें
+# about-contact = Contact the Impulse author
+# about-contact-hint = for Impulse itself, or something private: { $address }
+about-email = ईमेल
+alpha = अल्फ़ा
+plugins-alpha-hint = प्रयोगात्मक: किसी अपडेट के बाद प्लगइन काम करना बंद कर सकता है।
+remote-copy = पता कॉपी करें
+
+## Updates
+
+update-title = अपडेट
+update-state-idle = वर्शन { $version }
+# update-state-no-feed = version { $version } · no update channel is set up for this build
+update-state-current = आप नवीनतम वर्शन { $version } पर हैं
+update-state-skipped = वर्शन { $version } छोड़ा गया है: अभी जाँचें दबाने से यह फिर दिखेगा
+update-state-checking = अपडेट की जाँच हो रही है...
+update-state-available = वर्शन { $version } उपलब्ध है
+update-state-downloading = { $version } डाउनलोड हो रहा है...
+update-state-ready = { $version } तैयार है: इंस्टॉल करने के लिए ASCEND फिर से शुरू करें
+update-check-failed = रिलीज़ फ़ीड तक नहीं पहुँच सका
+update-install-failed = अपडेट इंस्टॉल नहीं हो सका
+update-check = अभी जाँचें
+update-changelog = चेंजलॉग
+update-channel = अपडेट चैनल
+update-channel-hint = प्री-रिलीज़ जल्दी आते हैं, कम परखे हुए होते हैं; स्टेबल कभी पुराने वर्शन पर नहीं जाता
+update-channel-stable = स्टेबल
+update-channel-pre = प्री-रिलीज़
+update-auto = अपडेट जाँचें
+update-auto-hint = शुरू होने पर और हर कुछ घंटों में; आपके बारे में कुछ भी नहीं भेजा जाता
+update-title-available = अपडेट उपलब्ध है
+update-title-new = { $version } में नया क्या है
+update-from-to = { $current } से { $latest } तक
+update-later = बाद में
+update-skip = यह वर्शन छोड़ें
+update-restart = अभी रीस्टार्ट करें
+update-close = बंद करें
+update-busy = एक ट्रेनर चल रहा है: ASCEND बंद करने पर अपडेट इंस्टॉल होगा
+update-no-notes = कोई रिलीज़ नोट नहीं
+update-chip-available = अपडेट { $version }
+update-chip-downloading = डाउनलोड हो रहा है...
+update-chip-ready = अपडेट करने के लिए रीस्टार्ट करें
+update-changelog-hint = हर रिलीज़ में क्या बदला
+update-open = खोलें
+
+## Help
+
+help = मदद
+help-filter = मदद खोजें
+help-tour = टूर
+help-start = शुरू करें
+help-no-match = कुछ मेल नहीं खाया: Discord पर पूछें
+tour-next = अगला
+tour-done = हो गया
+tour-back = पिछला
+tour-skip = चरण छोड़ें
+tour-exit = टूर समाप्त करें
+tour-missing = यह स्क्रीन पर नहीं है: यह चरण छोड़ें या टूर समाप्त करें।
+tour-onboarding-title = शुरुआत करना
+tour-onboarding-keywords = start first basics overview where tour welcome शुरुआत परिचय टूर
+tour-onboarding-search = यहाँ ट्रेनर वाला कोई भी गेम खोजें, या कहीं भी Ctrl K दबाएँ।
+tour-onboarding-add = सूची में कोई गेम नहीं दिख रहा? उसकी .exe फ़ाइल से यहाँ जोड़ें।
+# tour-onboarding-links = These links lead to Impulse, the open-source project ASCEND is built on: its GitHub, its Discord and support for its author.
+tour-onboarding-log = कुछ गड़बड़ हो गई? यहाँ मौजूद लॉग बताता है क्यों। समस्या दर्ज करते समय कृपया इसे साथ जोड़ें।
+tour-onboarding-hotkey = कोई दूसरी कुंजी पसंद है? किसी मॉड की हॉटकी पर क्लिक करें, फिर अपनी मनचाही कुंजियाँ दबाएँ।
+tour-onboarding-hotkeys = गेम चलने के दौरान हॉटकी काम करती हैं। इसे बदलने के लिए, कोई गेम खोलें और मॉड की हॉटकी पर क्लिक करें।
+tour-onboarding-settings = ओवरले, हॉटकी, आवाज़ें, भाषा और ASCEND का रूप सेट करने के लिए सेटिंग खोलें।
+tour-onboarding-remote = अपने फ़ोन से, या Steam ओवरले के वेब ब्राउज़र से अपने मॉड कंट्रोल करें।
+tour-onboarding-help = कहीं अटक गए? टूर और सवाल-जवाब यहाँ हैं, और F1 से भी ये खुलते हैं।
+tour-map-title = मैप
+tour-map-view = यहाँ चुनें कि मैप पर क्या दिखेगा, या अपने चुने हुए फ़िल्टर को एक व्यू के रूप में सेव करें ताकि एक क्लिक में उन पर लौट सकें। पैक के साथ भी उनके अपने व्यू आ सकते हैं।
+tour-map-menus = किसी पंक्ति पर राइट क्लिक करके केवल वही समूह दिखाएँ, उसके सभी पिन मिले हुए चिह्नित करें, या अपना बनाया समूह एडिट करें। मैप पर राइट क्लिक करके वहाँ अपना पिन जोड़ें, या अगर ट्रेनर सपोर्ट करता हो तो वहाँ टेलीपोर्ट करें।
+tour-map-layers = मैप का स्टाइल बदलें और चुनें कि उस पर क्या दिखे।
+tour-map-more = इस मेनू में आपकी जगह पर पिन लगाने, पैक और मैप की कुंजियों के विकल्प हैं। आगे बढ़ने के लिए इसे खोलें।
+tour-map-pin-here = गेम चलते समय, जहाँ आप खड़े हैं वहाँ एक पिन लगाएँ, चाहें तो स्क्रीनशॉट के साथ। दोनों की हॉटकी गेम के अंदर भी काम करती हैं।
+tour-map-packs = क्या मैप पुराना हो गया है, या छोटी चीज़ें छूट गई हैं? किसी दूसरे खिलाड़ी का पैक उनके पिन जोड़ता है, गेम से हट चुके पिन छिपाता है और खिसक चुके पिन को सही जगह ले जाता है। यहाँ कोई पैक इम्पोर्ट करें, या साझा करने के लिए अपना पैक एक्सपोर्ट करें। आप किसी भी समय पैक को बंद कर सकते हैं, और आपके अपने पिन वैसे ही बने रहेंगे।
+tour-map-again = आप यहाँ से किसी भी समय यह टूर फिर से शुरू कर सकते हैं।
+answer-missing-game-title = मेरा गेम सूची में नहीं है
+answer-missing-game-body = ASCEND वे गेम दिखाता है जिन्हें आपके लॉन्चर जानते हैं। खोज (Ctrl K) से ट्रेनर वाला कोई भी गेम मिलता है; गेम जोड़ें कहीं और इंस्टॉल किए गए गेम को उसकी .exe फ़ाइल से जोड़ता है।
+answer-missing-game-keywords = not found missing list add exe executable detect installed नहीं मिला सूची जोड़ें
+answer-hotkeys-title = हॉटकी कुछ नहीं कर रहीं
+answer-hotkeys-body = ट्रेनर चलने के दौरान हॉटकी काम करती हैं। सेटिंग, हॉटकी में जाँचें कि वे चालू हैं; गेम में विकल्प केवल तब सुनता है जब गेम स्क्रीन के सामने हो।
+answer-hotkeys-keywords = hotkeys keys keyboard not working हॉटकी कुंजी कीबोर्ड काम नहीं
+answer-overlay-title = ओवरले नहीं दिख रहा
+answer-overlay-body = एक्सक्लूसिव फ़ुलस्क्रीन में हो सकता है ओवरले न दिखे: गेम को बॉर्डरलेस विंडोड पर बदलें। गेम के विकल्प (⋯) से ओवरले को इन-गेम और गेम के ऊपर के बीच बदला जा सकता है।
+answer-overlay-keywords = overlay hud not visible fullscreen exclusive borderless ओवरले फ़ुलस्क्रीन बॉर्डरलेस
+
+## Wand
+
+wand-store-maps = मैप
+wand-store-maps-hint = पिन, क्षेत्र और आइकन
+wand-store-catalog = कैटलॉग
+wand-store-catalog-hint = गेम और आपका अकाउंट नाम
+wand-store-trainers = ट्रेनर
+wand-store-trainers-hint = चीट सूचियाँ
+wand-store-trainer-files = ट्रेनर फ़ाइलें
+wand-store-trainer-files-hint = CDN से ट्रेनर DLL
+wand-store-browser = ब्राउज़र
+wand-store-browser-hint = WebView2 कैश
+wand-folder = Wand फ़ोल्डर
+wand-folder-hint = जहाँ से ट्रेनर बाइनरी पढ़ी जाती हैं
+wand-folder-empty = इस फ़ोल्डर में कोई Wand ट्रेनर फ़ाइल नहीं है
+wand-folder-unset = Wand की ट्रेनर फ़ाइलें गायब हैं
+wand-part-files = ट्रेनर फ़ाइलें
+wand-part-files-site = Wand को इसकी साइट से इंस्टॉल करें और वहीं साइन इन करें (अनुशंसित)
+wand-part-files-about = Wand की वे फ़ाइलें जो ट्रेनर चलाती हैं, लगभग 70 MB
+wand-part-browser = WebView2 Runtime
+wand-part-browser-about = साइन इन करने के लिए Microsoft का ब्राउज़र, लगभग 300 MB
+wand-files-unsigned = डाउनलोड की गई कोई फ़ाइल WeMod द्वारा हस्ताक्षरित नहीं है
+wand-browser-unfinished = WebView2 इंस्टॉलर पूरा नहीं हुआ
+wand-category-challenge = चैलेंज मॉड
+wand-category-enemies = दुश्मन
+wand-category-game = गेम
+wand-category-inventory = इन्वेंट्री
+wand-category-physics = फ़िज़िक्स
+wand-category-player = प्लेयर
+wand-category-stats = आँकड़े
+wand-category-teleport = टेलीपोर्ट
+wand-category-vehicles = वाहन
+wand-category-weapons = हथियार
+wand-signed-out = आपका Wand सेशन समाप्त हो गया है: फिर से साइन इन करें
+wand-not-installed = आप Wand में साइन इन नहीं हैं
+wand-login-refused = गलत ईमेल, यूज़रनेम या पासवर्ड
+wand-login-unchecked = सुरक्षा जाँच स्वीकार नहीं हुई, फिर कोशिश करें
+wand-login-unfinished = सुरक्षा जाँच पूरी नहीं हुई, फिर कोशिश करें
+wand-form-google = Google से बने अकाउंट में अभी कोई पासवर्ड नहीं है: पासवर्ड सेट करने के लिए इसे रीसेट करें।
+wand-form-wine = या Wand में साइन इन किसी Windows PC से %APPDATA%\wemod को ~/.local/share/ascend/Roaming/wemod में कॉपी करें और फिर से शुरू करें।
+wand-probe-failed = Wand से कनेक्शन जाँच भी विफल रही। अपना कनेक्शन, VPN या प्रॉक्सी सेटिंग जाँचें
+wand-probe-ok = Wand से कनेक्शन जाँच सफल रही, लेकिन API अनुरोध किसी अज्ञात कारण से विफल हो गया
+wand-proxy-missing = Wand के फ़ोल्डर में GameLauncher.exe नहीं है, Wand को अपडेट करें या इसका मौजूदा फ़ोल्डर सेट करें
+wand-proxy-failed = गेम को उसके एंटी-चीट के बिना शुरू करने के लिए तैयार नहीं किया जा सका
+wand-proxy-restart = गेम का एंटी-चीट चल रहा है: गेम बंद करें और इसे ट्रेनर के साथ शुरू करें
+wand-service-silent = Wand की सेवा ने जवाब नहीं दिया, Wand को अपडेट करें या इसका मौजूदा फ़ोल्डर सेट करें
+wand-activate-unsupported = इस ट्रेनर को लोड करने के लिए Wand के अपने तरीके की ज़रूरत है, जो अभी सपोर्ट नहीं है
+wand-trainer-file-missing = ट्रेनर फ़ाइल नहीं मिली (404): गेम फिर से खोलें या Wand में ट्रेनर को एक बार चलाएँ
+
+## Panel
+
+panel-brand = ASCEND · रिमोट
+panel-no-game = कोई गेम खुला नहीं है
+panel-dock-no-run = नहीं खेल रहे
+panel-drawer-close = बंद करें
+panel-search-clear = खोज साफ़ करें
+panel-link-open = ऑनलाइन
+panel-link-connecting = जुड़ रहा है
+panel-link-lost = ऑफ़लाइन
+panel-connection-title = कनेक्शन
+panel-connection-close = कनेक्शन पैनल बंद करें
+panel-connection-pairing = किसी दूसरे डिवाइस को पेयर करने के लिए, ASCEND के टाइटल बार में फ़ोन बटन पर क्लिक करें और उससे QR कोड स्कैन करें।
+panel-connection-follows = भाषा और एक्सेंट ASCEND के अनुसार बदलते हैं।
+panel-placeholder-refused = पेयरिंग विफल
+panel-placeholder-refused-body = कोड का इस्तेमाल हो चुका है, उसकी समय-सीमा समाप्त हो गई है या बहुत बार कोशिश की गई है। ASCEND में QR कोड फिर से स्कैन करें।
+panel-placeholder-outdated = रीलोड ज़रूरी है
+panel-placeholder-outdated-body = ASCEND अपडेट हो गया है: यह पेज उससे पुराना है।
+panel-placeholder-reload = रीलोड करें
+panel-placeholder-offline = कनेक्ट नहीं है
+panel-placeholder-offline-body = अपने PC पर ASCEND खोलें, इसके टाइटल बार में फ़ोन बटन पर क्लिक करें, फ़ोन एक्सेस चालू करें और QR कोड स्कैन करें। यह डिवाइस उसी नेटवर्क पर होना चाहिए।
+panel-placeholder-connecting = ASCEND से जुड़ रहा है
+panel-placeholder-pick = कोई गेम चुनें
+panel-placeholder-pick-body = कोई गेम खुला नहीं है। लाइब्रेरी खोलें और कोई चुनें।
+panel-placeholder-browse = लाइब्रेरी खोलें
+panel-library-title = लाइब्रेरी
+panel-library-close = लाइब्रेरी बंद करें
+panel-library-count = { $count ->
+    [one] { $count } गेम
+   *[other] { $count } गेम
+}
+panel-library-search = गेम खोजें
+panel-library-playing = अभी खेल रहे हैं
+panel-library-favorites = पसंदीदा
+panel-library-all = सभी गेम
+panel-library-open = खोलें
+panel-library-no-match = “{ $query }” से कोई गेम मेल नहीं खाता
+panel-library-empty = लाइब्रेरी खाली है।
+panel-game-start = गेम और ट्रेनर शुरू करें
+panel-game-stop = ट्रेनर रोकें
+panel-game-favorite = पसंदीदा में जोड़ें
+panel-game-unfavorite = पसंदीदा से हटाएँ
+panel-run-idle = नहीं चल रहा
+panel-run-starting = शुरू हो रहा है
+panel-run-live = ट्रेनर चालू
+panel-run-stopping = रुक रहा है
+panel-run-failed = शुरू नहीं हो सका
+panel-sheet-none = अभी कोई ट्रेनर नहीं
+panel-sheet-none-body = इस गेम के लिए अभी कोई ट्रेनर नहीं है। जैसे ही कोई ट्रेनर आएगा, ASCEND इसे लाइब्रेरी में दिखा देगा।
+panel-sheet-pending = चीट सूची लोड हो रही है
+panel-sheet-failed = चीट सूची डाउनलोड नहीं हुई
+panel-sheet-search = मॉड खोजें
+panel-sheet-start-first = मॉड इस्तेमाल करने के लिए गेम शुरू करें।
+panel-sheet-no-match = “{ $query }” से कोई मॉड मेल नहीं खाता
+panel-sheet-matches = { $count ->
+    [one] { $count } मैच
+   *[other] { $count } मैच
+}
+panel-sheet-end = अंत · { $count ->
+    [one] { $count } मॉड
+   *[other] { $count } मॉड
+}
+panel-section-mods = { $count ->
+    [one] { $count } मॉड
+   *[other] { $count } मॉड
+}
+panel-section-mods-on = { $count ->
+    [one] { $count } मॉड
+   *[other] { $count } मॉड
+} · { $on }/{ $toggles } चालू
+panel-cheat-pin = { $name } पिन करें
+panel-cheat-unpin = { $name } अनपिन करें
+panel-actions-reset = रीसेट करें
+panel-actions-collect = कलेक्शन
+panel-actions-forget = कलेक्शन { $name } हटाएँ
+panel-collect-title = नया कलेक्शन
+panel-collect-tip = अभी चालू मॉड को एक कलेक्शन के रूप में सेव करता है।
+panel-collect-name = नाम
+panel-collect-cancel = रद्द करें
+panel-collect-save = सेव करें
+panel-collect-close = बंद करें
+panel-control-press = चलाएँ
+panel-control-apply = लागू करें
+panel-control-value = { $name }: मान
+panel-control-decrease = { $name } घटाएँ
+panel-control-increase = { $name } बढ़ाएँ
+panel-control-no-options = कोई विकल्प नहीं
