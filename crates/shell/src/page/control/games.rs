@@ -7,9 +7,9 @@ use client::library::{Game, GameId, Support};
 use gpui_kit::{
     AnyElement, App, Context, Hsla, IntoElement, ObjectFit, Role as Aria, SharedString,
     component::{h_flex, v_flex},
-    div, img,
+    div, image_cache, img,
     prelude::*,
-    px,
+    px, retain_all,
 };
 use i18n::Arg;
 use tweak_ui::{
@@ -122,7 +122,10 @@ impl ControlCenter {
         } else {
             let tiles =
                 shown.iter().enumerate().map(|(at, game)| self.tile(at, game, favorite(&game.id), live.as_ref() == Some(&game.id), cx));
-            h_flex().flex_wrap().items_start().gap(tk.u(4.)).children(tiles).into_any_element()
+            // The covers' own cache: they go as the control center does, where `img`'s global one keeps all until quit.
+            image_cache(retain_all("control-covers"))
+                .child(h_flex().flex_wrap().items_start().gap(tk.u(4.)).children(tiles))
+                .into_any_element()
         };
         v_flex().gap(tk.u(4.)).child(head).child(tools).child(body)
     }
@@ -131,14 +134,16 @@ impl ControlCenter {
     fn tile(&self, at: usize, game: &Arc<Game>, favorite: bool, live: bool, cx: &Context<Self>) -> impl IntoElement {
         let tk = tokens(cx);
         let radius = tk.radius(Radius::Base);
+        // The catalog's wide picture (460 px), sharp at a tile's width; the 100 px thumbnail is the rows'.
+        let art = game.source.cover.clone().or_else(|| game.thumbnail.clone());
         let cover = div()
             .relative()
             .h(px(COVER))
             .w_full()
             .rounded(radius)
             .bg(tk.color.sunken)
-            .when_some(game.thumbnail.clone(), |cover, url| cover.child(img(url).size_full().rounded(radius).object_fit(ObjectFit::Cover)))
-            .when(game.thumbnail.is_none(), |cover| {
+            .when_some(art.clone(), |cover, url| cover.child(img(url).size_full().rounded(radius).object_fit(ObjectFit::Cover)))
+            .when(art.is_none(), |cover| {
                 cover.flex().items_center().justify_center().child(icon(Icon::Gamepad.path(), 32., tk.color.text_4))
             })
             .child(div().absolute().top(tk.u(2.)).right(tk.u(2.)).child(self.star(at, game, favorite, cx)));
