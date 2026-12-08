@@ -170,8 +170,11 @@ impl ControlCenter {
             None => (tk.color.text_4, t(cx, key::CONTROL_WAITING)),
         };
         let count = tf(cx, key::CONTROL_GAMES, &[("count", Arg::Num(games.len() as f64))]);
+        // `min_w_0`: a text's widest line is not the card's least width; the card is as wide as its place.
         panel(cx)
             .flex_1()
+            .min_w_0()
+            .overflow_hidden()
             .flex()
             .flex_col()
             .gap(tk.u(4.))
@@ -356,7 +359,11 @@ impl Render for ControlCenter {
         let session = self.session(cx).into_any_element();
         let cards = self.cards(cx).into_any_element();
         let overview = match wide {
-            true => h_flex().items_stretch().gap(tk.u(5.)).child(div().w(px(SESSION_WIDTH)).flex_none().flex().child(session)).child(cards),
+            true => h_flex()
+                .items_stretch()
+                .gap(tk.u(5.))
+                .child(div().w(px(SESSION_WIDTH)).flex_none().min_w_0().flex().child(session))
+                .child(cards),
             false => v_flex().gap(tk.u(5.)).child(session).child(cards),
         };
         let games = self.games(cx);

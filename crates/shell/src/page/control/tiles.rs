@@ -32,7 +32,7 @@ pub fn card(id: &'static str, glyph: Icon, name: SharedString, about: SharedStri
         .flex_1()
         .min_w_0()
         .gap(tk.u(1.))
-        .child(text(Text::Name, name.clone(), cx).text_color(tk.color.text_1))
+        .child(text(Text::Title, name.clone(), cx).text_color(tk.color.text_1))
         .child(text(Text::Hint, about, cx).text_color(tk.color.text_3));
     let face = panel(cx)
         .id(id)

@@ -1,6 +1,6 @@
 diff --git a/theme/presets/ascend.json b/theme/presets/ascend.json
 new file mode 100644
-index 0000000..98e7ca8
+index 0000000..49ba53f
 --- /dev/null
 +++ b/theme/presets/ascend.json
 @@ -0,0 +1,34 @@
@@ -19,7 +19,7 @@ index 0000000..98e7ca8
 +  "pop_frost": 20,
 +  "pop_lift": 1.0,
 +  "density": "comfortable",
-+  "stage": "clean",
++  "stage": "plain",
 +  "radius": 14,
 +  "text": 14.5,
 +  "font": "system-ui",
