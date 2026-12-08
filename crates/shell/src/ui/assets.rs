@@ -81,6 +81,15 @@ icons! {
     Eye = "eye",
     Trash = "trash",
     Logo = "logo",
+    Grid = "grid",
+    Gamepad = "gamepad",
+    Puzzle = "puzzle",
+    Wifi = "wifi",
+    Monitor = "monitor",
+    Keyboard = "keyboard",
+    Refresh = "refresh",
+    List = "list",
+    Search = "search",
 }
 
 /// ASCEND's icons, then the kit's icons for stock components.

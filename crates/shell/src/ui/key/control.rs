@@ -1,0 +1,45 @@
+//! The control center and the navigation above the page.
+
+use i18n::Key;
+
+pub const NAV_CONTROL: Key = Key("nav-control");
+pub const NAV_LIBRARY: Key = Key("nav-library");
+pub const NAV_PLUGINS: Key = Key("nav-plugins");
+pub const CONTROL_READY: Key = Key("control-ready");
+pub const CONTROL_MISSING: Key = Key("control-missing");
+pub const CONTROL_WAITING: Key = Key("control-waiting");
+pub const CONTROL_SESSION: Key = Key("control-session");
+pub const CONTROL_SESSION_ABOUT: Key = Key("control-session-about");
+pub const CONTROL_PICK: Key = Key("control-pick");
+pub const CONTROL_OPEN_TRAINER: Key = Key("control-open-trainer");
+pub const CONTROL_GAMES: Key = Key("control-games");
+pub const CONTROL_COLLECTIONS: Key = Key("control-collections");
+pub const CONTROL_COLLECTIONS_ABOUT: Key = Key("control-collections-about");
+pub const CONTROL_FAVORITES: Key = Key("control-favorites");
+pub const CONTROL_OVERLAY: Key = Key("control-overlay");
+pub const CONTROL_OVERLAY_ABOUT: Key = Key("control-overlay-about");
+pub const CONTROL_REMOTE: Key = Key("control-remote");
+pub const CONTROL_REMOTE_ABOUT: Key = Key("control-remote-about");
+pub const CONTROL_ACTIVE: Key = Key("control-active");
+pub const CONTROL_HOTKEYS: Key = Key("control-hotkeys");
+pub const CONTROL_HOTKEYS_ABOUT: Key = Key("control-hotkeys-about");
+pub const CONTROL_UPDATES: Key = Key("control-updates");
+pub const CONTROL_UPDATES_ABOUT: Key = Key("control-updates-about");
+pub const CONTROL_UPDATE_CURRENT: Key = Key("control-update-current");
+pub const CONTROL_UPDATE_NEW: Key = Key("control-update-new");
+pub const CONTROL_UPDATE_NONE: Key = Key("control-update-none");
+pub const CONTROL_UPDATE_FAILED: Key = Key("control-update-failed");
+pub const CONTROL_LIBRARY: Key = Key("control-library");
+pub const CONTROL_LIBRARY_ABOUT: Key = Key("control-library-about");
+pub const CONTROL_ALL: Key = Key("control-all");
+pub const CONTROL_WITH_TRAINER: Key = Key("control-with-trainer");
+pub const CONTROL_FAVORITE_GAMES: Key = Key("control-favorite-games");
+pub const CONTROL_SEARCH: Key = Key("control-search");
+pub const CONTROL_TILES: Key = Key("control-tiles");
+pub const CONTROL_LIST: Key = Key("control-list");
+pub const CONTROL_TAG_TRAINER: Key = Key("control-tag-trainer");
+pub const CONTROL_STATE_READY: Key = Key("control-state-ready");
+pub const CONTROL_STATE_UPDATE: Key = Key("control-state-update");
+pub const CONTROL_STATE_UNVERIFIED: Key = Key("control-state-unverified");
+pub const CONTROL_STATE_NONE: Key = Key("control-state-none");
+pub const CONTROL_OPEN: Key = Key("control-open");

@@ -24,8 +24,9 @@ use crate::ui::{
 };
 use client::looks::Refused;
 
+/// A tab of the dialog: the title bar's navigation and the control center open one by name.
 #[derive(Clone, Copy, PartialEq)]
-enum Tab {
+pub enum Tab {
     Appearance,
     Overlay,
     Hotkeys,
@@ -152,6 +153,13 @@ impl SettingsView {
 
     pub fn close(&self, window: &mut Window, cx: &mut App) {
         self.dialog.close(window, cx);
+    }
+
+    /// Opens the dialog at `tab`, or turns an open one to it.
+    pub fn open_at(&mut self, tab: Tab, window: &mut Window, cx: &mut Context<Self>) {
+        self.tab = tab;
+        self.open(window, cx);
+        cx.notify();
     }
 
     pub(super) fn edit_prefs(&self, change: impl FnOnce(&mut Prefs), cx: &mut App) {

@@ -131,6 +131,56 @@ page-minimize = Minimieren
 page-maximize = Maximieren
 page-restore = Wiederherstellen
 
+## Control center
+
+nav-control = Control Center
+nav-library = Bibliothek
+nav-plugins = Plugins
+control-ready = System bereit
+control-missing = Komponenten fehlen
+control-waiting = System wird geprüft
+control-session = Sitzung starten
+control-session-about = Starte ein Spiel mit seinem Trainer: mit den Mods, Hotkeys und dem Overlay, die du dafür eingestellt hast.
+control-pick = Nach Spiel auswählen ...
+control-open-trainer = Trainer öffnen
+control-games = { $count ->
+    [one] { $count } Spiel
+   *[other] { $count } Spiele
+}
+control-collections = Collections & Favoriten
+control-collections-about = Mod-Werte als Sätze speichern und Spiele als Favoriten markieren, im Trainer jedes Spiels.
+control-favorites = { $count ->
+    [one] { $count } Favorit
+   *[other] { $count } Favoriten
+}
+control-overlay = Overlay-Layout
+control-overlay-about = Das Overlay im Spiel: Modus, Panels und Tasten.
+control-remote = Remote-Zugriff
+control-remote-about = Steuere den Trainer vom Smartphone im selben Netzwerk.
+control-active = Aktiv
+control-hotkeys = Hotkeys
+control-hotkeys-about = Tasten für die Mods, überall oder nur im laufenden Spiel.
+control-updates = Updates & Versionshinweise
+control-updates-about = Version { $version }: was sich geändert hat und ob es eine neuere gibt.
+control-update-current = Aktuell
+control-update-new = Update verfügbar
+control-update-none = Kein Update-Kanal
+control-update-failed = Prüfung fehlgeschlagen
+control-library = Spielbibliothek
+control-library-about = Deine installierten Spiele mit ihren Trainern.
+control-all = Alle ({ $count })
+control-with-trainer = Mit Trainer ({ $count })
+control-favorite-games = Favoriten ({ $count })
+control-search = Spiel suchen ...
+control-tiles = Kacheln
+control-list = Liste
+control-tag-trainer = Trainer
+control-state-ready = Bereit
+control-state-update = Trainer-Update ausstehend
+control-state-unverified = Version nicht geprüft
+control-state-none = Kein Trainer
+control-open = { $game } öffnen
+
 ## Library
 
 library-favorites = Favoriten
@@ -772,7 +822,6 @@ look-reset = Zurücksetzen
 
 remote = Remote-Panel
 remote-open = Remote-Panel: ASCEND vom Handy aus steuern
-nav-remote = Fernsteuerung
 remote-switch = Handyzugriff
 remote-hint = ASCEND über ein Handy im selben Netzwerk steuern
 remote-address = Adresse

@@ -137,6 +137,56 @@ page-minimize = Minimizar
 page-maximize = Maximizar
 page-restore = Restaurar
 
+## Control center
+
+# nav-control = Control Center
+# nav-library = Library
+# nav-plugins = Plugins
+# control-ready = System ready
+# control-missing = Components missing
+# control-waiting = Checking the system
+# control-session = Start a session
+# control-session-about = Start a game with its trainer: the mods, hotkeys and overlay you set for it.
+# control-pick = Choose a game ...
+# control-open-trainer = Open the trainer
+# control-games = { $count ->
+#     [one] { $count } game
+#    *[other] { $count } games
+# }
+# control-collections = Collections & favorites
+# control-collections-about = Save mod values as sets and star your games, in each game's trainer.
+# control-favorites = { $count ->
+#     [one] { $count } favorite
+#    *[other] { $count } favorites
+# }
+# control-overlay = Overlay layout
+# control-overlay-about = The overlay in the game: its mode, panels and keys.
+# control-remote = Remote access
+# control-remote-about = Control the trainer from your phone on the same network.
+# control-active = Active
+# control-hotkeys = Hotkeys
+# control-hotkeys-about = Keys for the mods, everywhere or only in the running game.
+# control-updates = Updates & release notes
+# control-updates-about = Version { $version }: what changed, and whether a newer one is out.
+# control-update-current = Up to date
+# control-update-new = Update available
+# control-update-none = No update channel
+# control-update-failed = Check failed
+# control-library = Game library
+# control-library-about = Your installed games, with their trainers.
+# control-all = All ({ $count })
+# control-with-trainer = With trainer ({ $count })
+# control-favorite-games = Favorites ({ $count })
+# control-search = Search a game ...
+# control-tiles = Tiles
+# control-list = List
+# control-tag-trainer = Trainer
+# control-state-ready = Ready
+# control-state-update = Trainer update pending
+# control-state-unverified = Version not checked
+# control-state-none = No trainer
+# control-open = Open { $game }
+
 ## Library
 
 library-favorites = Favoritos
@@ -781,7 +831,6 @@ look-reset = Restablecer
 
 remote = Panel remoto
 remote-open = Panel remoto: controlar ASCEND desde un teléfono
-# nav-remote = Remote
 remote-switch = Acceso móvil
 remote-hint = controla ASCEND desde un teléfono conectado a esta red
 remote-address = Dirección

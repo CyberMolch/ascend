@@ -78,6 +78,7 @@ const NAMES: &[&str] = &[
     "IMPULSE",
     "ASCEND",
     "Game Control Suite",
+    "ASCEND – Game Control Suite",
     // The brand before the version in the status bar.
     "ASCEND ",
 ];

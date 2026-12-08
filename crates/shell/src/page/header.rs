@@ -1,5 +1,6 @@
-//! The custom title bar: ASCEND's mark and name, the search, then the places the app has as a horizontal navigation
-//! (the remote panel, help, settings) and the window's buttons. Gaps drag the window, controls occlude the drag area.
+//! The custom title bar: ASCEND's mark and name, the search, the system's state, the remote panel, help, the account
+//! and the window's buttons; the places of the app are the navigation under it (`nav`). Gaps drag the window, controls
+//! occlude the drag area.
 
 use super::signed_out::SignedOut;
 use crate::{
@@ -8,6 +9,7 @@ use crate::{
     library::{GamePicker, Library},
     remote::RemoteView,
     settings::SettingsView,
+    setup::Setup,
     ui::{
         anchor,
         assets::Icon,
@@ -27,15 +29,35 @@ use tweak_ui::{
 pub const BRAND: &str = "ASCEND";
 /// What ASCEND is, after its name.
 pub const SUITE: &str = "Game Control Suite";
-/// From this window width the navigation names its places beside their glyphs; narrower, the glyphs alone keep the
-/// search its room.
-const LABELED: f32 = 1200.;
-/// From this width the brand has room for `SUITE` too.
-const SUITED: f32 = 1440.;
+/// The name and what it is, as the title bar writes them where there is room.
+const FULL: &str = "ASCEND – Game Control Suite";
+/// From this window width the brand has room for `SUITE` too.
+const SUITED: f32 = 1280.;
+
+/// What the title bar says of the PC: the sources' parts in place and an account signed in, or a part missing.
+#[derive(Clone, Copy, PartialEq)]
+pub enum System {
+    Ready,
+    Missing,
+}
+
+impl System {
+    /// Nothing while the parts are probed or no account is known yet.
+    pub fn of(setup: &Setup, account: &Account) -> Option<Self> {
+        if setup.probing() {
+            return None;
+        }
+        if setup.missing() {
+            return Some(Self::Missing);
+        }
+        (account.user().is_some() && !account.signed_out()).then_some(Self::Ready)
+    }
+}
 
 #[expect(clippy::too_many_arguments, reason = "the slices the title bar draws")]
 pub fn header(
     search: impl IntoElement,
+    system: Option<System>,
     account: &Account,
     signed_out: &Entity<SignedOut>,
     settings: &Entity<SettingsView>,
@@ -56,12 +78,11 @@ pub fn header(
     let name = account.user().filter(|_| sign_in.is_none()).map(|user| SharedString::from(user.name.clone()));
     let (settings, help) = (settings.clone(), help.clone());
     let help_label = t(cx, key::HELP);
-    let width = window.viewport_size().width;
-    let (labeled, suited) = (width >= px(LABELED), width >= px(SUITED));
+    let suited = window.viewport_size().width >= px(SUITED);
     bar(Edge::Bottom, cx)
         .flex()
         .items_center()
-        .h(px(56.))
+        .h(px(52.))
         .flex_none()
         .pl(tk.u(5.))
         .gap(tk.u(6.))
@@ -72,8 +93,12 @@ pub fn header(
                 .gap(tk.u(2.5))
                 .child(brand_mark(cx))
                 // The brand keeps its size and tracking: a role's are close but not the same.
-                .child(text(Text::Title, BRAND, cx).text_size(tk.text(16.)).letter_spacing(0.16).text_color(tk.color.text_1))
-                .when(suited, |brand| brand.child(text(Text::Meta, SUITE, cx).text_color(tk.color.text_3))),
+                .child(
+                    text(Text::Title, if suited { FULL } else { BRAND }, cx)
+                        .text_size(tk.text(17.))
+                        .letter_spacing(0.04)
+                        .text_color(tk.color.text_1),
+                ),
         )
         .child(search)
         .child(div().flex_1())
@@ -82,22 +107,27 @@ pub fn header(
                 .h_full()
                 .gap(tk.u(3.5))
                 .when(elevated, |row| row.child(elevated_mark(cx)))
-                .children(remote.map(|remote| anchor(anchor::REMOTE, remote_button(remote, labeled, cx))))
+                .children(system.map(|system| system_chip(system, cx)))
+                .children(remote.map(|remote| anchor(anchor::REMOTE, remote_button(remote, cx))))
                 .child(anchor(
                     anchor::HELP,
-                    nav_label(header_control("help", help_label.clone(), Icon::Help, cx), help_label.clone(), labeled, cx)
+                    header_control("help", help_label.clone(), Icon::Help, cx)
                         .on_press(move |_, window, cx| help.update(cx, |help, cx| help.open(window, cx)))
                         .tip(tip(help_label)),
                 ))
                 .children(sign_in)
-                .child(anchor(
-                    anchor::SETTINGS,
-                    nav_label(header_control("settings", t(cx, key::SETTINGS), Icon::Settings, cx), t(cx, key::SETTINGS), labeled, cx)
-                        .on_press(move |_, window, cx| settings.update(cx, |view, cx| view.open(window, cx)))
-                        .when_some(name.filter(|name| !name.is_empty()), |button, name| {
-                            button.child(clipped("account-name", Text::Name, name).max_w(px(160.)).text_color(tk.color.text_1))
-                        }),
-                ))
+                // The account opens SETTINGS, as its name did beside the gear.
+                .when_some(name.filter(|name| !name.is_empty()), |row, name| {
+                    let label = t(cx, key::SETTINGS);
+                    row.child(
+                        pressable("account", label.clone(), Variant::Ghost, Role::Neutral, Size::Md, cx)
+                            .occlude()
+                            .px(tk.u(2.25))
+                            .on_press(move |_, window, cx| settings.update(cx, |view, cx| view.open(window, cx)))
+                            .child(clipped("account-name", Text::Name, name).max_w(px(160.)).text_color(tk.color.text_1))
+                            .tip(tip(label)),
+                    )
+                })
                 .child(
                     h_flex()
                         .h_full()
@@ -159,11 +189,30 @@ fn sign_in_button(signed_out: &Entity<SignedOut>, cx: &App) -> impl IntoElement 
         .tip(tip(label))
 }
 
+/// SYSTEM READY in the success tone, or what is missing in the warning's.
+fn system_chip(system: System, cx: &App) -> impl IntoElement {
+    let tk = tokens(cx);
+    let (tone, glyph, said) = match system {
+        System::Ready => (tk.color.success, Icon::Check, t(cx, key::CONTROL_READY)),
+        System::Missing => (tk.color.warning, Icon::Warn, t(cx, key::CONTROL_MISSING)),
+    };
+    h_flex()
+        .flex_none()
+        .h(px(30.))
+        .px(tk.u(3.))
+        .gap(tk.u(2.))
+        .rounded(tk.radius(Radius::Full))
+        .bg(tone.soft)
+        .child(icon(glyph.path(), 14., tone.ink))
+        .child(text(Text::Name, said, cx).text_color(tone.ink))
+}
+
 /// The phone opens the REMOTE PANEL dialog; the mark shows the server is on.
-fn remote_button(remote: &Entity<RemoteView>, labeled: bool, cx: &App) -> impl IntoElement {
+fn remote_button(remote: &Entity<RemoteView>, cx: &App) -> impl IntoElement {
     let tk = tokens(cx);
     let (remote, label) = (remote.clone(), t(cx, key::REMOTE_OPEN));
-    nav_label(header_control("remote", label.clone(), Icon::Phone, cx), t(cx, key::NAV_REMOTE), labeled, cx)
+    header_control("remote", label.clone(), Icon::Phone, cx)
+        .gap(tk.u(1.75))
         .when(remote.read(cx).serving(cx), |button| button.child(div().size(px(6.)).flex_none().rounded_full().bg(tk.color.success.base)))
         .on_press(move |_, window, cx| remote.update(cx, |view, cx| view.open(window, cx)))
         .tip(tip(label))
@@ -181,12 +230,6 @@ fn brand_mark(cx: &App) -> impl IntoElement {
         .rounded(tk.radius(Radius::Sm))
         .bg(tk.color.accent.base)
         .child(icon(Icon::Logo.path(), 18., tk.color.accent.fg))
-}
-
-/// A navigation entry of the title bar: the control's glyph, then its name when `labeled`.
-fn nav_label(control: Stateful<Div>, name: SharedString, labeled: bool, cx: &App) -> Stateful<Div> {
-    let tk = tokens(cx);
-    control.gap(tk.u(2.)).when(labeled, |control| control.px(tk.u(3.)).child(text(Text::Name, name, cx).text_color(tk.color.text_2)))
 }
 
 /// A title bar button: its glyph lights on hover; the caller adds the rest.

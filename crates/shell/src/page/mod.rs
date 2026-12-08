@@ -1,10 +1,13 @@
-//! The combined page: the title bar, the installed games, the open game's pane and the status
-//! bar. It makes the slices' entities and lays out their views; over a game the overlay's `Hud` takes its place.
+//! The combined page: the title bar and the navigation, then the control center or the library (the installed games
+//! and the open game's pane), and the status bar. It makes the slices' entities and lays out their views; over a game
+//! the overlay's `Hud` takes its place.
 
+mod control;
 mod disclaimer;
 mod header;
 mod hero;
 mod hosted;
+mod nav;
 mod setup_notice;
 mod signed_out;
 mod status;
@@ -46,11 +49,13 @@ use crate::{
     trainer::{TrainerEvent, Trainers},
     update::{UpdatePanel, Updates},
 };
+use control::{ControlCenter, Owners, ToLibrary};
 use disclaimer::Disclaimer;
 pub(crate) use header::{BRAND, SUITE};
-use header::{header, search_box};
+use header::{System, header, search_box};
 use hero::{Hero, banner, pinned};
 use hosted::HostedGame;
+use nav::{View, nav};
 use setup_notice::SetupNotice;
 use signed_out::SignedOut;
 use status::status_bar;
@@ -62,6 +67,9 @@ const SIDE_WIDTH: f32 = 280.;
 const SESSION_WIDTH: f32 = 300.;
 
 pub struct Page {
+    view: View,
+    control: Entity<ControlCenter>,
+    setup: Entity<Setup>,
     account: Entity<Account>,
     library: Entity<Library>,
     trainers: Entity<Trainers>,
@@ -118,7 +126,8 @@ impl Page {
         cx.observe(&library, |_, _, cx| cx.notify()).detach();
         let account = cx.new(|cx| Account::new(registry.clone(), &library, &setup, cx));
         cx.observe(&account, |_, _, cx| cx.notify()).detach();
-        let setup_notice = cx.new(|cx| SetupNotice::new(setup, disclaimer, window, cx));
+        cx.observe(&setup, |_, _, cx| cx.notify()).detach();
+        let setup_notice = cx.new(|cx| SetupNotice::new(setup.clone(), disclaimer, window, cx));
         let signed_out = cx.new(|cx| SignedOut::new(account.clone(), setup_notice.clone(), registry.clone(), window, cx));
         let trainers = cx.new(|cx| Trainers::new(registry.clone(), &paths, library.clone(), &account, cx));
         cx.observe(&trainers, |_, _, cx| cx.notify()).detach();
@@ -199,6 +208,24 @@ impl Page {
             }),
         };
         let help = cx.new(|cx| Help::new(bridge, settings.clone(), window, cx));
+        let control = {
+            let (ask, hotkeys, settings_view, remote, updates) =
+                (ask.clone(), hotkeys.clone(), settings_view.clone(), remote_view.clone(), updates.clone());
+            let owners = Owners {
+                library: library.clone(),
+                trainers: trainers.clone(),
+                runs: runs.clone(),
+                ask,
+                hotkeys,
+                settings: settings.clone(),
+                settings_view,
+                remote,
+                updates,
+            };
+            let (setup, account) = (setup.clone(), account.clone());
+            cx.new(|cx| ControlCenter::new(owners, move |cx| System::of(setup.read(cx), account.read(cx)), window, cx))
+        };
+        cx.subscribe(&control, |page, _, _: &ToLibrary, cx| page.show(View::Library, cx)).detach();
         let marks = {
             let (trainers, runs) = (trainers.clone(), runs.clone());
             move |cx: &App| Marks { favorites: trainers.read(cx).favorites().cloned().collect(), live: runs.read(cx).live().cloned() }
@@ -262,6 +289,9 @@ impl Page {
         cx.observe_keystrokes(Self::keys).detach();
         let tray = cx.new(|cx| TrayIcon::new(library.clone(), runs.clone(), layer.clone(), settings.clone(), window, cx));
         Self {
+            view: View::default(),
+            control,
+            setup,
             hotkeys,
             sidebar,
             picker,
@@ -317,8 +347,10 @@ impl Page {
         !self.layer.read(cx).is_over() && self.maps.read(cx).is_open(cx)
     }
 
-    /// Closes what lies over the page: its menus, dialogs and the log.
+    /// Closes what lies over the page: its menus, dialogs and the log. The library comes up: a tour and the HUD's
+    /// return lead to its game.
     fn clear(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.view = View::Library;
         self.hero.update(cx, |hero, cx| hero.close(cx));
         self.help.update(cx, |help, cx| help.close(window, cx));
         self.picker.update(cx, |picker, cx| picker.dismiss(window, cx));
@@ -420,6 +452,7 @@ impl Render for Page {
             .size_full()
             .child(header(
                 search_box(self.library.read(cx), &self.picker, cx),
+                System::of(self.setup.read(cx), self.account.read(cx)),
                 self.account.read(cx),
                 &self.signed_out,
                 &self.settings_view,
@@ -429,17 +462,24 @@ impl Render for Page {
                 window,
                 cx,
             ))
+            .child(nav(self.view, cx))
             .child(
                 h_flex()
                     .flex_1()
                     .min_h_0()
                     .items_start()
-                    .child(
-                        self.sidebar.clone().cached(StyleRefinement::default().w(px(self.sidebar.read(cx).width(cx))).h_full().flex_none()),
-                    )
-                    .child(self.pane(window, cx))
-                    // After the pane, whose hitboxes would cover it.
-                    .children(sidebar_edge(&self.sidebar, cx))
+                    .map(|body| match self.view {
+                        View::Control => body.child(self.control.clone()),
+                        View::Library => body
+                            .child(
+                                self.sidebar
+                                    .clone()
+                                    .cached(StyleRefinement::default().w(px(self.sidebar.read(cx).width(cx))).h_full().flex_none()),
+                            )
+                            .child(self.pane(window, cx))
+                            // After the pane, whose hitboxes would cover it.
+                            .children(sidebar_edge(&self.sidebar, cx)),
+                    })
                     .when(self.log.read(cx).is_open(), |body| {
                         body.child(div().occlude().absolute().top_0().left_0().size_full().child(self.log.clone()))
                     }),

@@ -2,9 +2,6 @@
 
 use i18n::Key;
 
-/// The title bar's short name for the remote panel.
-pub const NAV_REMOTE: Key = Key("nav-remote");
-
 pub const REMOTE: Key = Key("remote");
 pub const REMOTE_OPEN: Key = Key("remote-open");
 pub const REMOTE_SWITCH: Key = Key("remote-switch");

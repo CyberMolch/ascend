@@ -13,7 +13,7 @@ The GPUI UI: window root, page, library, trainers, runs, input, hotkeys, setup, 
 
 ## Owners
 One entity per slice owns its state and emits events; views read it and send its commands.
-- `Page` (`page/`) makes the entities and lays out their views. `clear` closes what lies over the page (HUD `Entered`, a tour's `MAIN` route).
+- `Page` (`page/`) makes the entities and lays out their views: the title bar, the navigation (`nav`: `View::Control` or `View::Library`; plugins and settings open the dialog at their `Tab`), then the control center (`page/control`, ASCEND's overview: it reads the owners, sends their commands and asks for the library with `ToLibrary`) or the library. `clear` closes what lies over the page and brings the library up (HUD `Entered`, a tour's `MAIN` route).
 - `Library`: the list, picked exes, map and trainer links, the open game (`open`, kept in prefs; `browse`, a catalog record, never kept). `LibraryEvent`.
 - `Trainers`: sheets by game, `Hold`, `games.json`, the chosen release and each trainer's releases (session only). `TrainerEvent`.
 - `Runs`: the run, the live `Process`, the session, the `Tracker`, a `resume` game (a `--game` one is `hosted`: under Wine only it `can_start`, another would start in its Proton prefix), `restart_elevated` (the one owner of a restart as administrator; while it waits `is_active` holds). `RunEvent`. `Ask`: LAUNCH's questions (newer build, `ExternalLaunch`, `Elevate`), dialogs over the HUD too.
