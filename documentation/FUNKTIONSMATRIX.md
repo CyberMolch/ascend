@@ -115,30 +115,35 @@ Legende ASCEND-Ansicht: **TB** Titelleiste · **BIB** Spieleliste (links) · **S
 
 Impulse hat **eine Hauptseite** (Titelleiste, Spieleliste, Spielbereich, Statusleiste) und öffnet alles Weitere als Dialog oder Ebene. ASCEND behält diese Struktur, damit keine Funktion unerreichbar wird, und ordnet die Ziele der Titelleiste als horizontale Navigation an:
 
-| Navigation (TB) | Ziel | Original-Element |
+| Navigation | Ziel | Original-Element |
 |---|---|---|
-| Suche | Spielesuche (Strg+K) | Suchfeld |
-| Fernsteuerung | Dialog REMOTE PANEL | Telefon-Symbol |
-| Hilfe | Hilfe und Touren (F1) | `?`-Symbol |
+| Control Center (neue Startseite) | Übersicht: Sitzung starten, Karten zu den Bereichen, Spielbibliothek als Kacheln/Liste | Zusammenstellung vorhandener Funktionen |
+| Bibliothek | Spieleliste und Spielbereich (Trainer, Karte, Sitzung) | die Hauptseite von Impulse |
+| Plugins | Einstellungen › Plugins | Tab im Zahnrad-Dialog |
 | Einstellungen | Dialog mit den Tabs Design, Overlay, Hotkeys, Sounds, App, Ressourcen, Plugins, Info | Zahnrad |
+| Titelleiste: Suche, Statuschip, Fernsteuerung, Hilfe, Konto | Spielesuche (Strg+K), Zustand von Komponenten und Anmeldung, Dialog REMOTE PANEL, Hilfe (F1), Einstellungen | Suchfeld, Telefon-, `?`-Symbol, Kontoname |
 
 Weitere Ansichten (alle unverändert erreichbar): Spiel-Detailansicht mit Trainer (Klick in der Spieleliste), Karte (Kartenpanel > Vollbild), Overlay (Hotkey), Log (Statusleiste), Changelog (Version in der Statusleiste), Ersteinrichtung, Anmeldung, Komponenten, Update-Dialog, Administrator-Abfrage, Kontextmenüs der Karte und der Spieleliste.
 
-## 12. Abgleich mit den Designentwürfen
+## 12. Abgleich mit der Master-Referenz (Control Center)
 
-**Die Designbilder (Master-Referenz „Control Center“ und Unterseiten) lagen dieser Lieferung nicht bei.** Ein Element-für-Element-Abgleich ist deshalb noch offen. Die Regeln, nach denen er erfolgt, und die Bereiche, die laut Auftrag (Abschnitt 4) nicht im Original vorkommen und darum aus jedem Entwurf zu entfernen wären:
-
-| Mögliches Entwurfselement | Im Impulse-Quellcode? | Behandlung |
+| Element der Referenz | Im Impulse-Quellcode? | Umsetzung in ASCEND |
 |---|---|---|
-| Horizontale Hauptnavigation | als Titelleisten-Symbole | übernommen, Einträge = vorhandene Ziele (Tabelle 11) |
-| Bibliothek, Spielkarten, Spieldetails, Trainer-Mods | ja | übernommen |
-| Favoriten, Collections, Hotkeys, Overlay, Karte, Minimap, Fernsteuerung | ja | übernommen |
-| Dashboard-Kacheln mit Statistiken (Spielzeit gesamt, Anzahl Trainer, Erfolge) | nein (nur Sitzungsuhr und Zähler aktiver Mods) | entfernen |
-| Hardware-Monitoring (FPS, CPU, GPU, Temperatur) | nein | entfernen |
-| Cloud-Sync, Backups, Konten außer Wand | nein | entfernen |
-| Premium/Abo, Lizenzanzeige, Upgrade-Schaltflächen | nein | entfernen |
-| Mod-Manager, zusätzliche Trainer-Quellen, Controller-Profile, Automationen | nein (Plugins sind die einzige Erweiterung) | entfernen |
-| Neuigkeiten-/News-Feed | nein (nur Changelog) | entfernen oder durch Changelog ersetzen |
-| Beispielspiele, -cover, -zahlen | – | nie übernommen: nur echte Programmdaten |
-
-Sobald die Bilder vorliegen, wird diese Tabelle durch die konkrete Liste der Bedienelemente je Entwurf ersetzt.
+| Logo, „ASCEND – Game Control Suite“, Fensterknöpfe | – (Branding) | übernommen |
+| Statuschip „System bereit“ | ja: Komponenten (`Setup`) und Anmeldung (`Account`) | übernommen; sonst „Komponenten fehlen“, bei fehlender Anmeldung der Knopf „Nicht angemeldet“ |
+| Navigation Control Center, Bibliothek, Einstellungen | ja (Hauptseite, Zahnrad) | übernommen |
+| Navigation „Module“ | Erweiterungen gibt es als Plugins | als „Plugins“ übernommen |
+| Navigation „Automation“ | nein | entfernt |
+| Sitzung starten: Spielauswahl, Knopf, Status, Anzahl | ja: geöffnetes Spiel, „Start mit Trainer“ (`Ask::launch`) | übernommen; Anzahl = installierte Spiele |
+| Trainer-Profile „3 aktiv“ | Collections (pro Spiel im Trainer) und Favoriten | als „Collections & Favoriten“ mit echter Favoritenzahl; öffnet den Favoriten-Filter |
+| Overlay-Layout „Standard“ | ja: Overlay-Einstellungen | übernommen; Badge = gewählter Modus |
+| Remote-Zugriff mit Schalter, „Aktiv“ | ja: Handyzugriff | übernommen; Schalter = Einstellung, Badge = Server läuft |
+| Synchronisation | nein | ersetzt durch die vorhandenen „Hotkeys“ (an/aus) |
+| Letzte Änderungen „5 Änderungen“ | nein; vorhanden: Updates und Versionshinweise | als „Updates & Versionshinweise“ mit echtem Update-Zustand |
+| Spielbibliothek: Kacheln, Cover, Stern, Start, Suche, Raster/Liste | ja: Spiele, Thumbnails, Favoriten, Start, Filter | übernommen |
+| Filter „Alle“, „Mit Trainer“, „Favoriten“ | ja | übernommen mit echten Zahlen |
+| Filter „Mit Mods“, „Mit Overlay“ | nein (Mods = Trainer; Overlay nicht pro Spiel bekannt) | entfernt |
+| Tags „Trainer“, „Mods“, „Overlay“ | Trainer und Mod-Anzahl ja, Overlay nein | „Trainer“ und „N Mods“ |
+| Status „Bereit“, „Update verfügbar“, „Inaktiv“ | Trainer-Zustand: bereit, Update ausstehend, Version nicht geprüft, kein Trainer; läuft | echte Zustände |
+| Untere Leiste: Bibliothek, Tools, Backup, Updates | Statusleiste (Log, Hotkeys, Version/Update) | vorhandene Statusleiste; „Tools“ und „Backup“ entfernt |
+| Beispielspiele und -cover | – | nicht übernommen: nur echte Programmdaten |

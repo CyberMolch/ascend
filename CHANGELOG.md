@@ -11,7 +11,8 @@ ASCEND – Game Control Suite starts at 1.0.0. The sections from 0.9.0 down are 
 
 - Erste Version von ASCEND auf Grundlage von Impulse 0.9.0 (Commit 68be616) und Tweak-UI (Commit e7c27f9). Der Funktionsumfang ist der von Impulse 0.9.0, unverändert; ASCEND fügt keine Funktion hinzu.
 - Neues Erscheinungsbild: das helle ASCEND-Design mit dezentem Stahlblau (Einstellungen > Design > Standard). Die bisherigen Looks von Impulse bleiben dort wählbar.
-- Titelleiste mit ASCEND-Logo und horizontaler Navigation: Fernsteuerung, Hilfe und Einstellungen tragen ab 1200 px Fensterbreite ihren Namen.
+- Neue Startseite **Control Center** nach der ASCEND-Master-Referenz: Sitzung starten (Spielauswahl und Start mit Trainer), Karten für Collections & Favoriten, Overlay-Layout, Remote-Zugriff (mit Schalter), Hotkeys sowie Updates & Versionshinweise; darunter die Spielbibliothek als Kacheln oder Liste mit Filtern (Alle, Mit Trainer, Favoriten), Suche, Favoriten-Stern und Start-Knopf. Alles greift auf die vorhandenen Funktionen zu.
+- Horizontale Navigation: Control Center, Bibliothek (die bisherige Seite mit Spieleliste und Trainer), Plugins, Einstellungen. Statuschip „System bereit“ in der Titelleiste.
 - Eigenes Branding: Programmname, Fenstertitel, Symbol in Taskleiste und Infobereich, Dateiname ASCEND.exe, Versionsinfo der Datei, Remote-Oberfläche auf dem Smartphone im selben hellen Design.
 - Eigenständige Installation: eigener Datenordner (%LOCALAPPDATA%\ASCEND), eigene Einzelinstanz-Kennung, eigene Firewall-Regel. Daten, Einstellungen und Updates von ASCEND und einem installierten Impulse bleiben getrennt. Ein Spiel steuert jeweils nur eines der beiden Programme (Trainer und Overlay gibt es pro Spiel nur einmal).
 - Updates kommen nur aus dem eigenen ASCEND-Repository, das beim Release-Build festgelegt wird. Ohne dieses meldet ASCEND ehrlich, dass kein Update-Kanal eingerichtet ist, und installiert nie ein Impulse-Release.

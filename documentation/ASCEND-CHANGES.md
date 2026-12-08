@@ -23,6 +23,18 @@ Grundsatz: Keine Geschäftslogik geändert, keine Funktion hinzugefügt oder ent
 | `crates/shell/assets/icons/logo.svg`, `crates/shell/src/ui/assets.rs` | Symbol `Icon::Logo` |
 | `crates/shell/src/page/mod.rs` | `BRAND`, `SUITE` für ABOUT freigegeben |
 
+### Control Center und Navigation (nach der Master-Referenz, 2026-12-08)
+
+| Datei | Änderung |
+|---|---|
+| `crates/shell/src/page/control/` (neu) | Control Center: Sitzung starten, Karten (Collections & Favoriten, Overlay, Remote, Hotkeys, Updates), Spielbibliothek als Kacheln/Liste. Liest nur die vorhandenen Owner und ruft ihre Befehle auf (`Library::open`, `Ask::launch`, `Trainers::toggle_favorite`, `prefs.remote`, Einstellungen-Tabs). |
+| `crates/shell/src/page/nav.rs` (neu) | Navigation Control Center · Bibliothek · Plugins · Einstellungen; `View` der Seite |
+| `crates/shell/src/page/mod.rs` | Seite zeigt Control Center oder Bibliothek; `clear` (Touren, Overlay) führt zur Bibliothek |
+| `crates/shell/src/page/header.rs` | Titelleiste: voller Name, Statuschip, Symbole für Fernsteuerung und Hilfe, Konto öffnet Einstellungen |
+| `crates/shell/src/settings/view.rs` | `Tab` öffentlich, `open_at(tab)` |
+| `crates/shell/assets/icons/` | neue Symbole: grid, gamepad, puzzle, wifi, monitor, keyboard, refresh, list, search |
+| `locales/*` | Abschnitt „Control center“ (englisch, deutsch; andere Sprachen bis zur Übersetzung englisch) |
+
 ## 3. Branding und Eigenständigkeit
 
 | Datei | Vorher | Nachher |
