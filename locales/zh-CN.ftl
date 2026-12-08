@@ -20,7 +20,7 @@ tray-stop = 停止修改器
 tray-overlay = 悬浮窗
 tray-quit = 退出
 # tray-hidden = ASCEND keeps running
-# tray-hidden-body = It is in the notification area by the clock: its icon opens it again, its menu quits it. Settings > App can make the close button quit instead.
+# tray-hidden-body = It is in the notification area: click its icon to open it.
 
 ## Failures: a kind's words fit after "It could not be loaded:"
 

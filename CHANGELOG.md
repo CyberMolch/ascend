@@ -16,7 +16,7 @@ ASCEND – Game Control Suite starts at 1.0.0. The sections from 0.9.0 down are 
 - Eigenes Branding: Programmname, Fenstertitel, Symbol in Taskleiste und Infobereich, Dateiname ASCEND.exe, Versionsinfo der Datei, Remote-Oberfläche auf dem Smartphone im selben hellen Design.
 - Eigenständige Installation: eigener Datenordner (%LOCALAPPDATA%\ASCEND), eigene Einzelinstanz-Kennung, eigene Firewall-Regel. Daten, Einstellungen und Updates von ASCEND und einem installierten Impulse bleiben getrennt. Ein Spiel steuert jeweils nur eines der beiden Programme (Trainer und Overlay gibt es pro Spiel nur einmal).
 - Updates kommen nur aus dem eigenen ASCEND-Repository, das beim Release-Build festgelegt wird. Ohne dieses meldet ASCEND ehrlich, dass kein Update-Kanal eingerichtet ist, und installiert nie ein Impulse-Release.
-- Schließt das X das Fenster in den Infobereich, meldet Windows, dass ASCEND weiterläuft und wie man es öffnet oder beendet (zusätzlich zu Impulse, auf Wunsch).
+- Schließt das X das Fenster in den Infobereich, meldet Windows einmal je Programmstart kurz, dass ASCEND im Infobereich weiterläuft (zusätzlich zu Impulse, auf Wunsch).
 - Deutsch ist beim ersten Start die Sprache; jede andere, auch die des Systems, bleibt wählbar.
 
 ## [0.9.0] - 2026-12-05

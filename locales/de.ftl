@@ -20,7 +20,7 @@ tray-stop = Trainer stoppen
 tray-overlay = Overlay
 tray-quit = Beenden
 tray-hidden = ASCEND läuft weiter
-tray-hidden-body = ASCEND ist jetzt im Infobereich neben der Uhr: Ein Klick auf das Symbol öffnet es wieder, sein Menü beendet es. Unter Einstellungen > App kann das Schließen ASCEND stattdessen beenden.
+tray-hidden-body = ASCEND ist im Infobereich: Klick aufs Symbol öffnet es.
 
 ## Failures: a kind's words fit after "It could not be loaded:"
 

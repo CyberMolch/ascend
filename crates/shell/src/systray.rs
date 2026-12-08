@@ -32,6 +32,8 @@ pub struct TrayIcon {
     settings: Entity<Settings>,
     // Impulse ends once the trainer is stopped.
     quitting: bool,
+    /// The close button's note was shown: once per start is enough.
+    noted: bool,
 }
 
 impl TrayIcon {
@@ -44,7 +46,7 @@ impl TrayIcon {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
-        let mut icon = Self { tray: None, library, runs, layer, settings, quitting: false };
+        let mut icon = Self { tray: None, library, runs, layer, settings, quitting: false, noted: false };
         let Some(hwnd) = hwnd(window) else { return icon };
         // Without the icon too: a close that quits stops a live trainer first.
         let this = cx.weak_entity();
@@ -126,9 +128,10 @@ impl TrayIcon {
             true => self.layer.read(cx).leave(),
             false => {
                 tray::hide(hwnd);
-                // The user may not know the close button hides it: the note says where ASCEND is.
-                if let Some(tray) = &self.tray {
+                // The user may not know the close button hides it: the first time a start, the note says where ASCEND is.
+                if let Some(tray) = self.tray.as_ref().filter(|_| !self.noted) {
                     tray.notify(&t(cx, key::TRAY_HIDDEN), &t(cx, key::TRAY_HIDDEN_BODY));
+                    self.noted = true;
                 }
             }
         }

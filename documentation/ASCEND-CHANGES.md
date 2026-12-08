@@ -37,7 +37,7 @@ Grundsatz: Keine Geschäftslogik geändert, keine Funktion hinzugefügt oder ent
 
 ### Hinweis beim Schließen in den Infobereich (auf Wunsch, 2026-12-08)
 
-Abweichung vom Grundsatz „keine zusätzlichen Funktionen“, ausdrücklich gewünscht: Schließt das X das Fenster in den Infobereich (Impulse-Einstellung „In den Tray“, Standard), zeigt Windows eine Benachrichtigung „ASCEND läuft weiter“ mit dem Hinweis, wie man es öffnet, beendet oder das Verhalten unter Einstellungen > App ändert.
+Abweichung vom Grundsatz „keine zusätzlichen Funktionen“, ausdrücklich gewünscht: Schließt das X das Fenster in den Infobereich (Impulse-Einstellung „In den Tray“, Standard), zeigt Windows beim ersten Mal je Programmstart eine kurze Benachrichtigung „ASCEND läuft weiter – ASCEND ist im Infobereich: Klick aufs Symbol öffnet es.“
 
 | Datei | Änderung |
 |---|---|
