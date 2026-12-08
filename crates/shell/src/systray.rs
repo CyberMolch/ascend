@@ -1,6 +1,6 @@
-//! Impulse in the notification area. With close to tray on (the default) the close button hides the window
-//! there; the icon opens it, and its menu also stops the running trainer, toggles the overlay and quits,
-//! stopping a live trainer first.
+//! ASCEND in the notification area. With close to tray on (the default) the close button hides the window
+//! there and Windows notes where it went; the icon opens it, and its menu also stops the running trainer, toggles the
+//! overlay and quits, stopping a live trainer first.
 
 use std::time::Duration;
 
@@ -124,7 +124,13 @@ impl TrayIcon {
         }
         match self.layer.read(cx).is_over() {
             true => self.layer.read(cx).leave(),
-            false => tray::hide(hwnd),
+            false => {
+                tray::hide(hwnd);
+                // The user may not know the close button hides it: the note says where ASCEND is.
+                if let Some(tray) = &self.tray {
+                    tray.notify(&t(cx, key::TRAY_HIDDEN), &t(cx, key::TRAY_HIDDEN_BODY));
+                }
+            }
         }
         false
     }

@@ -13,6 +13,8 @@ tray-open 49ba56c4cd3bd869
 tray-stop de1bea62b963982a
 tray-overlay 5fc9294f1a8b6b5b
 tray-quit 9bebfb49dea5e29f
+tray-hidden 885cfde777379434
+tray-hidden-body 95ecca80b528e962
 failure-offline 77b4bf8d80cb6a0d
 failure-no-browser 7da1cb5b4ac3099e
 failure-signed-out ffcd7abd52e04c7c

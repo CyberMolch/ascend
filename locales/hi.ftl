@@ -19,6 +19,8 @@ tray-open = ASCEND खोलें
 tray-stop = ट्रेनर रोकें
 tray-overlay = ओवरले
 tray-quit = बाहर निकलें
+# tray-hidden = ASCEND keeps running
+# tray-hidden-body = It is in the notification area by the clock: its icon opens it again, its menu quits it. Settings > App can make the close button quit instead.
 
 ## Failures: a kind's words fit after "It could not be loaded:"
 

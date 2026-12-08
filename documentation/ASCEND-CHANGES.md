@@ -35,6 +35,16 @@ Grundsatz: Keine Geschäftslogik geändert, keine Funktion hinzugefügt oder ent
 | `crates/shell/assets/icons/` | neue Symbole: grid, gamepad, puzzle, wifi, monitor, keyboard, refresh, list, search |
 | `locales/*` | Abschnitt „Control center“ (englisch, deutsch; andere Sprachen bis zur Übersetzung englisch) |
 
+### Hinweis beim Schließen in den Infobereich (auf Wunsch, 2026-12-08)
+
+Abweichung vom Grundsatz „keine zusätzlichen Funktionen“, ausdrücklich gewünscht: Schließt das X das Fenster in den Infobereich (Impulse-Einstellung „In den Tray“, Standard), zeigt Windows eine Benachrichtigung „ASCEND läuft weiter“ mit dem Hinweis, wie man es öffnet, beendet oder das Verhalten unter Einstellungen > App ändert.
+
+| Datei | Änderung |
+|---|---|
+| `crates/tray/src/lib.rs` | `Tray::notify(title, body)`: Benachrichtigung über das vorhandene Infobereich-Symbol (`Shell_NotifyIconW`, `NIF_INFO`) |
+| `crates/shell/src/systray.rs` | beim Verbergen durch das X `notify` aufrufen |
+| `locales/*` | `tray-hidden`, `tray-hidden-body` (englisch, deutsch) |
+
 ## 3. Branding und Eigenständigkeit
 
 | Datei | Vorher | Nachher |

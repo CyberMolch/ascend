@@ -11,7 +11,7 @@ use windows_sys::Win32::{
         Threading::{CreateMutexW, OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject},
     },
     UI::{
-        Shell::{NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NOTIFYICONDATAW, Shell_NotifyIconW},
+        Shell::{NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIIF_INFO, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW},
         WindowsAndMessaging::{
             AllowSetForegroundWindow, AppendMenuW, ChangeWindowMessageFilterEx, CreatePopupMenu, CreateWindowExW, DefWindowProcW,
             DestroyMenu, DestroyWindow, FindWindowW, GWLP_USERDATA, GetCursorPos, GetWindowLongPtrW, GetWindowThreadProcessId, IsIconic,
@@ -95,9 +95,7 @@ impl Tray {
             icon.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
             icon.uCallbackMessage = CALLBACK;
             icon.hIcon = LoadIconW(instance, 1 as _);
-            for (at, unit) in tip.encode_utf16().take(icon.szTip.len() - 1).enumerate() {
-                icon.szTip[at] = unit;
-            }
+            fill(&mut icon.szTip, tip);
             if Shell_NotifyIconW(NIM_ADD, &icon) == 0 {
                 DestroyWindow(window);
                 return Err(io::Error::other("the notification area refused the icon"));
@@ -110,6 +108,19 @@ impl Tray {
             let inner = Box::into_raw(Box::new(Inner { on_event: Box::new(on_event), menu: RefCell::default(), icon, taskbar_created }));
             SetWindowLongPtrW(window, GWLP_USERDATA, inner as isize);
             Ok(Self { window, inner })
+        }
+    }
+
+    /// Windows' own notification from the icon: `title` over `body`, shown once, as the system shows such notes.
+    pub fn notify(&self, title: &str, body: &str) {
+        // SAFETY: `inner` lives as long as `self`; the call reads a copy and keeps nothing.
+        unsafe {
+            let mut note = (*self.inner).icon;
+            note.uFlags = NIF_INFO;
+            note.dwInfoFlags = NIIF_INFO;
+            fill(&mut note.szInfoTitle, title);
+            fill(&mut note.szInfo, body);
+            Shell_NotifyIconW(NIM_MODIFY, &note);
         }
     }
 
@@ -259,4 +270,12 @@ fn pick(window: HWND, menu: &Menu) -> Option<Event> {
 
 fn wide(text: &str) -> Vec<u16> {
     text.encode_utf16().chain([0]).collect()
+}
+
+/// `text` into a fixed UTF-16 field, cut to leave its terminating zero.
+fn fill(field: &mut [u16], text: &str) {
+    field.fill(0);
+    for (at, unit) in text.encode_utf16().take(field.len() - 1).enumerate() {
+        field[at] = unit;
+    }
 }

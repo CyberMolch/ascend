@@ -18,7 +18,7 @@ Small Windows and I/O crates with no dependency on our other crates but `model` 
 - `exclusive(game)`: D3D fullscreen and the game covering its monitor; the state is the session's and lags. `post_input` posts mouse messages only; a wheel's client point becomes the screen point Win32 wants.
 
 ## tray
-- `Tray` lives on GPUI's main thread; dropping it removes the icon. `claim(after)` is the single-instance mutex: a second start wakes the first; `after` (an update's restart) is waited for, not woken. `app` skips it in a debug build.
+- `Tray` lives on GPUI's main thread; dropping it removes the icon. `claim(after)` is the single-instance mutex: a second start wakes the first; `after` (an update's restart) is waited for, not woken. `app` skips it in a debug build. `notify` is Windows' own note from the icon (ASCEND: the close button that hides the window says where it went).
 
 ## video, sound, capture
 - `Playback::start(file, device)`: MP4 decoded on its own thread to NV12 textures on the window's D3D11 device (multithread protected); `frame` never blocks; a `Frame` returns its texture to the pool when dropped.

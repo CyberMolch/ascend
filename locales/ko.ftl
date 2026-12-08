@@ -19,6 +19,8 @@ tray-open = ASCEND 열기
 tray-stop = 트레이너 중지
 tray-overlay = 오버레이
 tray-quit = 종료
+# tray-hidden = ASCEND keeps running
+# tray-hidden-body = It is in the notification area by the clock: its icon opens it again, its menu quits it. Settings > App can make the close button quit instead.
 
 ## Failures: a kind's words fit after "It could not be loaded:"
 
