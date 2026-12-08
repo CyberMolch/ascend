@@ -45,6 +45,9 @@ use tiles::{card, leads, well};
 const WIDE: f32 = 1180.;
 const SESSION_WIDTH: f32 = 400.;
 
+/// The title bar's word on the PC, as the page reads it.
+type SystemOf = Box<dyn Fn(&App) -> Option<System>>;
+
 /// The control center asks the page for the library: a game opened or started from here shows its trainer there.
 pub struct ToLibrary;
 
@@ -63,8 +66,7 @@ pub struct Owners {
 
 pub struct ControlCenter {
     owners: Owners,
-    /// The title bar's word on the PC, as the page reads it.
-    system: Box<dyn Fn(&App) -> Option<System>>,
+    system: SystemOf,
     search: Entity<InputState>,
     filter: Filter,
     /// The games as a list instead of tiles.
